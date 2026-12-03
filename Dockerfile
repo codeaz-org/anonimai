@@ -1,5 +1,5 @@
 # AnonimAI - single image for api + worker (command differs per service).
-# CPU-only base: torch/transformers are optional extras installed at Phase 3+.
+# CPU-only base: the NER model runs on onnxruntime; torch is never installed.
 FROM python:3.11-slim
 
 ENV PYTHONUNBUFFERED=1 \
@@ -11,7 +11,8 @@ WORKDIR /srv
 # Install the application (runtime deps only; dev extras never ship)
 COPY pyproject.toml README.md ./
 COPY app ./app
-RUN pip install --no-cache-dir .
+# [ner]: onnxruntime + tokenizers for the exported model in models/ner (CPU only)
+RUN pip install --no-cache-dir ".[ner]"
 
 # Configuration and model placeholder are baked in; runtime data is a volume
 COPY config.yaml ./

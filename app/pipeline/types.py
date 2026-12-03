@@ -28,10 +28,16 @@ ADDRESS = "ADDRESS"
 ORG = "ORG"
 MEDICAL_CONDITION = "MEDICAL_CONDITION"
 JOB_TITLE_EMPLOYER_COMBO = "JOB_TITLE_EMPLOYER_COMBO"
+# Medical profile (fine-tuned NER, ml/)
+AGE = "AGE"
+FACILITY = "FACILITY"
+RECORD_ID = "RECORD_ID"
+INSURANCE_ID = "INSURANCE_ID"
 
 ALL_TYPES: tuple[str, ...] = (
     CNP, IBAN, PHONE, EMAIL, CI_SERIE, CUI, PLATE, DATE,
     PERSON, ADDRESS, ORG, MEDICAL_CONDITION, JOB_TITLE_EMPLOYER_COMBO,
+    AGE, FACILITY, RECORD_ID, INSURANCE_ID,
 )
 
 # Token prefix per entity type, e.g. [CNP_01], [PERS_01]
@@ -49,11 +55,16 @@ TOKEN_PREFIX: dict[str, str] = {
     ORG: "ORG",
     MEDICAL_CONDITION: "MED",
     JOB_TITLE_EMPLOYER_COMBO: "JOB",
+    AGE: "AGE",
+    FACILITY: "FAC",
+    RECORD_ID: "REC",
+    INSURANCE_ID: "INS",
 }
 
 # Severity used by the adversarial validation stage for leaked entities.
 HIGH_SEVERITY_TYPES = frozenset({CNP, IBAN, CI_SERIE})
-MEDIUM_SEVERITY_TYPES = frozenset({PHONE, EMAIL, CUI, DATE, PLATE, PERSON, ADDRESS})
+MEDIUM_SEVERITY_TYPES = frozenset({PHONE, EMAIL, CUI, DATE, PLATE, PERSON, ADDRESS,
+                                   AGE, FACILITY, RECORD_ID, INSURANCE_ID})
 
 ENGINES = ("deterministic", "ner", "llm")
 ENGINE_PRECEDENCE = {"deterministic": 3, "ner": 2, "llm": 1}

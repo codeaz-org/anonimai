@@ -12,23 +12,27 @@ import hashlib
 import hmac
 import json
 import logging
+import re
 import time
 from collections import defaultdict, deque
 from collections.abc import Callable
-from datetime import datetime
+from datetime import UTC, datetime
 from pathlib import Path
 
+from cryptography.exceptions import InvalidTag
 from fastapi import APIRouter, Depends, HTTPException, Request, Response
 from fastapi.responses import PlainTextResponse
 from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
-from app import __version__
+from app import __version__, vault
 from app.core.audit import record_audit
 from app.core.config import ApiKeyDef, get_settings, load_yaml_config
 from app.db import get_db
 from app.models import AuditEvent, EntityRecord, Job, new_job_id
+from app.pipeline.detect import detect
 from app.pipeline.extract import SUPPORTED_SUFFIXES
+from app.pipeline.tokenize import TokenRegistry, count_by_type, pseudonymize
 from app.schemas import (
     AuditEventOut,
     BatchCreate,
@@ -37,6 +41,11 @@ from app.schemas import (
     JobCreateText,
     JobDetail,
     JobOut,
+    Placeholder,
+    PseudonymizeIn,
+    PseudonymizeOut,
+    RestoreIn,
+    RestoreOut,
     TokenInfo,
 )
 from app.workers.tasks import enqueue_job
@@ -427,6 +436,86 @@ def query_audit(from_ts: str | None = None, to_ts: str | None = None,
         )
         for e in events
     ]
+
+
+# ---------------------------------------------------------------------------
+# Reversible pseudonymization of inline text (mapping kept in the vault)
+# ---------------------------------------------------------------------------
+_TOKEN_RE = re.compile(r"\[[A-Z]+_\d{2,}\]")
+
+
+@router.post("/api/v1/pseudonymize", response_model=PseudonymizeOut)
+def pseudonymize_text(body: PseudonymizeIn, db: Session = Depends(get_db),
+                      auth: AuthContext = Depends(require_roles("operator", "admin"))):
+    """Replace personal data with placeholders; the same value always gets the
+    same placeholder. Originals are stored encrypted under ``mapping_id``.
+    The input text itself is not stored."""
+    cfg = load_yaml_config()
+    policy_cfg = cfg.get("policies", {}).get(body.policy)
+    if policy_cfg is None:
+        raise HTTPException(status_code=400, detail=f"unknown policy {body.policy!r}")
+    try:
+        vault.encrypt("", "check", "check")
+    except vault.VaultUnavailable as exc:
+        raise HTTPException(status_code=503, detail=str(exc)) from exc
+
+    entities = detect(body.text, cfg.get("pipeline", {}).get("engines", {}))
+    job = Job(id=new_job_id(), status="done", mode="reversible", policy=body.policy,
+              source_type="api", source_name="pseudonymize",
+              original_sha256=hashlib.sha256(body.text.encode()).hexdigest(),
+              finished_at=datetime.now(UTC))
+    pseudo = pseudonymize(body.text, entities, policy_cfg.get("actions", {}), TokenRegistry(),
+                          job.id)
+    first: dict[str, list] = {}  # token -> [first entity, count]
+    for a in pseudo.assignments:
+        if a.token:
+            first.setdefault(a.token, [a.entity, 0])[1] += 1
+    job.output_sha256 = hashlib.sha256(pseudo.text.encode()).hexdigest()
+    job.entity_counts = count_by_type(pseudo.assignments)
+    db.add(job)
+    db.flush()
+    for token, (entity, _) in first.items():
+        db.add(EntityRecord(job_id=job.id, namespace=job.namespace, type=entity.type,
+                            token=token, value_encrypted=vault.encrypt(entity.text, job.id, token)))
+    db.commit()
+    record_audit(db, actor=auth.name, role=auth.role, action="text.pseudonymized",
+                 resource=f"mapping:{job.id}", detail={"counts": job.entity_counts})
+    return PseudonymizeOut(
+        mapping_id=job.id, text=pseudo.text,
+        placeholders=[Placeholder(token=t, type=e.type, count=n) for t, (e, n) in first.items()])
+
+
+@router.post("/api/v1/restore", response_model=RestoreOut)
+def restore_text(body: RestoreIn, db: Session = Depends(get_db),
+                 auth: AuthContext = Depends(require_roles("operator", "admin"))):
+    """Put the original values back into a text that contains placeholders
+    from ``/api/v1/pseudonymize`` (e.g. an LLM answer). Every call is audited."""
+    job = db.get(Job, body.mapping_id)
+    if job is None or job.mode != "reversible" or job.source_type != "api":
+        raise HTTPException(status_code=404, detail="unknown mapping_id")
+    rows = db.scalars(select(EntityRecord).where(EntityRecord.job_id == job.id)).all()
+    try:
+        values = {r.token: vault.decrypt(r.value_encrypted, job.id, r.token)
+                  for r in rows if r.value_encrypted}
+    except vault.VaultUnavailable as exc:
+        raise HTTPException(status_code=503, detail=str(exc)) from exc
+    except InvalidTag as exc:
+        raise HTTPException(status_code=500, detail="vault key does not match this mapping") \
+            from exc
+    restored, unknown = 0, []
+
+    def put_back(m: re.Match) -> str:
+        nonlocal restored
+        if m.group() in values:
+            restored += 1
+            return values[m.group()]
+        unknown.append(m.group())
+        return m.group()
+
+    text = _TOKEN_RE.sub(put_back, body.text)
+    record_audit(db, actor=auth.name, role=auth.role, action="text.restored",
+                 resource=f"mapping:{job.id}", detail={"restored": restored})
+    return RestoreOut(text=text, restored=restored, unknown_tokens=sorted(set(unknown)))
 
 
 # ---------------------------------------------------------------------------

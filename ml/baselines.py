@@ -18,6 +18,9 @@ neither helps recall nor hurts precision):
                     policy_ref -> INSURANCE_ID; account_ref -> RECORD_ID.
   gliner_multi_pii  urchade/gliner_multi_pii-v1 (GLiNER, zero-shot prompts below,
                     threshold 0.5).
+  pipeline          the product: app.pipeline.detect.detect with rules + the
+                    fine-tuned ONNX model in models/ner (`make model`). NER spans
+                    keep their fine label; rule-only types map as for `rules`.
 
 "PERSON" is scored in the coarse view only (see ml/evaluate.py).
 """
@@ -140,7 +143,25 @@ def gliner_multi_pii():
     return _gliner("urchade/gliner_multi_pii-v1", GLINER_PROMPTS)
 
 
-SYSTEMS = {"rules": rules, "ro_bert_ner": ro_bert_ner, "cee_pii": cee_pii,
+def pipeline():
+    from app.core.config import get_settings
+    from app.pipeline.detect import detect
+    from app.pipeline.ner import get_model
+
+    if get_model(str(get_settings().ner_dir)) is None:
+        raise SystemExit("no model in models/ner; run `make model HF_MODEL=...` first")
+
+    def predict(text):
+        out = []
+        for e in detect(text, {"deterministic": True, "ner": True}):
+            label = e.meta.get("ner_label") or RULES_MAP.get(e.type)
+            if label:
+                out.append({"start": e.start, "end": e.end, "label": label})
+        return out
+    return predict
+
+
+SYSTEMS = {"rules": rules, "pipeline": pipeline, "ro_bert_ner": ro_bert_ner, "cee_pii": cee_pii,
            "gliner_multi_pii": gliner_multi_pii}
 
 

@@ -133,3 +133,43 @@ def test_batch_endpoint_processes_folder(client, operator_headers, tmp_path):
 def test_job_not_found_404(client, operator_headers):
     resp = client.get("/api/v1/jobs/doesnotexist", headers=operator_headers)
     assert resp.status_code == 404
+
+
+def test_pseudonymize_restore_roundtrip(client, operator_headers, monkeypatch):
+    import base64
+
+    from app.core.config import get_settings
+
+    monkeypatch.setenv("ANONIMAI_VAULT_KEY", base64.b64encode(b"k" * 32).decode())
+    get_settings.cache_clear()
+    text = "CNP 1850312400012, tel 0722 314 556. Revenire: tel 0722 314 556."
+    resp = client.post("/api/v1/pseudonymize", json={"text": text}, headers=operator_headers)
+    assert resp.status_code == 200
+    body = resp.json()
+    assert "1850312400012" not in body["text"] and "0722" not in body["text"]
+    assert body["text"].count("[TEL_01]") == 2  # same value -> same placeholder
+    answer = f"Pacientul cu {body['text'][:18]} a fost sunat. [PERS_09]"
+    back = client.post("/api/v1/restore", json={"mapping_id": body["mapping_id"],
+                       "text": answer}, headers=operator_headers).json()
+    assert back["text"].startswith("Pacientul cu CNP 1850312400012")
+    assert back["unknown_tokens"] == ["[PERS_09]"]
+    # the database holds ciphertext only
+    from sqlalchemy import select
+
+    from app.db import get_session_factory
+    from app.models import EntityRecord
+    with get_session_factory()() as db:
+        blobs = db.scalars(select(EntityRecord.value_encrypted)).all()
+    assert blobs and all(b"1850312400012" not in b for b in blobs)
+
+
+def test_pseudonymize_needs_vault_key_and_restore_needs_known_id(client, operator_headers,
+                                                                 auditor_headers):
+    r = client.post("/api/v1/pseudonymize", json={"text": "x"}, headers=operator_headers)
+    assert r.status_code == 503
+    r = client.post("/api/v1/restore", json={"mapping_id": "nope", "text": "x"},
+                    headers=operator_headers)
+    assert r.status_code == 404
+    r = client.post("/api/v1/restore", json={"mapping_id": "nope", "text": "x"},
+                    headers=auditor_headers)
+    assert r.status_code == 403

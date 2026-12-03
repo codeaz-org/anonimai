@@ -25,6 +25,7 @@ dependencies = [
     "pdfplumber>=0.11,<1",
     "python-docx>=1.1,<2",
     "PyYAML>=6.0,<7",
+    "cryptography>=42",  # vault (AES-256-GCM)
 ]
 
 [project.optional-dependencies]
@@ -46,6 +47,12 @@ ml = [
     "onnx>=1.16",
     "onnxruntime>=1.18",
     "tensorboard>=2.16",
+]
+# Engine B at runtime: the exported ONNX model, no torch (the Docker image installs this)
+ner = [
+    "onnxruntime>=1.18",
+    "tokenizers>=0.19",
+    "numpy>=1.26",
 ]
 # Synthetic data generator + benchmark harness (ml/)
 bench = [

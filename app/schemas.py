@@ -66,3 +66,31 @@ class HealthOut(BaseModel):
     redis: str
     gpu: dict
     models: dict
+
+
+class PseudonymizeIn(BaseModel):
+    text: str = Field(min_length=1, max_length=2_000_000)
+    policy: str = "medical"
+
+
+class Placeholder(BaseModel):
+    token: str
+    type: str
+    count: int
+
+
+class PseudonymizeOut(BaseModel):
+    mapping_id: str
+    text: str
+    placeholders: list[Placeholder]
+
+
+class RestoreIn(BaseModel):
+    mapping_id: str = Field(min_length=1, max_length=32)
+    text: str = Field(min_length=1, max_length=2_000_000)
+
+
+class RestoreOut(BaseModel):
+    text: str
+    restored: int
+    unknown_tokens: list[str]

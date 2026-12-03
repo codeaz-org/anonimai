@@ -5,7 +5,7 @@
 pipeline:
   engines:
     deterministic: true   # Engine A: regex + checksum validators (always on)
-    ner: false            # Engine B: transformer NER (Phase 3 hot-swap loader)
+    ner: true             # Engine B: ONNX model in models/ner/ (no model there = no-op)
     llm_verifier: false   # Engine C: local LLM verifier (flagged off by default)
 
   # Token numbering scope: document | case | global
@@ -64,6 +64,10 @@ policies:
       ORG: keep
       MEDICAL_CONDITION: tokenize   # diagnoses tokenized (stricter than legal)
       JOB_TITLE_EMPLOYER_COMBO: tokenize
+      AGE: tokenize
+      FACILITY: tokenize            # a small clinic + a date can identify a patient
+      RECORD_ID: tokenize
+      INSURANCE_ID: tokenize
 
   hr:
     review_required_bands: [REVIEW]

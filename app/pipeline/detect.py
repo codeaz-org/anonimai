@@ -19,6 +19,7 @@ Design notes:
 from __future__ import annotations
 
 import re
+from dataclasses import replace
 from datetime import date
 
 from app.pipeline.types import (
@@ -421,8 +422,47 @@ def run_deterministic(text: str) -> list[Entity]:
 
 
 def run_ner(text: str) -> list[Entity]:
-    """Engine B stub - hot-swappable checkpoint loader lands in Phase 3."""
-    return []
+    """Engine B: fine-tuned ONNX model from models/ner/ (empty if none is installed)."""
+    from app.core.config import get_settings
+    from app.pipeline.ner import LABEL_TO_TYPE, get_model
+
+    model = get_model(str(get_settings().ner_dir))
+    if model is None:
+        return []
+    return [Entity(type=LABEL_TO_TYPE[s["label"]], start=s["start"], end=s["end"],
+                   text=text[s["start"]:s["end"]], confidence=round(s["score"], 3),
+                   engine="ner", meta={"ner_label": s["label"]})
+            for s in model(text)]
+
+
+def subtract_rules(ner: list[Entity], rules: list[Entity]) -> list[Entity]:
+    """Rules win on structured IDs. An NER span overlapping a rule span is
+    dropped if its type is one the rules detect (CNP, PHONE, DATE, ...);
+    otherwise the overlap is cut out and the remaining pieces are kept, so a
+    long ADDRESS that contains a phone number still hides the street."""
+    out: list[Entity] = []
+    for e in ner:
+        hits = [r for r in rules if r.start < e.end and e.start < r.end]
+        if not hits:
+            out.append(e)
+            continue
+        if e.type in DETECTORS:
+            continue
+        pieces = [(e.start, e.end)]
+        for r in hits:
+            pieces = [p for a, b in pieces
+                      for p in (((a, b),) if r.end <= a or b <= r.start
+                                else ((a, r.start), (r.end, b))) if p[1] > p[0]]
+        for a, b in pieces:
+            piece = e.text[a - e.start:b - e.start]
+            lead = len(piece) - len(piece.lstrip(_PUNCT))
+            piece = piece.strip(_PUNCT)
+            if len(piece) >= 2:
+                out.append(replace(e, start=a + lead, end=a + lead + len(piece), text=piece))
+    return out
+
+
+_PUNCT = " \t\r\n,;:.-()/"
 
 
 def run_llm_verifier(text: str, spans: list[Entity]) -> list[Entity]:
@@ -474,7 +514,7 @@ def detect(text: str, engines: dict[str, bool] | None = None) -> list[Entity]:
     if engines.get("deterministic", True):
         results.append(run_deterministic(text))
     if engines.get("ner", False):
-        results.append(run_ner(text))
+        results.append(subtract_rules(run_ner(text), results[0] if results else []))
     base = merge_entities(results)
     if engines.get("llm_verifier", False):
         verified = run_llm_verifier(text, base)

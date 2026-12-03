@@ -1,27 +1,26 @@
-# ./models/ner — hot-swappable NER checkpoint directory
+# ./models/ner — NER model used by the API (Engine B)
 
-This directory is the **contract** between the product pipeline and the
-grant-funded fine-tuning work (EDIH GPU phase). The pipeline hot-swaps
-whatever checkpoint is placed here at startup — no code changes required.
+The pipeline loads whatever exported model is in this directory at startup.
+No code change is needed to swap models. If `model.onnx` is missing, Engine B
+returns nothing and only the rules run.
 
-## Expected layout (Phase 3 loader)
+## Layout (written by `python -m ml.train export`)
 
 ```
 models/ner/
-├── config.json          # HF transformer config (XLM-RoBERTa-large based)
-├── tokenizer.json       # fast tokenizer files
+├── model.onnx           # ONNX, int8 weights (gitignored; checksums in /healthz)
+├── tokenizer.json       # fast tokenizer (read with the `tokenizers` library)
 ├── tokenizer_config.json
-├── model.safetensors    # weights (gitignored; checksums tracked in MODELS.md)
-└── labels.json          # ordered label list incl. custom tags:
-                         # PERSON, ADDRESS, ORG, MEDICAL_CONDITION,
-                         # JOB_TITLE_EMPLOYER_COMBO (+ BIO prefixes)
+├── config.json          # HF config of the fine-tuned model (reference only)
+└── labels.json          # ordered BIO tag list: O, B-PERSON_PATIENT, I-PERSON_PATIENT, ...
 ```
+
+Get it with `make model HF_MODEL=<user>/anonimai-ner-robert` (or `-mmbert`,
+whichever the notebook exported). Inference code: `app/pipeline/ner.py`.
 
 ## Rules
 
-1. Only permissive/open licenses (Apache-2.0 / MIT / BSD). Document each
-   model's license in `MODELS.md` (Phase 7).
+1. Only permissive licenses (Apache-2.0 / MIT / BSD); see LICENSES.md.
 2. `GET /healthz` reports sha256 checksums of the files here so operators can
-   verify exactly which checkpoint is loaded.
-3. Until a real checkpoint lands, `pipeline.engines.ner` stays `false` in
-   `config.yaml` and Engine B returns no entities.
+   verify exactly which model is loaded.
+3. `pipeline.engines.ner` in `config.yaml` is on; without a model it is a no-op.

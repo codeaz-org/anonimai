@@ -257,3 +257,41 @@ Terms used in `ml/train.py`:
   cost of compression is visible, and timed in ms per 2000-character page
   (`results/latency__*.json`). Colab CPUs differ from production servers;
   re-time on the target machine before quoting latency.
+
+### Phase 5: the model inside the API
+
+**Detection = rules + model.** `detect()` runs the rules (Engine A) and the
+fine-tuned model (Engine B, `app/pipeline/ner.py`, ONNX on CPU, no torch).
+Where both find something, the rules win for the things they check
+precisely (CNP, IBAN, phone, e-mail, dates): the model's span is dropped.
+For other labels the overlap is cut out and the rest of the model's span is
+kept, so a long address that contains a phone number still hides the street.
+
+```bash
+make model HF_MODEL=<user>/anonimai-ner-robert   # puts the ONNX model in models/ner/
+make eval SYSTEMS=pipeline                        # score rules + model with the Phase 1 harness
+```
+
+**Reversible pseudonymization** (set `ANONIMAI_VAULT_KEY` first; make one
+with `python -m app.vault`):
+
+```bash
+curl -s localhost:8000/api/v1/pseudonymize -H "X-API-Key: dev-operator-key" \
+  -H "Content-Type: application/json" \
+  -d '{"text": "CNP 1850312400012, tel 0722 314 556", "policy": "medical"}'
+# -> {"mapping_id": "...", "text": "CNP [CNP_01], tel [TEL_01]", "placeholders": [...]}
+
+curl -s localhost:8000/api/v1/restore -H "X-API-Key: dev-operator-key" \
+  -H "Content-Type: application/json" \
+  -d '{"mapping_id": "...", "text": "Am sunat la [TEL_01]."}'
+# -> {"text": "Am sunat la 0722 314 556.", "restored": 1, "unknown_tokens": []}
+```
+
+- The same value always gets the same placeholder within one mapping.
+- The original values are stored only encrypted (AES-256-GCM) in the existing
+  `entity_records` table; the key stays in the environment, never in the DB.
+  Losing the key means the mappings can no longer be restored.
+- The input text is not stored. Both calls are written to the audit log
+  (counts only, no values).
+- The model sees the text before the placeholders are inserted; the new
+  medical types use placeholders `[AGE_01]`, `[FAC_01]`, `[REC_01]`, `[INS_01]`.

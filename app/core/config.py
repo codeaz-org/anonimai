@@ -42,6 +42,11 @@ class Settings(BaseSettings):
 
     # Pipeline
     config_path: Path = Path("config.yaml")
+    ner_dir: Path = Path("models/ner")  # exported ONNX model (ml/train.py export)
+
+    # Vault: base64 of 32 random bytes; encrypts the token -> value mapping of
+    # /api/v1/pseudonymize. Empty = reversible pseudonymization disabled.
+    vault_key: str = ""
 
     @property
     def inbox_dir(self) -> Path:

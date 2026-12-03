@@ -1,5 +1,5 @@
 # AnonimAI - developer & operator entrypoints
-.PHONY: up down logs ps test lint demo clean env data eval push-data fetch-results
+.PHONY: up down logs ps test lint demo clean env data eval push-data fetch-results model
 
 # Start the full stack (api + worker + db + redis). Copies .env on first run.
 up:
@@ -55,3 +55,8 @@ eval:
 # results/*.json it pushed to a model repo back here (needs HF_TOKEN).
 fetch-results:
 	python -m ml.train fetch --hub-repo $(HF_MODEL)
+
+# Download the exported ONNX int8 model into models/ner (used by the API, Engine B)
+model:
+	python -c "from huggingface_hub import snapshot_download as d; d('$(HF_MODEL)', allow_patterns=['onnx-int8/*'], local_dir='models/_dl')"
+	mkdir -p models/ner && cp models/_dl/onnx-int8/* models/ner/ && rm -rf models/_dl

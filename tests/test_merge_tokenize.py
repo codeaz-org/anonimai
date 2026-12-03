@@ -117,3 +117,25 @@ def test_count_by_type_excludes_keep():
     out = pseudonymize("SRL are 1850312400012", [kept, tokd],
                        {"ORG": "keep", CNP: "tokenize"}, reg)
     assert count_by_type(out.assignments) == {CNP: 1}
+
+
+def test_rules_win_over_ner_and_ner_spans_are_trimmed():
+    from app.pipeline.detect import run_deterministic, subtract_rules
+    from app.pipeline.types import Entity
+
+    t = "Adresa: Str. Lalelelor 5, tel. 0722 314 556, Cluj"
+    ner = [Entity("ADDRESS", 8, len(t), t[8:], 0.9, "ner"),
+           Entity("PHONE", 29, 43, t[29:43], 0.9, "ner")]
+    got = [(e.type, e.text) for e in subtract_rules(ner, run_deterministic(t))]
+    assert got == [("ADDRESS", "Str. Lalelelor 5, tel"), ("ADDRESS", "Cluj")]
+    for e in subtract_rules(ner, run_deterministic(t)):
+        assert t[e.start:e.end] == e.text
+
+
+def test_ner_engine_is_a_noop_without_a_model(monkeypatch, tmp_path):
+    from app.core.config import get_settings
+    from app.pipeline.detect import run_ner
+
+    monkeypatch.setenv("ANONIMAI_NER_DIR", str(tmp_path))
+    get_settings.cache_clear()
+    assert run_ner("Pacient Ion Pop") == []

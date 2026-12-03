@@ -132,8 +132,9 @@ def test_ronec_mapping_filters_non_personal_spans():
 
 def test_train_bio_roundtrip_and_window_merge():
     np = pytest.importorskip("numpy")
+    from app.pipeline.ner import decode, merge_windows
     from ml.labels import BIO_TAGS, TAG2ID
-    from ml.train import decode, merge_windows, token_labels
+    from ml.train import token_labels
 
     text = "Pacient Ion Pop, CNP 1850312400012."
     spans = [{"start": 8, "end": 15, "label": "PERSON_PATIENT"},
@@ -143,7 +144,8 @@ def test_train_bio_roundtrip_and_window_merge():
     labels = token_labels(offs, spans)
     assert [BIO_TAGS[i] if i >= 0 else None for i in labels] == [
         None, "O", "B-PERSON_PATIENT", "I-PERSON_PATIENT", "O", "O", "B-CNP", "I-CNP", "O"]
-    assert decode(text, offs[1:], labels[1:]) == spans
+    strip = lambda ss: [{k: x[k] for k in ("start", "end", "label")} for x in ss]  # noqa: E731
+    assert strip(decode(text, offs[1:], [BIO_TAGS[i] for i in labels[1:]])) == spans
 
     # two overlapping windows disagree on token (7, 11); the average decides
     one_hot = lambda t, p: np.eye(len(BIO_TAGS))[TAG2ID[t]] * p  # noqa: E731
@@ -151,6 +153,7 @@ def test_train_bio_roundtrip_and_window_merge():
     w2 = [(0, 0), (7, 11), (11, 15)]
     p1 = [one_hot("O", 1), one_hot("O", 1), one_hot("O", 0.4)]
     p2 = [one_hot("O", 1), one_hot("B-PERSON_PATIENT", 0.9), one_hot("I-PERSON_PATIENT", 1)]
-    keys, tags = merge_windows([w1, w2], [p1, p2])
+    keys, tags, scores = merge_windows([w1, w2], [p1, p2])
     assert keys == [(0, 7), (7, 11), (11, 15)]
-    assert decode(text, keys, tags) == [spans[0]]
+    got = decode(text, keys, [BIO_TAGS[i] for i in tags], scores)
+    assert strip(got) == [spans[0]] and got[0]["score"] == pytest.approx(0.45)

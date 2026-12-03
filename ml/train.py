@@ -11,6 +11,7 @@ How a document becomes model input:
   * cedilla letters (ş ţ) become comma-below (ș ț) before tokenizing. The Romanian
     BERT vocabulary only knows the comma forms; the swap is 1 char -> 1 char, so
     span offsets stay valid. Applied to both bases (harmless for mmBERT).
+  * merge_windows / decode live in app/pipeline/ner.py, shared with the API.
   * documents are cut into 512-token windows overlapping by 128 tokens. At
     prediction time a token seen by two windows gets the average of both
     windows' probabilities, then BIO tags are turned back into character spans.
@@ -29,6 +30,7 @@ from pathlib import Path
 
 import numpy as np
 
+from app.pipeline.ner import NerModel, decode, merge_windows
 from ml.evaluate import evaluate
 from ml.io import read_jsonl, write_jsonl
 from ml.labels import BIO_TAGS, TAG2ID
@@ -63,39 +65,6 @@ def token_labels(offsets, spans: list[dict]) -> list[int]:
     return out
 
 
-def decode(text: str, offsets, tag_ids) -> list[dict]:
-    spans, cur = [], None
-    for (a, b), t in zip(offsets, tag_ids, strict=True):
-        tag = BIO_TAGS[t]
-        if tag == "O":
-            cur = None
-        elif cur and tag == "I-" + cur["label"]:
-            cur["end"] = b
-        else:
-            cur = {"start": a, "end": b, "label": tag[2:]}
-            spans.append(cur)
-    for s in spans:  # some tokenizers include the leading space in the offsets
-        while s["start"] < s["end"] and text[s["start"]].isspace():
-            s["start"] += 1
-        while s["end"] > s["start"] and text[s["end"] - 1].isspace():
-            s["end"] -= 1
-    return [s for s in spans if s["end"] > s["start"]]
-
-
-def merge_windows(win_offsets, win_probs):
-    """Average the probabilities of tokens seen by several windows."""
-    acc: dict[tuple[int, int], np.ndarray] = {}
-    cnt: dict[tuple[int, int], int] = {}
-    for offs, probs in zip(win_offsets, win_probs, strict=True):
-        for (a, b), p in zip(offs, probs, strict=False):  # probs may be padded
-            if a == b:
-                continue
-            acc[(a, b)] = acc.get((a, b), 0) + p
-            cnt[(a, b)] = cnt.get((a, b), 0) + 1
-    keys = sorted(acc)
-    return keys, [int(np.argmax(acc[k] / cnt[k])) for k in keys]
-
-
 def predict(docs: list[dict], tok, logits_fn) -> list[dict]:
     out = []
     for d in docs:
@@ -106,8 +75,10 @@ def predict(docs: list[dict], tok, logits_fn) -> list[dict]:
         logits = logits_fn([x + [pad] * (width - len(x)) for x in ids],
                            [[1] * len(x) + [0] * (width - len(x)) for x in ids])
         e = np.exp(logits - logits.max(-1, keepdims=True))
-        keys, tags = merge_windows(enc["offset_mapping"], e / e.sum(-1, keepdims=True))
-        out.append({"id": d["id"], "spans": decode(d["text"], keys, tags)})
+        keys, tags, _ = merge_windows(enc["offset_mapping"], e / e.sum(-1, keepdims=True))
+        spans = decode(d["text"], keys, [BIO_TAGS[t] for t in tags])
+        out.append({"id": d["id"], "spans": [{k: s[k] for k in ("start", "end", "label")}
+                                             for s in spans]})
     return out
 
 
@@ -120,14 +91,6 @@ def torch_logits(model):
             t = lambda x: torch.tensor(x, device=model.device)  # noqa: E731
             return model(input_ids=t(ids), attention_mask=t(mask)).logits.float().cpu().numpy()
     return fn
-
-
-def onnx_logits(path: Path):
-    import onnxruntime as ort
-
-    sess = ort.InferenceSession(str(path), providers=["CPUExecutionProvider"])
-    return lambda ids, mask: sess.run(None, {"input_ids": np.array(ids, dtype=np.int64),
-                                             "attention_mask": np.array(mask, dtype=np.int64)})[0]
 
 
 def load_data(data: str) -> Path:
@@ -252,11 +215,13 @@ def export(a) -> None:
     # quality after quantization, on the same dev set
     data = load_data(a.data)
     dev = read_jsonl(data / "dev.jsonl")
-    fn = onnx_logits(out / "model.onnx")
+    ner = NerModel(out)  # the exact code path the API runs
     name = f"{a.name}_onnx_int8"
-    predict(dev[:3], tok, fn)  # warm-up
+    for d in dev[:3]:  # warm-up
+        ner(d["text"])
     t0 = time.perf_counter()
-    pred = predict(dev, tok, fn)
+    pred = [{"id": d["id"], "spans": [{k: s[k] for k in ("start", "end", "label")}
+                                      for s in ner(d["text"])]} for d in dev]
     dt = time.perf_counter() - t0
     score(dev, pred, name, a.results)
     chars = sum(len(d["text"]) for d in dev)
