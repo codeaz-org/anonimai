@@ -5,12 +5,15 @@ from __future__ import annotations
 from helpers import make_iban
 
 from app.pipeline.detect import (
+    CUI_WEIGHTS,
     find_ci_series,
+    find_cuis,
     find_dates,
     find_emails,
     find_ibans,
     find_phones,
     find_plates,
+    validate_cui,
     validate_iban,
 )
 
@@ -57,6 +60,8 @@ def test_phone_formats_detected():
         "0251 123 456",       # county landline (6 digits)
         "+40 251 123 456",
         "0040211234567",
+        "(0722) 314 556",     # bracketed prefix
+        "(021) 123 4567",
     ]
     for case in cases:
         hits = find_phones(f"sunati la {case} azi")
@@ -76,6 +81,11 @@ def test_email_detection():
         "contact@exemplu-srl.ro",
         "a.b+c@sub.domeniu.ro",
     ]
+
+
+def test_email_before_sentence_end():
+    hits = find_emails("Rezultatele vor fi trimise la ion.pop@spital.ro. Multumim.")
+    assert [h.text for h in hits] == ["ion.pop@spital.ro"]
 
 
 def test_email_no_false_positive_in_urls():
@@ -134,3 +144,33 @@ def test_impossible_dates_rejected():
 def test_us_style_month_first_not_matched_as_day():
     # 05.13.1985 has month=13 -> invalid under dd.mm.yyyy assumption
     assert find_dates("on 05.13.1985 nothing") == []
+
+
+# --- CUI / CIF ----------------------------------------------------------------
+def _make_cui(body: str) -> str:
+    c = sum(int(d) * w for d, w in zip(body.zfill(9), CUI_WEIGHTS, strict=True)) * 10 % 11
+    return body + str(0 if c == 10 else c)
+
+
+def test_cui_checksum():
+    cui = _make_cui("1854729")
+    assert validate_cui(cui)
+    assert not validate_cui(cui[:-1] + str((int(cui[-1]) + 1) % 10))
+    assert not validate_cui("1")                 # too short
+    assert not validate_cui("12345678901")       # too long
+
+
+def test_cui_needs_context():
+    cui = _make_cui("1854729")
+    for text in (f"SC Exemplu SRL, CUI: {cui}", f"CIF {cui}", f"cod fiscal nr. {cui}",
+                 f"C.U.I. RO {cui}", f"cod TVA RO{cui}"):
+        hits = find_cuis(text)
+        assert len(hits) == 1, text
+        assert hits[0].meta["normalized"] == cui
+    assert find_cuis(f"factura {cui} din martie") == []       # bare number: no context
+    assert find_cuis(f"ro {cui}") == []                       # VAT prefix is uppercase only
+
+
+def test_cui_invalid_checksum_rejected():
+    cui = _make_cui("1854729")
+    assert find_cuis(f"CUI {cui[:-1]}{(int(cui[-1]) + 1) % 10}") == []

@@ -86,3 +86,26 @@ def test_does_not_flag_phones_or_dates_as_cnp():
 def test_no_match_inside_longer_alphanumeric_token():
     cnp = make_cnp(1, "88", "11", "05", "08", "117")
     assert find_cnps(f"REF{cnp}X") == []
+
+
+def test_detects_cnp_split_by_line_break():
+    cnp = make_cnp(2, "95", "01", "30", "40", "233")
+    for raw in (cnp[:6] + "\n" + cnp[6:], cnp[:7] + " \r\n  " + cnp[7:]):
+        hits = find_cnps(f"CNP: {raw}\nDiagnostic")
+        assert len(hits) == 1 and hits[0].meta["normalized"] == cnp
+        assert hits[0].text == raw.strip()
+
+
+def test_neighbouring_numbers_do_not_hide_cnp():
+    cnp = make_cnp(1, "85", "03", "12", "40", "001")
+    for text in (f"CNP {cnp} 2 zile", f"pat 12 {cnp}", f"CNP {cnp}\n12 zile"):
+        hits = find_cnps(text)
+        assert [h.text for h in hits] == [cnp], text
+
+
+def test_noisy_cnp_variants_rejected_when_invalid():
+    cnp = make_cnp(1, "85", "03", "12", "40", "001")
+    bad = cnp[:12] + str((int(cnp[12]) + 1) % 10)
+    assert find_cnps(f"CNP {bad[:6]}\n{bad[6:]}") == []        # wrapped, bad checksum
+    assert find_cnps(f"CNP {cnp[:6]}\n\n{cnp[6:]}") == []      # blank line = two numbers
+    assert find_cnps(f"CNP {cnp[:6]}  {cnp[6:]}") == []        # two spaces = two numbers

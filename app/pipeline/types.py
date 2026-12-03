@@ -20,6 +20,7 @@ IBAN = "IBAN"
 PHONE = "PHONE"
 EMAIL = "EMAIL"
 CI_SERIE = "CI_SERIE"
+CUI = "CUI"
 PLATE = "PLATE"
 DATE = "DATE"
 PERSON = "PERSON"
@@ -29,7 +30,7 @@ MEDICAL_CONDITION = "MEDICAL_CONDITION"
 JOB_TITLE_EMPLOYER_COMBO = "JOB_TITLE_EMPLOYER_COMBO"
 
 ALL_TYPES: tuple[str, ...] = (
-    CNP, IBAN, PHONE, EMAIL, CI_SERIE, PLATE, DATE,
+    CNP, IBAN, PHONE, EMAIL, CI_SERIE, CUI, PLATE, DATE,
     PERSON, ADDRESS, ORG, MEDICAL_CONDITION, JOB_TITLE_EMPLOYER_COMBO,
 )
 
@@ -40,6 +41,7 @@ TOKEN_PREFIX: dict[str, str] = {
     PHONE: "TEL",
     EMAIL: "EMAIL",
     CI_SERIE: "CI",
+    CUI: "CUI",
     PLATE: "PLATE",
     DATE: "DATE",
     PERSON: "PERS",
@@ -51,7 +53,7 @@ TOKEN_PREFIX: dict[str, str] = {
 
 # Severity used by the adversarial validation stage for leaked entities.
 HIGH_SEVERITY_TYPES = frozenset({CNP, IBAN, CI_SERIE})
-MEDIUM_SEVERITY_TYPES = frozenset({PHONE, EMAIL, DATE, PLATE, PERSON, ADDRESS})
+MEDIUM_SEVERITY_TYPES = frozenset({PHONE, EMAIL, CUI, DATE, PLATE, PERSON, ADDRESS})
 
 ENGINES = ("deterministic", "ner", "llm")
 ENGINE_PRECEDENCE = {"deterministic": 3, "ner": 2, "llm": 1}

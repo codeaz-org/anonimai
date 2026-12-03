@@ -20,18 +20,18 @@
  "fine": {
   "overall": {
    "strict": {
-    "precision": 0.8956521739130435,
-    "recall": 0.231609380019274,
-    "f1": 0.36804492087799895,
+    "precision": 0.9093816631130064,
+    "recall": 0.2740122068743977,
+    "f1": 0.4211305850407307,
     "n_gold": 3113,
-    "n_pred": 805
+    "n_pred": 938
    },
    "partial": {
-    "precision": 0.8956521739130435,
-    "recall": 0.231609380019274,
-    "f1": 0.36804492087799895,
+    "precision": 0.9104477611940298,
+    "recall": 0.2743334404111789,
+    "f1": 0.4216242902986917,
     "n_gold": 3113,
-    "n_pred": 805
+    "n_pred": 938
    }
   },
   "per_label": {
@@ -70,17 +70,17 @@
    "CNP": {
     "strict": {
      "precision": 1.0,
-     "recall": 0.8181818181818182,
-     "f1": 0.9,
+     "recall": 0.9625668449197861,
+     "f1": 0.9809264305177112,
      "n_gold": 187,
-     "n_pred": 153
+     "n_pred": 180
     },
     "partial": {
      "precision": 1.0,
-     "recall": 0.8181818181818182,
-     "f1": 0.9,
+     "recall": 0.9625668449197861,
+     "f1": 0.9809264305177112,
      "n_gold": 187,
-     "n_pred": 153
+     "n_pred": 180
     }
    },
    "DATE": {
@@ -117,18 +117,18 @@
    },
    "EMAIL": {
     "strict": {
-     "precision": 0.0,
-     "recall": 0.0,
-     "f1": 0.0,
+     "precision": 0.9866666666666667,
+     "recall": 0.9736842105263158,
+     "f1": 0.9801324503311258,
      "n_gold": 76,
-     "n_pred": 0
+     "n_pred": 75
     },
     "partial": {
-     "precision": 0.0,
-     "recall": 0.0,
-     "f1": 0.0,
+     "precision": 1.0,
+     "recall": 0.9868421052631579,
+     "f1": 0.9933774834437086,
      "n_gold": 76,
-     "n_pred": 0
+     "n_pred": 75
     }
    },
    "FACILITY": {
@@ -214,17 +214,17 @@
    "PHONE": {
     "strict": {
      "precision": 1.0,
-     "recall": 0.8097345132743363,
-     "f1": 0.8948655256723717,
+     "recall": 0.9469026548672567,
+     "f1": 0.9727272727272728,
      "n_gold": 226,
-     "n_pred": 183
+     "n_pred": 214
     },
     "partial": {
      "precision": 1.0,
-     "recall": 0.8097345132743363,
-     "f1": 0.8948655256723717,
+     "recall": 0.9469026548672567,
+     "f1": 0.9727272727272728,
      "n_gold": 226,
-     "n_pred": 183
+     "n_pred": 214
     }
    },
    "RECORD_ID": {
@@ -248,18 +248,18 @@
  "coarse": {
   "overall": {
    "strict": {
-    "precision": 1.0,
-    "recall": 0.25859299710889816,
-    "f1": 0.4109239407861153,
+    "precision": 0.9989339019189766,
+    "recall": 0.30099582396402186,
+    "f1": 0.46260182670945443,
     "n_gold": 3113,
-    "n_pred": 805
+    "n_pred": 938
    },
    "partial": {
     "precision": 1.0,
-    "recall": 0.25859299710889816,
-    "f1": 0.4109239407861153,
+    "recall": 0.30131705750080306,
+    "f1": 0.46309553196741543,
     "n_gold": 3113,
-    "n_pred": 805
+    "n_pred": 938
    }
   },
   "per_label": {
@@ -298,17 +298,17 @@
    "CNP": {
     "strict": {
      "precision": 1.0,
-     "recall": 0.8181818181818182,
-     "f1": 0.9,
+     "recall": 0.9625668449197861,
+     "f1": 0.9809264305177112,
      "n_gold": 187,
-     "n_pred": 153
+     "n_pred": 180
     },
     "partial": {
      "precision": 1.0,
-     "recall": 0.8181818181818182,
-     "f1": 0.9,
+     "recall": 0.9625668449197861,
+     "f1": 0.9809264305177112,
      "n_gold": 187,
-     "n_pred": 153
+     "n_pred": 180
     }
    },
    "DATE": {
@@ -329,18 +329,18 @@
    },
    "EMAIL": {
     "strict": {
-     "precision": 0.0,
-     "recall": 0.0,
-     "f1": 0.0,
+     "precision": 0.9866666666666667,
+     "recall": 0.9736842105263158,
+     "f1": 0.9801324503311258,
      "n_gold": 76,
-     "n_pred": 0
+     "n_pred": 75
     },
     "partial": {
-     "precision": 0.0,
-     "recall": 0.0,
-     "f1": 0.0,
+     "precision": 1.0,
+     "recall": 0.9868421052631579,
+     "f1": 0.9933774834437086,
      "n_gold": 76,
-     "n_pred": 0
+     "n_pred": 75
     }
    },
    "FACILITY": {
@@ -410,17 +410,17 @@
    "PHONE": {
     "strict": {
      "precision": 1.0,
-     "recall": 0.8097345132743363,
-     "f1": 0.8948655256723717,
+     "recall": 0.9469026548672567,
+     "f1": 0.9727272727272728,
      "n_gold": 226,
-     "n_pred": 183
+     "n_pred": 214
     },
     "partial": {
      "precision": 1.0,
-     "recall": 0.8097345132743363,
-     "f1": 0.8948655256723717,
+     "recall": 0.9469026548672567,
+     "f1": 0.9727272727272728,
      "n_gold": 226,
-     "n_pred": 183
+     "n_pred": 214
     }
    },
    "RECORD_ID": {
@@ -449,34 +449,34 @@
    "n_docs": 48,
    "fine": {
     "strict": {
-     "precision": 0.9044117647058824,
-     "recall": 0.24748490945674045,
-     "f1": 0.3886255924170616,
+     "precision": 0.9182389937106918,
+     "recall": 0.2937625754527163,
+     "f1": 0.44512195121951215,
      "n_gold": 497,
-     "n_pred": 136
+     "n_pred": 159
     },
     "partial": {
-     "precision": 0.9044117647058824,
-     "recall": 0.24748490945674045,
-     "f1": 0.3886255924170616,
+     "precision": 0.9182389937106918,
+     "recall": 0.2937625754527163,
+     "f1": 0.44512195121951215,
      "n_gold": 497,
-     "n_pred": 136
+     "n_pred": 159
     }
    },
    "coarse": {
     "strict": {
      "precision": 1.0,
-     "recall": 0.27364185110663986,
-     "f1": 0.4296998420221169,
+     "recall": 0.3199195171026157,
+     "f1": 0.4847560975609756,
      "n_gold": 497,
-     "n_pred": 136
+     "n_pred": 159
     },
     "partial": {
      "precision": 1.0,
-     "recall": 0.27364185110663986,
-     "f1": 0.4296998420221169,
+     "recall": 0.3199195171026157,
+     "f1": 0.4847560975609756,
      "n_gold": 497,
-     "n_pred": 136
+     "n_pred": 159
     }
    },
    "leak_rate": 1.0,
@@ -486,34 +486,34 @@
    "n_docs": 53,
    "fine": {
     "strict": {
-     "precision": 0.9065420560747663,
-     "recall": 0.17604355716878403,
-     "f1": 0.2948328267477204,
+     "precision": 0.9166666666666666,
+     "recall": 0.21960072595281308,
+     "f1": 0.3543191800878477,
      "n_gold": 551,
-     "n_pred": 107
+     "n_pred": 132
     },
     "partial": {
-     "precision": 0.9065420560747663,
-     "recall": 0.17604355716878403,
-     "f1": 0.2948328267477204,
+     "precision": 0.9242424242424242,
+     "recall": 0.22141560798548093,
+     "f1": 0.35724743777452417,
      "n_gold": 551,
-     "n_pred": 107
+     "n_pred": 132
     }
    },
    "coarse": {
     "strict": {
-     "precision": 1.0,
-     "recall": 0.19419237749546278,
-     "f1": 0.32522796352583583,
+     "precision": 0.9924242424242424,
+     "recall": 0.23774954627949182,
+     "f1": 0.383601756954612,
      "n_gold": 551,
-     "n_pred": 107
+     "n_pred": 132
     },
     "partial": {
      "precision": 1.0,
-     "recall": 0.19419237749546278,
-     "f1": 0.32522796352583583,
+     "recall": 0.2395644283121597,
+     "f1": 0.38653001464128844,
      "n_gold": 551,
-     "n_pred": 107
+     "n_pred": 132
     }
    },
    "leak_rate": 1.0,
@@ -523,34 +523,34 @@
    "n_docs": 188,
    "fine": {
     "strict": {
-     "precision": 0.8939670932358318,
-     "recall": 0.23646034816247583,
-     "f1": 0.3739961759082218,
+     "precision": 0.9093701996927803,
+     "recall": 0.2862669245647969,
+     "f1": 0.43545421110702465,
      "n_gold": 2068,
-     "n_pred": 547
+     "n_pred": 651
     },
     "partial": {
-     "precision": 0.8939670932358318,
-     "recall": 0.23646034816247583,
-     "f1": 0.3739961759082218,
+     "precision": 0.9109062980030722,
+     "recall": 0.2867504835589942,
+     "f1": 0.4361897756528135,
      "n_gold": 2068,
-     "n_pred": 547
+     "n_pred": 651
     }
    },
    "coarse": {
     "strict": {
-     "precision": 1.0,
-     "recall": 0.26450676982591875,
-     "f1": 0.41835564053537283,
+     "precision": 0.9984639016897081,
+     "recall": 0.31431334622823986,
+     "f1": 0.4781169547627805,
      "n_gold": 2068,
-     "n_pred": 547
+     "n_pred": 651
     },
     "partial": {
      "precision": 1.0,
-     "recall": 0.26450676982591875,
-     "f1": 0.41835564053537283,
+     "recall": 0.31479690522243714,
+     "f1": 0.47885251930856937,
      "n_gold": 2068,
-     "n_pred": 547
+     "n_pred": 651
     }
    },
    "leak_rate": 1.0,
@@ -566,43 +566,43 @@
    "n_docs": 56,
    "fine": {
     "strict": {
-     "precision": 0.891156462585034,
-     "recall": 0.22469982847341338,
-     "f1": 0.3589041095890411,
+     "precision": 0.9111111111111111,
+     "recall": 0.28130360205831906,
+     "f1": 0.4298820445609437,
      "n_gold": 583,
-     "n_pred": 147
+     "n_pred": 180
     },
     "partial": {
-     "precision": 0.891156462585034,
-     "recall": 0.22469982847341338,
-     "f1": 0.3589041095890411,
+     "precision": 0.9111111111111111,
+     "recall": 0.28130360205831906,
+     "f1": 0.4298820445609437,
      "n_gold": 583,
-     "n_pred": 147
+     "n_pred": 180
     }
    },
    "coarse": {
     "strict": {
      "precision": 1.0,
-     "recall": 0.2521440823327616,
-     "f1": 0.40273972602739727,
+     "recall": 0.30874785591766724,
+     "f1": 0.47182175622542594,
      "n_gold": 583,
-     "n_pred": 147
+     "n_pred": 180
     },
     "partial": {
      "precision": 1.0,
-     "recall": 0.2521440823327616,
-     "f1": 0.40273972602739727,
+     "recall": 0.30874785591766724,
+     "f1": 0.47182175622542594,
      "n_gold": 583,
-     "n_pred": 147
+     "n_pred": 180
     }
    },
    "leak_rate": 1.0,
    "n_leaked_docs": 56,
    "tagged_spans": {
     "n_spans": 56,
-    "coarse_strict_recall": 0.4642857142857143,
-    "coarse_partial_recall": 0.4642857142857143,
-    "span_leak_rate": 0.5357142857142857
+    "coarse_strict_recall": 0.9464285714285714,
+    "coarse_partial_recall": 0.9464285714285714,
+    "span_leak_rate": 0.05357142857142857
    }
   }
  },
@@ -790,16 +790,6 @@
   {
    "doc_id": "dev-00002",
    "kind": "missed",
-   "gold_label": "EMAIL",
-   "pred_label": null,
-   "leaked": true,
-   "left": "că rezultatele vor fi trimise pe adresa ",
-   "span": "daniela.dochioiu@gmail.com",
-   "right": ". Pentru programări, poate suna la +40 7"
-  },
-  {
-   "doc_id": "dev-00002",
-   "kind": "missed",
    "gold_label": "PERSON_STAFF",
    "pred_label": null,
    "leaked": true,
@@ -896,16 +886,6 @@
    "left": "24 9208. Pacientul p0ae fi contactat la ",
    "span": "0779 873 73",
    "right": " sau banel_nita@gmail.com.\n\nCu stimă, NE"
-  },
-  {
-   "doc_id": "dev-00003",
-   "kind": "missed",
-   "gold_label": "EMAIL",
-   "pred_label": null,
-   "leaked": true,
-   "left": "ul p0ae fi contactat la 0779 873 73 sau ",
-   "span": "banel_nita@gmail.com",
-   "right": ".\n\nCu stimă, NEMEȘ Manuela\nPoliclinica M"
   },
   {
    "doc_id": "dev-00003",
@@ -1420,16 +1400,6 @@
   {
    "doc_id": "dev-00010",
    "kind": "missed",
-   "gold_label": "EMAIL",
-   "pred_label": null,
-   "leaked": true,
-   "left": "că rezultatele vor fi trimise pe adresa ",
-   "span": "adiaconu@gmail.com",
-   "right": ". Pentru programări, poate suna la 0040 "
-  },
-  {
-   "doc_id": "dev-00010",
-   "kind": "missed",
    "gold_label": "PERSON_STAFF",
    "pred_label": null,
    "leaked": true,
@@ -1506,16 +1476,6 @@
    "left": "u am primit confirmare.\nFamilia doamnei ",
    "span": "Gheorghiu",
    "right": " a cerut ca facturile sa fie achitate in"
-  },
-  {
-   "doc_id": "dev-00011",
-   "kind": "missed",
-   "gold_label": "EMAIL",
-   "pred_label": null,
-   "leaked": true,
-   "left": "poate fi contactata la 0769 445 228 sau ",
-   "span": "vgheorghiu@gmail.com",
-   "right": ".\n\nCu stima,\nOlimpiu Dobre\nSpitalul de B"
   },
   {
    "doc_id": "dev-00011",
@@ -2030,16 +1990,6 @@
   {
    "doc_id": "dev-00018",
    "kind": "missed",
-   "gold_label": "EMAIL",
-   "pred_label": null,
-   "leaked": true,
-   "left": " că rezultatele vor fi trlmise pe adrea ",
-   "span": "dinu_ababei@gmai1.com",
-   "right": ". Pentru programări, poate suna la 07353"
-  },
-  {
-   "doc_id": "dev-00018",
-   "kind": "missed",
    "gold_label": "PERSON_STAFF",
    "pred_label": null,
    "leaked": true,
@@ -2116,16 +2066,6 @@
    "left": "ar nu am prlmit confirmarc.\nFamilia lui ",
    "span": "Dochioiu",
    "right": " a cerut ca facurile să fie achitate in "
-  },
-  {
-   "doc_id": "dev-00019",
-   "kind": "missed",
-   "gold_label": "EMAIL",
-   "pred_label": null,
-   "leaked": true,
-   "left": "oate fi contacat la +40 745 937 279 sau ",
-   "span": "theodor_dochioiu@yahoo.com",
-   "right": ".\n\nCu simă,\nFloriaria Nistor\nSpitalvl Mu"
   },
   {
    "doc_id": "dev-00019",
@@ -2510,16 +2450,6 @@
   {
    "doc_id": "dev-00024",
    "kind": "missed",
-   "gold_label": "PHONE",
-   "pred_label": null,
-   "leaked": true,
-   "left": "0298309912\nAdresa: str. Ababei\nTelefon: ",
-   "span": "(0716) 556 409",
-   "right": "\n\nDiagnostic prezumtiv: litiaza biliara\n"
-  },
-  {
-   "doc_id": "dev-00024",
-   "kind": "missed",
    "gold_label": "PERSON_STAFF",
    "pred_label": null,
    "leaked": true,
@@ -2670,16 +2600,6 @@
   {
    "doc_id": "dev-00026",
    "kind": "missed",
-   "gold_label": "EMAIL",
-   "pred_label": null,
-   "leaked": true,
-   "left": "ca rezultatele vor fi trimise pe adresa ",
-   "span": "popescu.ieremia73@mail.ro",
-   "right": ". Pentru programari, poate suna la 07472"
-  },
-  {
-   "doc_id": "dev-00026",
-   "kind": "missed",
    "gold_label": "PERSON_STAFF",
    "pred_label": null,
    "leaked": true,
@@ -2756,16 +2676,6 @@
    "left": "ar nu am primit confirmare.\nFamilia lui ",
    "span": "Nemeș",
    "right": " a cerut ca facturile să fie achitate în"
-  },
-  {
-   "doc_id": "dev-00027",
-   "kind": "missed",
-   "gold_label": "EMAIL",
-   "pred_label": null,
-   "leaked": true,
-   "left": "te fi contactat la 0040 216 641 562 sau ",
-   "span": "axinte.nemes@example.ro",
-   "right": ".\n\nCu stimă,\nEmil Stoica\nInstitutul de C"
   },
   {
    "doc_id": "dev-00027",
@@ -3020,16 +2930,6 @@
   {
    "doc_id": "dev-00031",
    "kind": "missed",
-   "gold_label": "PHONE",
-   "pred_label": null,
-   "leaked": true,
-   "left": " Beius\nSecţia Medicină Internă\nTelefon: ",
-   "span": "(0771) 507 050",
-   "right": "\n\nSCRISOARE MEDICALĂ\n\nNr. foaie de obser"
-  },
-  {
-   "doc_id": "dev-00031",
-   "kind": "missed",
    "gold_label": "RECORD_ID",
    "pred_label": null,
    "leaked": true,
@@ -3200,16 +3100,6 @@
   {
    "doc_id": "dev-00033",
    "kind": "missed",
-   "gold_label": "CNP",
-   "pred_label": null,
-   "leaked": true,
-   "left": "08/2023\n\nNume pacient: Tamara Nita\nCNP: ",
-   "span": "2741\n219522019",
-   "right": "        Varsta: 48 ani\nData recoltarii: "
-  },
-  {
-   "doc_id": "dev-00033",
-   "kind": "missed",
    "gold_label": "AGE",
    "pred_label": null,
    "leaked": true,
@@ -3286,16 +3176,6 @@
    "left": "cu atorvastatină 20 mg.\n\nI-am comunicat ",
    "span": "Didinei Ionescu",
    "right": " că rezultatele vor fi trimise pe adresa"
-  },
-  {
-   "doc_id": "dev-00034",
-   "kind": "missed",
-   "gold_label": "EMAIL",
-   "pred_label": null,
-   "leaked": true,
-   "left": "că rezultatele vor fi trimise pe adresa ",
-   "span": "ionescu.didina18@yahoo.com",
-   "right": ". Pentru programări, sună la 0040 210 38"
   },
   {
    "doc_id": "dev-00034",
@@ -3386,26 +3266,6 @@
    "left": "ar nu am primit confirmare.\nFamilia lui ",
    "span": "Popa",
    "right": " a cerut ca facturile să fie achitate în"
-  },
-  {
-   "doc_id": "dev-00035",
-   "kind": "missed",
-   "gold_label": "PHONE",
-   "pred_label": null,
-   "leaked": true,
-   "left": "2 5169.\nPacientul poate fi contactat la ",
-   "span": "(0799) 270 739",
-   "right": " sau popa.corneliu87@yahoo.com.\n\nCu stim"
-  },
-  {
-   "doc_id": "dev-00035",
-   "kind": "missed",
-   "gold_label": "EMAIL",
-   "pred_label": null,
-   "leaked": true,
-   "left": "oate fi contactat la (0799) 270 739 sau ",
-   "span": "popa.corneliu87@yahoo.com",
-   "right": ".\n\nCu stimă,\nAneta Eftimie\nCabinetul Med"
   },
   {
    "doc_id": "dev-00035",
@@ -3660,16 +3520,6 @@
   {
    "doc_id": "dev-00039",
    "kind": "missed",
-   "gold_label": "PHONE",
-   "pred_label": null,
-   "leaked": true,
-   "left": "iu\nSecția Medicină Internă\nTel. sccție: ",
-   "span": "(0716) 676 629",
-   "right": " \nSCRISOAR MEDICALĂ\n Nr. foaie de observ"
-  },
-  {
-   "doc_id": "dev-00039",
-   "kind": "missed",
    "gold_label": "RECORD_ID",
    "pred_label": null,
    "leaked": true,
@@ -3810,16 +3660,6 @@
   {
    "doc_id": "dev-00040",
    "kind": "missed",
-   "gold_label": "PHONE",
-   "pred_label": null,
-   "leaked": true,
-   "left": "Ap. 179, Magurele, jud. Tasnad\nTelefon: ",
-   "span": "(0751) 308 858",
-   "right": "\n\nDiagnostic prezumtiv: pneumonie comuni"
-  },
-  {
-   "doc_id": "dev-00040",
-   "kind": "missed",
    "gold_label": "PERSON_STAFF",
    "pred_label": null,
    "leaked": true,
@@ -3950,16 +3790,6 @@
   {
    "doc_id": "dev-00042",
    "kind": "missed",
-   "gold_label": "EMAIL",
-   "pred_label": null,
-   "leaked": true,
-   "left": "că rezultatele vor fi trimise pe adresa ",
-   "span": "zeno_aanei@yahoo.com",
-   "right": ". Pentru programări, sună la 0748870861."
-  },
-  {
-   "doc_id": "dev-00042",
-   "kind": "missed",
    "gold_label": "PERSON_STAFF",
    "pred_label": null,
    "leaked": true,
@@ -4046,16 +3876,6 @@
    "left": "u am primit confirmare.\nFamilia doamnei ",
    "span": "Albu",
    "right": " a cerut ca facturile să fie achitate în"
-  },
-  {
-   "doc_id": "dev-00043",
-   "kind": "missed",
-   "gold_label": "EMAIL",
-   "pred_label": null,
-   "leaked": true,
-   "left": "poate fi contactată la 0767 669 210 sau ",
-   "span": "albu.floarea85@example.ro",
-   "right": ".\n\nCu stimă,\nCazimir Ionescu\nSpitalul de"
   },
   {
    "doc_id": "dev-00043",
@@ -4580,16 +4400,6 @@
   {
    "doc_id": "dev-00050",
    "kind": "missed",
-   "gold_label": "EMAIL",
-   "pred_label": null,
-   "leaked": true,
-   "left": "ă rezultatele vor fi trirnise pe adresa ",
-   "span": "iustinian.marin@exornple.ro",
-   "right": ". Pentru pogramăi, sună la 0760.647.776."
-  },
-  {
-   "doc_id": "dev-00050",
-   "kind": "missed",
    "gold_label": "PERSON_STAFF",
    "pred_label": null,
    "leaked": true,
@@ -4676,16 +4486,6 @@
    "left": "u am primit confirmare.\nFamilia doamnei ",
    "span": "Mazilescu",
    "right": " a cerut ca facturile să fie achitate în"
-  },
-  {
-   "doc_id": "dev-00051",
-   "kind": "missed",
-   "gold_label": "EMAIL",
-   "pred_label": null,
-   "leaked": true,
-   "left": "e fi contactată la 0040 760 261 978 sau ",
-   "span": "mazilescu.axenia77@mail.ro",
-   "right": ".\n\nCu stimă,\nA. Florea\nCentrul Medical E"
   },
   {
    "doc_id": "dev-00051",
@@ -4899,16 +4699,6 @@
   },
   {
    "doc_id": "dev-00054",
-   "kind": "missed",
-   "gold_label": "CNP",
-   "pred_label": null,
-   "leaked": true,
-   "left": "\n\nPacient: Sebastian Gheorghiu     CNP: ",
-   "span": "509092701\n8630",
-   "right": "\nData nasterii: 27/09/2009\nAsigurat CNAS"
-  },
-  {
-   "doc_id": "dev-00054",
    "kind": "wrong_label",
    "gold_label": "DATE_OF_BIRTH",
    "pred_label": "DATE",
@@ -4976,16 +4766,6 @@
    "left": ": 787240\nPacient: Suciu Ilarion, vârsta ",
    "span": "12",
    "right": " ani\nCNP: 5121207\n207482\nData nașterii: "
-  },
-  {
-   "doc_id": "dev-00055",
-   "kind": "missed",
-   "gold_label": "CNP",
-   "pred_label": null,
-   "leaked": true,
-   "left": "ient: Suciu Ilarion, vârsta 12 ani\nCNP: ",
-   "span": "5121207\n207482",
-   "right": "\nData nașterii: 7 decembrie 2012\nDomicil"
   },
   {
    "doc_id": "dev-00055",
@@ -5220,16 +5000,6 @@
   {
    "doc_id": "dev-00058",
    "kind": "missed",
-   "gold_label": "EMAIL",
-   "pred_label": null,
-   "leaked": true,
-   "left": "că rezultatele vor fi trimise pe adresa ",
-   "span": "dpreda@mail.ro",
-   "right": ". Pentru programări, sună la 0040 755 03"
-  },
-  {
-   "doc_id": "dev-00058",
-   "kind": "missed",
    "gold_label": "PERSON_STAFF",
    "pred_label": null,
    "leaked": true,
@@ -5306,16 +5076,6 @@
    "left": "u am primit confirmare.\nFamilia doamnei ",
    "span": "Nistor",
    "right": " a cerut ca facturile să fie achitate în"
-  },
-  {
-   "doc_id": "dev-00059",
-   "kind": "missed",
-   "gold_label": "EMAIL",
-   "pred_label": null,
-   "leaked": true,
-   "left": "a poate fi contactată la 0798000788 sau ",
-   "span": "hortensia_nistor@example.ro",
-   "right": ".\n\nCu stimă,\nNemeș Jenel\nLaboratorul Tom"
   },
   {
    "doc_id": "dev-00059",
@@ -5519,16 +5279,6 @@
   },
   {
    "doc_id": "dev-00062",
-   "kind": "missed",
-   "gold_label": "CNP",
-   "pred_label": null,
-   "leaked": true,
-   "left": "-758267\n\nPacient: Filip Tabacu     CNP: ",
-   "span": "1671001\n307729",
-   "right": "\nData nașterii: 01.10.1967\nAsigurat CNAS"
-  },
-  {
-   "doc_id": "dev-00062",
    "kind": "wrong_label",
    "gold_label": "DATE_OF_BIRTH",
    "pred_label": "DATE",
@@ -5606,16 +5356,6 @@
    "left": "Pacient: Stănescu Florica, în vârstă de ",
    "span": "52",
    "right": " ani\nCNP: 27008\n06307221\nData nașterii: "
-  },
-  {
-   "doc_id": "dev-00063",
-   "kind": "missed",
-   "gold_label": "CNP",
-   "pred_label": null,
-   "leaked": true,
-   "left": "nescu Florica, în vârstă de 52 ani\nCNP: ",
-   "span": "27008\n06307221",
-   "right": "\nData nașterii: 1970-08-06\nDomiciliu: Bd"
   },
   {
    "doc_id": "dev-00063",
@@ -5860,16 +5600,6 @@
   {
    "doc_id": "dev-00066",
    "kind": "missed",
-   "gold_label": "EMAIL",
-   "pred_label": null,
-   "leaked": true,
-   "left": "că rezultatele vor fi trimise pe adresa ",
-   "span": "tomescu.teohari82@gmail.com",
-   "right": ". Pentru programări, poate suna la 07701"
-  },
-  {
-   "doc_id": "dev-00066",
-   "kind": "missed",
    "gold_label": "PERSON_STAFF",
    "pred_label": null,
    "leaked": true,
@@ -5966,16 +5696,6 @@
    "left": "61l497.\nPacientul poate fi contactat la ",
    "span": "073322107",
    "right": " sau pamfil.nistor@example.ro.\n\nCu stimă"
-  },
-  {
-   "doc_id": "dev-00067",
-   "kind": "missed",
-   "gold_label": "EMAIL",
-   "pred_label": null,
-   "leaked": true,
-   "left": "tul poate fi contactat la 073322107 sau ",
-   "span": "pamfil.nistor@example.ro",
-   "right": ".\n\nCu stimă,\nPREDA Emanuil\nSpita1ul Muni"
   },
   {
    "doc_id": "dev-00067",
@@ -6510,16 +6230,6 @@
   {
    "doc_id": "dev-00074",
    "kind": "missed",
-   "gold_label": "EMAIL",
-   "pred_label": null,
-   "leaked": true,
-   "left": "că rezultatele vor fi trimise pe adresa ",
-   "span": "georgel.dumitrescu@gmail.com",
-   "right": ". Pentru programări, sună la +40 781 032"
-  },
-  {
-   "doc_id": "dev-00074",
-   "kind": "missed",
    "gold_label": "PERSON_STAFF",
    "pred_label": null,
    "leaked": true,
@@ -6596,16 +6306,6 @@
    "left": "le, dar nu am primit confirmre.\nFamilia ",
    "span": "Dumitrescului",
    "right": " a cerut ca facturile să fie achitate în"
-  },
-  {
-   "doc_id": "dev-00075",
-   "kind": "missed",
-   "gold_label": "EMAIL",
-   "pred_label": null,
-   "leaked": true,
-   "left": " poote fi contactat la 0215 050 628 sau ",
-   "span": "bdumitrescu@mail.ro",
-   "right": ".\n\nCu timă,\nCatrina iaconescu\nSpitalul C"
   },
   {
    "doc_id": "dev-00075",
@@ -7040,16 +6740,6 @@
   {
    "doc_id": "dev-00081",
    "kind": "missed",
-   "gold_label": "CNP",
-   "pred_label": null,
-   "leaked": true,
-   "left": "025\n\nNume pacient: Oprea Giorgiana\nCNP: ",
-   "span": "266021024\n4544",
-   "right": "        Vârsta: 59 ani\nData recoltării: "
-  },
-  {
-   "doc_id": "dev-00081",
-   "kind": "missed",
    "gold_label": "AGE",
    "pred_label": null,
    "leaked": true,
@@ -7126,16 +6816,6 @@
    "left": "cu albutamol spray.\n\nI-am comunicot lui ",
    "span": "Dinu Aanei",
    "right": " că rezultatele vor fi trimise pe adrcsa"
-  },
-  {
-   "doc_id": "dev-00082",
-   "kind": "missed",
-   "gold_label": "EMAIL",
-   "pred_label": null,
-   "leaked": true,
-   "left": "că rezultatele vor fi trimise pe adrcsa ",
-   "span": "daanei@example.ro",
-   "right": ". Pentru rogramări, sună la 070097371.\n\n"
   },
   {
    "doc_id": "dev-00082",
@@ -7230,16 +6910,6 @@
   {
    "doc_id": "dev-00083",
    "kind": "missed",
-   "gold_label": "EMAIL",
-   "pred_label": null,
-   "leaked": true,
-   "left": "ate fi contactat la +40 751 847 360 sau ",
-   "span": "dorel.nistor@gmail.com",
-   "right": ".\n\nCu stimă,\nD. Dumitrescu\nSpitalul Clin"
-  },
-  {
-   "doc_id": "dev-00083",
-   "kind": "missed",
    "gold_label": "PERSON_STAFF",
    "pred_label": null,
    "leaked": true,
@@ -7316,16 +6986,6 @@
    "left": "Pantelimon\nPersoană de contact: familia ",
    "span": "Florea",
    "right": ", tel. (0752) 014 311\n\nMotivul prezentăr"
-  },
-  {
-   "doc_id": "dev-00084",
-   "kind": "missed",
-   "gold_label": "PHONE",
-   "pred_label": null,
-   "leaked": true,
-   "left": "rsoană de contact: familia Florea, tel. ",
-   "span": "(0752) 014 311",
-   "right": "\n\nMotivul prezentării: traumatism\nTriaj:"
   },
   {
    "doc_id": "dev-00084",
@@ -7610,16 +7270,6 @@
   {
    "doc_id": "dev-00088",
    "kind": "missed",
-   "gold_label": "CNP",
-   "pred_label": null,
-   "leaked": true,
-   "left": "mona Tomescu\nCNP / cod unic asigura re: ",
-   "span": "602031710\n7713",
-   "right": "\nNr. card de sănătae: 806423490930747460"
-  },
-  {
-   "doc_id": "dev-00088",
-   "kind": "missed",
    "gold_label": "INSURANCE_ID",
    "pred_label": null,
    "leaked": true,
@@ -7686,16 +7336,6 @@
    "left": "MEDICALE    Nr. P7680994\n\nNume pacient: ",
    "span": "Heracleea Erie",
    "right": "\nCNP: 247100418\n8559        Vârsta: 77 a"
-  },
-  {
-   "doc_id": "dev-00089",
-   "kind": "missed",
-   "gold_label": "CNP",
-   "pred_label": null,
-   "leaked": true,
-   "left": "0994\n\nNume pacient: Heracleea Erie\nCNP: ",
-   "span": "247100418\n8559",
-   "right": "        Vârsta: 77 ani\nData reco1tării: "
   },
   {
    "doc_id": "dev-00089",
@@ -7810,16 +7450,6 @@
   {
    "doc_id": "dev-00090",
    "kind": "missed",
-   "gold_label": "EMAIL",
-   "pred_label": null,
-   "leaked": true,
-   "left": "că rezultatele vor fi trimise pe adresa ",
-   "span": "fiodor.tomescu@mail.ro",
-   "right": ". Pentru programări, sună la 0766954346."
-  },
-  {
-   "doc_id": "dev-00090",
-   "kind": "missed",
    "gold_label": "PERSON_STAFF",
    "pred_label": null,
    "leaked": true,
@@ -7900,16 +7530,6 @@
   {
    "doc_id": "dev-00091",
    "kind": "missed",
-   "gold_label": "EMAIL",
-   "pred_label": null,
-   "leaked": true,
-   "left": "ate fi contactat la +40 719 214 167 sau ",
-   "span": "cionescu@yahoo.com",
-   "right": ".\n\nCu stimă,\nM. Nemeş\nSpitalul Orăşenesc"
-  },
-  {
-   "doc_id": "dev-00091",
-   "kind": "missed",
    "gold_label": "PERSON_STAFF",
    "pred_label": null,
    "leaked": true,
@@ -7960,16 +7580,6 @@
   {
    "doc_id": "dev-00092",
    "kind": "missed",
-   "gold_label": "CNP",
-   "pred_label": null,
-   "leaked": true,
-   "left": "1.2024, ora 24:15\nNume: Romeo Niță\nCNP: ",
-   "span": "16612\n12390040",
-   "right": "\nVârsta: 57\nAdresa: Intrarea Olimpia Man"
-  },
-  {
-   "doc_id": "dev-00092",
-   "kind": "missed",
    "gold_label": "AGE",
    "pred_label": null,
    "leaked": true,
@@ -7996,16 +7606,6 @@
    "left": "oc. Roseti\nPersoană de contact: familia ",
    "span": "Niță",
    "right": ", tel. (0214) 461 462\n\nMotivul prezentăr"
-  },
-  {
-   "doc_id": "dev-00092",
-   "kind": "missed",
-   "gold_label": "PHONE",
-   "pred_label": null,
-   "leaked": true,
-   "left": "Persoană de contact: familia Niță, tel. ",
-   "span": "(0214) 461 462",
-   "right": "\n\nMotivul prezentării: traumatism\nTriaj:"
   },
   {
    "doc_id": "dev-00092",
@@ -8430,16 +8030,6 @@
   {
    "doc_id": "dev-00098",
    "kind": "missed",
-   "gold_label": "EMAIL",
-   "pred_label": null,
-   "leaked": true,
-   "left": "ca rezultatele vor fi trimise pe adresa ",
-   "span": "stan.isabela99@gmall.com",
-   "right": ". Pentru programari, o ate suna la 0040 "
-  },
-  {
-   "doc_id": "dev-00098",
-   "kind": "missed",
    "gold_label": "PERSON_STAFF",
    "pred_label": null,
    "leaked": true,
@@ -8520,26 +8110,6 @@
   {
    "doc_id": "dev-00099",
    "kind": "missed",
-   "gold_label": "PHONE",
-   "pred_label": null,
-   "leaked": true,
-   "left": "7 1961.\nPacientul poate fi contactat la ",
-   "span": "(0218) 229 920",
-   "right": " sau gdochioiu@yahoo.com.\n\nCu stimă,\nArd"
-  },
-  {
-   "doc_id": "dev-00099",
-   "kind": "missed",
-   "gold_label": "EMAIL",
-   "pred_label": null,
-   "leaked": true,
-   "left": "oate fi contactat la (0218) 229 920 sau ",
-   "span": "gdochioiu@yahoo.com",
-   "right": ".\n\nCu stimă,\nArdelean Nora\nSpitalul Orăş"
-  },
-  {
-   "doc_id": "dev-00099",
-   "kind": "missed",
    "gold_label": "PERSON_STAFF",
    "pred_label": null,
    "leaked": true,
@@ -8616,16 +8186,6 @@
    "left": " Pogoanele\nPersoană de contact: familia ",
    "span": "Ababei",
    "right": ", tel. (0764) 891 683\n\nMotivul prezentăr"
-  },
-  {
-   "doc_id": "dev-00100",
-   "kind": "missed",
-   "gold_label": "PHONE",
-   "pred_label": null,
-   "leaked": true,
-   "left": "rsoană de contact: familia Ababei, tel. ",
-   "span": "(0764) 891 683",
-   "right": "\n\nMotivul prezentării: durere toracică\nT"
   },
   {
    "doc_id": "dev-00100",
@@ -9050,16 +8610,6 @@
   {
    "doc_id": "dev-00106",
    "kind": "missed",
-   "gold_label": "EMAIL",
-   "pred_label": null,
-   "leaked": true,
-   "left": "că rezultatele vor fi trlmise pe adresa ",
-   "span": "diana.eorgescu@mail.ro",
-   "right": ". Pentru rogramări, poate suna lo O74754"
-  },
-  {
-   "doc_id": "dev-00106",
-   "kind": "missed",
    "gold_label": "PHONE",
    "pred_label": null,
    "leaked": true,
@@ -9150,16 +8700,6 @@
   {
    "doc_id": "dev-00107",
    "kind": "missed",
-   "gold_label": "EMAIL",
-   "pred_label": null,
-   "leaked": true,
-   "left": "ate fi contactat la +40 751 326 765 sau ",
-   "span": "stan.achim82@mail.ro",
-   "right": ".\n\nCu stimă,\nManole Nistor\nCabinetul Med"
-  },
-  {
-   "doc_id": "dev-00107",
-   "kind": "missed",
    "gold_label": "PERSON_STAFF",
    "pred_label": null,
    "leaked": true,
@@ -9236,16 +8776,6 @@
    "left": "nic de Sus\nPersoană de contact: familia ",
    "span": "Dobre",
    "right": ", tel. (0781) 010 874\n\nMotivul prezentăr"
-  },
-  {
-   "doc_id": "dev-00108",
-   "kind": "missed",
-   "gold_label": "PHONE",
-   "pred_label": null,
-   "leaked": true,
-   "left": "ersoană de contact: familia Dobre, tel. ",
-   "span": "(0781) 010 874",
-   "right": "\n\nMotivul prezentării: febră\nTriaj: cod "
   },
   {
    "doc_id": "dev-00108",
@@ -9700,16 +9230,6 @@
   {
    "doc_id": "dev-00114",
    "kind": "missed",
-   "gold_label": "EMAIL",
-   "pred_label": null,
-   "leaked": true,
-   "left": "ca rezultatele vor fi trimise pe adresa ",
-   "span": "alice.eftimie@gmail.com",
-   "right": ". Pentru programari, poate suna la 0040 "
-  },
-  {
-   "doc_id": "dev-00114",
-   "kind": "missed",
    "gold_label": "PERSON_STAFF",
    "pred_label": null,
    "leaked": true,
@@ -9786,26 +9306,6 @@
    "left": "ar nu am primit confirmare.\nFamilia lui ",
    "span": "Georgescu",
    "right": " a cerut ca facturile să fie achitate în"
-  },
-  {
-   "doc_id": "dev-00115",
-   "kind": "missed",
-   "gold_label": "PHONE",
-   "pred_label": null,
-   "leaked": true,
-   "left": "173550.\nPacientul poate fi contactat la ",
-   "span": "(0731) 223 257",
-   "right": " sau bgeorgescu@mail.ro.\n\nCu stimă,\nErem"
-  },
-  {
-   "doc_id": "dev-00115",
-   "kind": "missed",
-   "gold_label": "EMAIL",
-   "pred_label": null,
-   "leaked": true,
-   "left": "oate fi contactat la (0731) 223 257 sau ",
-   "span": "bgeorgescu@mail.ro",
-   "right": ".\n\nCu stimă,\nEremia Diaconu\nCabinetul Me"
   },
   {
    "doc_id": "dev-00115",
@@ -10360,16 +9860,6 @@
   {
    "doc_id": "dev-00122",
    "kind": "missed",
-   "gold_label": "EMAIL",
-   "pred_label": null,
-   "leaked": true,
-   "left": "că rezultatele vor fi trimise pe adresa ",
-   "span": "dumitrescu.petrut18@gmail.com",
-   "right": ". Pentru programări, poate suna la 07450"
-  },
-  {
-   "doc_id": "dev-00122",
-   "kind": "missed",
    "gold_label": "PERSON_STAFF",
    "pred_label": null,
    "leaked": true,
@@ -10446,16 +9936,6 @@
    "left": "ar nu am primit confirmare.\nFamilia lui ",
    "span": "Nistor",
    "right": " a cerut ca facturile să fie achitate în"
-  },
-  {
-   "doc_id": "dev-00123",
-   "kind": "missed",
-   "gold_label": "EMAIL",
-   "pred_label": null,
-   "leaked": true,
-   "left": "ate fi contactat la +40 724 677 489 sau ",
-   "span": "norman_nistor@yahoo.com",
-   "right": ".\n\nCu stimă,\nAlbu Livia\nLaboratorul Dobr"
   },
   {
    "doc_id": "dev-00123",
@@ -11000,16 +10480,6 @@
   {
    "doc_id": "dev-00130",
    "kind": "missed",
-   "gold_label": "EMAIL",
-   "pred_label": null,
-   "leaked": true,
-   "left": "că rezultatele vor fi trimise pe adresa ",
-   "span": "tionita@mail.ro",
-   "right": ". Pentru programări, sună la 0040 213 79"
-  },
-  {
-   "doc_id": "dev-00130",
-   "kind": "missed",
    "gold_label": "PERSON_STAFF",
    "pred_label": null,
    "leaked": true,
@@ -11090,16 +10560,6 @@
   {
    "doc_id": "dev-00131",
    "kind": "missed",
-   "gold_label": "EMAIL",
-   "pred_label": null,
-   "leaked": true,
-   "left": "ul poate fi contactat la 0219661573 sau ",
-   "span": "dominic.dima@gmail.com",
-   "right": ".\n\nCu stimă,\nDoru Ioniță\nSpitalul Clinic"
-  },
-  {
-   "doc_id": "dev-00131",
-   "kind": "missed",
    "gold_label": "PERSON_STAFF",
    "pred_label": null,
    "leaked": true,
@@ -11146,16 +10606,6 @@
    "left": "1 \nData/ora: 09/04/2023, oro 3:15\nNume: ",
    "span": "Călin Ionescu",
    "right": "\nCNP: 18806\n26160970\nVârsta: 34\nAdresa: "
-  },
-  {
-   "doc_id": "dev-00132",
-   "kind": "missed",
-   "gold_label": "CNP",
-   "pred_label": null,
-   "leaked": true,
-   "left": "2023, oro 3:15\nNume: Călin Ionescu\nCNP: ",
-   "span": "18806\n26160970",
-   "right": "\nVârsta: 34\nAdresa: sr. Denisa Tabacu Nr"
   },
   {
    "doc_id": "dev-00132",
@@ -11346,16 +10796,6 @@
    "left": "",
    "span": "Spitalul Orășenesc Bumbesti-Jiu",
    "right": "\nSecția Medicină Internă\nTel. secție: (0"
-  },
-  {
-   "doc_id": "dev-00135",
-   "kind": "missed",
-   "gold_label": "PHONE",
-   "pred_label": null,
-   "leaked": true,
-   "left": "iu\nSecția Medicină Internă\nTel. secție: ",
-   "span": "(0217) 560 061",
-   "right": "\n\nSCRISOARE MEDICALĂ\n\nNr. foaie de obser"
   },
   {
    "doc_id": "dev-00135",
@@ -11610,16 +11050,6 @@
   {
    "doc_id": "dev-00138",
    "kind": "missed",
-   "gold_label": "EMAIL",
-   "pred_label": null,
-   "leaked": true,
-   "left": "că rezultatele vor fi trimise pe adresa ",
-   "span": "titus_nita@example.ro",
-   "right": ". Pentru programări, poate suna la 07981"
-  },
-  {
-   "doc_id": "dev-00138",
-   "kind": "missed",
    "gold_label": "PERSON_STAFF",
    "pred_label": null,
    "leaked": true,
@@ -11696,16 +11126,6 @@
    "left": "ar nu am primit confirmare.\nFamilia lui ",
    "span": "Toma",
    "right": " a cerut ca facturile să fie achitate în"
-  },
-  {
-   "doc_id": "dev-00139",
-   "kind": "missed",
-   "gold_label": "EMAIL",
-   "pred_label": null,
-   "leaked": true,
-   "left": " poate fi contactat la 0783.864.645 sau ",
-   "span": "emanuel_toma@example.ro",
-   "right": ".\n\nCu stimă,\nARDELEAN Ionelia\nClinica Me"
   },
   {
    "doc_id": "dev-00139",
@@ -11926,16 +11346,6 @@
    "left": "MEDICALĂ  Seria 244 N. 999065\n\nPacient: ",
    "span": "Georgescu Liviu",
    "right": "     CNP: 1721\n008301757\nData nașterii: "
-  },
-  {
-   "doc_id": "dev-00142",
-   "kind": "missed",
-   "gold_label": "CNP",
-   "pred_label": null,
-   "leaked": true,
-   "left": "9065\n\nPacient: Georgescu Liviu     CNP: ",
-   "span": "1721\n008301757",
-   "right": "\nData nașterii: 8 octombrie 1972 Asigura"
   },
   {
    "doc_id": "dev-00142",
@@ -12200,16 +11610,6 @@
   {
    "doc_id": "dev-00145",
    "kind": "missed",
-   "gold_label": "PHONE",
-   "pred_label": null,
-   "leaked": true,
-   "left": "unicate telefonic Dumitrei Gheorghiu la ",
-   "span": "(0795) 649 100",
-   "right": ".\nValidat: biolog Smaranda Dinu\n"
-  },
-  {
-   "doc_id": "dev-00145",
-   "kind": "missed",
    "gold_label": "PERSON_STAFF",
    "pred_label": null,
    "leaked": true,
@@ -12266,16 +11666,6 @@
    "left": "i cu ramipril 5 mg.\n\nI-am comunicat lui ",
    "span": "Cristea Dochioiu",
    "right": " că rezultatele vor fi trimise pe adresa"
-  },
-  {
-   "doc_id": "dev-00146",
-   "kind": "missed",
-   "gold_label": "EMAIL",
-   "pred_label": null,
-   "leaked": true,
-   "left": "că rezultatele vor fi trimise pe adresa ",
-   "span": "cristea.dochioiu@example.ro",
-   "right": ". Pentru programări, sună la 0212.440.08"
   },
   {
    "doc_id": "dev-00146",
@@ -12360,16 +11750,6 @@
   {
    "doc_id": "dev-00147",
    "kind": "missed",
-   "gold_label": "EMAIL",
-   "pred_label": null,
-   "leaked": true,
-   "left": "te fi contactat la 0040 779 415 186 sau ",
-   "span": "tudor.andrian55@example.ro",
-   "right": ".\n\nCu stimă,\nPușcașu Vera\nSpitalul Orășe"
-  },
-  {
-   "doc_id": "dev-00147",
-   "kind": "missed",
    "gold_label": "PERSON_STAFF",
    "pred_label": null,
    "leaked": true,
@@ -12446,16 +11826,6 @@
    "left": "483, Peris\nPersoană de contact: familia ",
    "span": "Stan",
    "right": ", tel. (0736) 713 799\n\nMotivul prezentăr"
-  },
-  {
-   "doc_id": "dev-00148",
-   "kind": "missed",
-   "gold_label": "PHONE",
-   "pred_label": null,
-   "leaked": true,
-   "left": "Persoană de contact: familia Stan, tel. ",
-   "span": "(0736) 713 799",
-   "right": "\n\nMotivul prezentării: febră\nTriaj: cod "
   },
   {
    "doc_id": "dev-00148",
@@ -12920,16 +12290,6 @@
   {
    "doc_id": "dev-00154",
    "kind": "missed",
-   "gold_label": "EMAIL",
-   "pred_label": null,
-   "leaked": true,
-   "left": "că rezultatele vor fi trimise pe adresa ",
-   "span": "gdobre@mail.ro",
-   "right": ". Pentru programări, sună la 0040 211 72"
-  },
-  {
-   "doc_id": "dev-00154",
-   "kind": "missed",
    "gold_label": "PERSON_STAFF",
    "pred_label": null,
    "leaked": true,
@@ -13006,16 +12366,6 @@
    "left": "u am primit confirmare.\nFamilia doamnei ",
    "span": "Mocanu",
    "right": " a cerut ca facturile să fie achitate în"
-  },
-  {
-   "doc_id": "dev-00155",
-   "kind": "missed",
-   "gold_label": "EMAIL",
-   "pred_label": null,
-   "leaked": true,
-   "left": "te fi contactată la +40 787 187 198 sau ",
-   "span": "mocanu.timea21@yahoo.com",
-   "right": ".\n\nCu stimă,\nDIACONU Leontin\nCentrul Med"
   },
   {
    "doc_id": "dev-00155",
@@ -13400,16 +12750,6 @@
   {
    "doc_id": "dev-00160",
    "kind": "missed",
-   "gold_label": "PHONE",
-   "pred_label": null,
-   "leaked": true,
-   "left": "oiu Nr. 856, Anina, jud. Gilau\nTelefon: ",
-   "span": "(0776) 902 397",
-   "right": "\n\nDiagnostic prezumtiv: BPOC stadiul II\n"
-  },
-  {
-   "doc_id": "dev-00160",
-   "kind": "missed",
    "gold_label": "PERSON_STAFF",
    "pred_label": null,
    "leaked": true,
@@ -13550,16 +12890,6 @@
   {
    "doc_id": "dev-00162",
    "kind": "missed",
-   "gold_label": "EMAIL",
-   "pred_label": null,
-   "leaked": true,
-   "left": "ca rezultatele vor fi trimise pe adresa ",
-   "span": "elisabeta.ababei@mail.ro",
-   "right": ". Pentru programari, poate suna la 0782 "
-  },
-  {
-   "doc_id": "dev-00162",
-   "kind": "missed",
    "gold_label": "PERSON_STAFF",
    "pred_label": null,
    "leaked": true,
@@ -13646,16 +12976,6 @@
    "left": "t ca facvrile să fie achitote în contul ",
    "span": "RO07 RNCB 4375 020 9030 6268",
    "right": ".\nPacientul poate fi contactot la 0040 7"
-  },
-  {
-   "doc_id": "dev-00163",
-   "kind": "missed",
-   "gold_label": "EMAIL",
-   "pred_label": null,
-   "leaked": true,
-   "left": "te fi contactot la 0040 715 005 589 sau ",
-   "span": "voinea.aurica9@gmail.com",
-   "right": ".\n\nCu stimă, Benlamin Mocanu\nSpitalul 0r"
   },
   {
    "doc_id": "dev-00163",
@@ -14030,16 +13350,6 @@
   {
    "doc_id": "dev-00168",
    "kind": "missed",
-   "gold_label": "CNP",
-   "pred_label": null,
-   "leaked": true,
-   "left": ": AANEI Flora\nCNP / cod unic asigurare: ",
-   "span": "287051\n5334723",
-   "right": "\nNr. card de sanatate: 80642865288691108"
-  },
-  {
-   "doc_id": "dev-00168",
-   "kind": "missed",
    "gold_label": "INSURANCE_ID",
    "pred_label": null,
    "leaked": true,
@@ -14210,16 +13520,6 @@
   {
    "doc_id": "dev-00170",
    "kind": "missed",
-   "gold_label": "EMAIL",
-   "pred_label": null,
-   "leaked": true,
-   "left": "că rezultatele vor fi trimise pe adresa ",
-   "span": "marioara.voinea@mail.ro",
-   "right": ". Pentru programări, poate suna la 0705."
-  },
-  {
-   "doc_id": "dev-00170",
-   "kind": "missed",
    "gold_label": "PERSON_STAFF",
    "pred_label": null,
    "leaked": true,
@@ -14296,16 +13596,6 @@
    "left": "ar nu am primit confirmare.\nFamilia lui ",
    "span": "Ababei",
    "right": " a cerut ca facturile să fie achitate în"
-  },
-  {
-   "doc_id": "dev-00171",
-   "kind": "missed",
-   "gold_label": "EMAIL",
-   "pred_label": null,
-   "leaked": true,
-   "left": " poate fi contactat la 0794 363 675 sau ",
-   "span": "ababei.petrisor14@gmail.com",
-   "right": ".\n\nCu stimă,\nSorina Stoica\nSpitalul Orăș"
   },
   {
    "doc_id": "dev-00171",
@@ -14820,16 +14110,6 @@
   {
    "doc_id": "dev-00178",
    "kind": "missed",
-   "gold_label": "EMAIL",
-   "pred_label": null,
-   "leaked": true,
-   "left": "ca rezultatele vor fi trimise pe adresa ",
-   "span": "daciana.ardelean@yahoo.com",
-   "right": ". Pentru programari, suna la 0212 388 50"
-  },
-  {
-   "doc_id": "dev-00178",
-   "kind": "missed",
    "gold_label": "PERSON_STAFF",
    "pred_label": null,
    "leaked": true,
@@ -14906,16 +14186,6 @@
    "left": "ar nu am primit confirmare.\nFamilia lui ",
    "span": "Florea",
    "right": " a cerut ca facturile să fie achitate în"
-  },
-  {
-   "doc_id": "dev-00179",
-   "kind": "missed",
-   "gold_label": "EMAIL",
-   "pred_label": null,
-   "leaked": true,
-   "left": " poate fi contactat la 0729 333 115 sau ",
-   "span": "ionel_florea@mail.ro",
-   "right": ".\n\nCu stimă,\nL. Diaconu\nSpitalul Clinic "
   },
   {
    "doc_id": "dev-00179",
@@ -15199,16 +14469,6 @@
   },
   {
    "doc_id": "dev-00183",
-   "kind": "missed",
-   "gold_label": "CNP",
-   "pred_label": null,
-   "leaked": true,
-   "left": ": Voinea Olga, in varsta de 15 ani\nCNP: ",
-   "span": "6110106\n172507",
-   "right": "\nData nasterii: 06/01/2011\nDomiciliu: St"
-  },
-  {
-   "doc_id": "dev-00183",
    "kind": "wrong_label",
    "gold_label": "DATE_OF_BIRTH",
    "pred_label": "DATE",
@@ -15380,16 +14640,6 @@
   {
    "doc_id": "dev-00185",
    "kind": "missed",
-   "gold_label": "PHONE",
-   "pred_label": null,
-   "leaked": true,
-   "left": "cate prin e-mail lui Lazar Gheorghiu la ",
-   "span": "(0733) 594 682",
-   "right": ".\nValidat: biolog Barbu Adriana\n"
-  },
-  {
-   "doc_id": "dev-00185",
-   "kind": "missed",
    "gold_label": "PERSON_STAFF",
    "pred_label": null,
    "leaked": true,
@@ -15436,26 +14686,6 @@
    "left": "lui cu fier 100 mg.\n\nI-am comunicat lui ",
    "span": "Ghenadie Cristea",
    "right": " că rezultatele vor fi trimise pe adresa"
-  },
-  {
-   "doc_id": "dev-00186",
-   "kind": "missed",
-   "gold_label": "EMAIL",
-   "pred_label": null,
-   "leaked": true,
-   "left": "că rezultatele vor fi trimise pe adresa ",
-   "span": "ghenadie.cristea@example.ro",
-   "right": ". Pentru programări, poate suna la (0214"
-  },
-  {
-   "doc_id": "dev-00186",
-   "kind": "missed",
-   "gold_label": "PHONE",
-   "pred_label": null,
-   "leaked": true,
-   "left": "le.ro. Pentru programări, poate suna la ",
-   "span": "(0214) 821 089",
-   "right": ".\n\nDr. Sidonia Stănescu\nClinica Medicală"
   },
   {
    "doc_id": "dev-00186",
@@ -15546,26 +14776,6 @@
    "left": "ar nu am primit confirmare.\nFamilia lui ",
    "span": "Stănescu",
    "right": " a cerut ca facturile să fie achitate în"
-  },
-  {
-   "doc_id": "dev-00187",
-   "kind": "missed",
-   "gold_label": "PHONE",
-   "pred_label": null,
-   "leaked": true,
-   "left": "362231.\nPacientul poate fi contactat la ",
-   "span": "(0779) 744 895",
-   "right": " sau nicolae.stanescu@mail.ro.\n\nCu stimă"
-  },
-  {
-   "doc_id": "dev-00187",
-   "kind": "missed",
-   "gold_label": "EMAIL",
-   "pred_label": null,
-   "leaked": true,
-   "left": "oate fi contactat la (0779) 744 895 sau ",
-   "span": "nicolae.stanescu@mail.ro",
-   "right": ".\n\nCu stimă,\nNemeș Luciana\nSpitalul Clin"
   },
   {
    "doc_id": "dev-00187",
@@ -15940,16 +15150,6 @@
   {
    "doc_id": "dev-00192",
    "kind": "missed",
-   "gold_label": "CNP",
-   "pred_label": null,
-   "leaked": true,
-   "left": "cențiu Ababei\nCNP / cod unic asigurare: ",
-   "span": "145022538\n5271",
-   "right": "\nNr. card de sănătate: 80642463895786366"
-  },
-  {
-   "doc_id": "dev-00192",
-   "kind": "missed",
    "gold_label": "INSURANCE_ID",
    "pred_label": null,
    "leaked": true,
@@ -16006,16 +15206,6 @@
    "left": "E MEDICALE    Nr. 783144\n\nNume pacient: ",
    "span": "Cezar Stan",
    "right": "\nCNP: 138060\n4077521        Vârsta: 85 a"
-  },
-  {
-   "doc_id": "dev-00193",
-   "kind": "missed",
-   "gold_label": "CNP",
-   "pred_label": null,
-   "leaked": true,
-   "left": ". 783144\n\nNume pacient: Cezar Stan\nCNP: ",
-   "span": "138060\n4077521",
-   "right": "        Vârsta: 85 ani\nData recoltării: "
   },
   {
    "doc_id": "dev-00193",
@@ -16196,16 +15386,6 @@
    "left": "ar nu am primit confirmare.\nFamilia lui ",
    "span": "Barbu",
    "right": " a cerut ca facturile să fie achitate în"
-  },
-  {
-   "doc_id": "dev-00195",
-   "kind": "missed",
-   "gold_label": "EMAIL",
-   "pred_label": null,
-   "leaked": true,
-   "left": "te fi contactat la 0040 217 602 215 sau ",
-   "span": "silviu_barbu@mail.ro",
-   "right": ".\n\nCu stimă,\nSuciu Nae\nCentrul Medical T"
   },
   {
    "doc_id": "dev-00195",
@@ -16730,16 +15910,6 @@
   {
    "doc_id": "dev-00202",
    "kind": "missed",
-   "gold_label": "EMAIL",
-   "pred_label": null,
-   "leaked": true,
-   "left": "că rezultatele vor fi trimise pe adresa ",
-   "span": "mdinu@example.ro",
-   "right": ". Pentru programări, poate suna la 0716 "
-  },
-  {
-   "doc_id": "dev-00202",
-   "kind": "missed",
    "gold_label": "PERSON_STAFF",
    "pred_label": null,
    "leaked": true,
@@ -16830,16 +16000,6 @@
   {
    "doc_id": "dev-00203",
    "kind": "missed",
-   "gold_label": "EMAIL",
-   "pred_label": null,
-   "leaked": true,
-   "left": "te fi contactat la 0040 728 451 190 sau ",
-   "span": "petre.preda@yahoo.com",
-   "right": ".\n\nCu stimă,\nAmelia Gheorghiu\nSpitalul d"
-  },
-  {
-   "doc_id": "dev-00203",
-   "kind": "missed",
    "gold_label": "PERSON_STAFF",
    "pred_label": null,
    "leaked": true,
@@ -16886,16 +16046,6 @@
    "left": "a/ora: 12 noiembrie 2024, or 8:15\nNume: ",
    "span": "Stncu Anuța",
    "right": "\nCNP: 2840\n601320676\nVârta: 40\nAdresa: A"
-  },
-  {
-   "doc_id": "dev-00204",
-   "kind": "missed",
-   "gold_label": "CNP",
-   "pred_label": null,
-   "leaked": true,
-   "left": "ie 2024, or 8:15\nNume: Stncu Anuța\nCNP: ",
-   "span": "2840\n601320676",
-   "right": "\nVârta: 40\nAdresa: Aleea Popa Nr. 19 Bl."
   },
   {
    "doc_id": "dev-00204",
@@ -17046,16 +16196,6 @@
    "left": "CALA  Seria 97 Nr. 85829/2025\n\nPacient: ",
    "span": "Zeno Popa",
    "right": "     CNP: 15307131\n45043\nData nasterii: "
-  },
-  {
-   "doc_id": "dev-00206",
-   "kind": "missed",
-   "gold_label": "CNP",
-   "pred_label": null,
-   "leaked": true,
-   "left": "85829/2025\n\nPacient: Zeno Popa     CNP: ",
-   "span": "15307131\n45043",
-   "right": "\nData nasterii: 13 iulie 1953\nAsigurat C"
   },
   {
    "doc_id": "dev-00206",
@@ -17270,16 +16410,6 @@
   {
    "doc_id": "dev-00209",
    "kind": "missed",
-   "gold_label": "CNP",
-   "pred_label": null,
-   "leaked": true,
-   "left": "46142\n\nNume pacient: Ariana Stoica\nCNP: ",
-   "span": "265091019\n2621",
-   "right": "        Vârsta: 59 ani\nData recoltării: "
-  },
-  {
-   "doc_id": "dev-00209",
-   "kind": "missed",
    "gold_label": "AGE",
    "pred_label": null,
    "leaked": true,
@@ -17360,16 +16490,6 @@
   {
    "doc_id": "dev-00210",
    "kind": "missed",
-   "gold_label": "EMAIL",
-   "pred_label": null,
-   "leaked": true,
-   "left": "că rezultatele vor fi trimise pe adresa ",
-   "span": "ssuciu@gmail.com",
-   "right": ". Pentru programări, sună la 0213312251."
-  },
-  {
-   "doc_id": "dev-00210",
-   "kind": "missed",
    "gold_label": "PERSON_STAFF",
    "pred_label": null,
    "leaked": true,
@@ -17446,16 +16566,6 @@
    "left": "u am primit confirmare.\nFamilia doamnei ",
    "span": "Stanescu",
    "right": " a cerut ca facturile sa fie achitate in"
-  },
-  {
-   "doc_id": "dev-00211",
-   "kind": "missed",
-   "gold_label": "EMAIL",
-   "pred_label": null,
-   "leaked": true,
-   "left": "poate fi contactata la 0727 734 144 sau ",
-   "span": "istanescu@mail.ro",
-   "right": ".\n\nCu stima,\nZamfir Marin\nCentrul Medica"
   },
   {
    "doc_id": "dev-00211",
@@ -17820,16 +16930,6 @@
   {
    "doc_id": "dev-00216",
    "kind": "missed",
-   "gold_label": "CNP",
-   "pred_label": null,
-   "leaked": true,
-   "left": "omulus Nistor\nCNP / cod unic asigurare: ",
-   "span": "14904071\n68278",
-   "right": "\nNr. card de sănătate: 80642980458252164"
-  },
-  {
-   "doc_id": "dev-00216",
-   "kind": "missed",
    "gold_label": "INSURANCE_ID",
    "pred_label": null,
    "leaked": true,
@@ -17970,16 +17070,6 @@
   {
    "doc_id": "dev-00218",
    "kind": "missed",
-   "gold_label": "EMAIL",
-   "pred_label": null,
-   "leaked": true,
-   "left": "că rezultatele vor fi trimise pe adresa ",
-   "span": "dumitrescu.voicu12@example.ro",
-   "right": ". Pentru programări, poate suna la 0772."
-  },
-  {
-   "doc_id": "dev-00218",
-   "kind": "missed",
    "gold_label": "PERSON_STAFF",
    "pred_label": null,
    "leaked": true,
@@ -18056,16 +17146,6 @@
    "left": "u am primit confirmare.\nFamilia doamnei ",
    "span": "Aanei",
    "right": " a cerut ca facturile sa fle achitate ln"
-  },
-  {
-   "doc_id": "dev-00219",
-   "kind": "missed",
-   "gold_label": "EMAIL",
-   "pred_label": null,
-   "leaked": true,
-   "left": "poate fi contoctata la 0779.814.000 sau ",
-   "span": "saanei@mail.ro",
-   "right": ".\n\nCu stima,\nDOBRE Bcrnard\nSitolul Clini"
   },
   {
    "doc_id": "dev-00219",
@@ -18490,16 +17570,6 @@
   {
    "doc_id": "dev-00225",
    "kind": "missed",
-   "gold_label": "CNP",
-   "pred_label": null,
-   "leaked": true,
-   "left": "49638\n\nNume pacient: Tamara Ionita\nCNP: ",
-   "span": "2560\n506249911",
-   "right": "        Varsta: 67 ani\nData recoltarii: "
-  },
-  {
-   "doc_id": "dev-00225",
-   "kind": "missed",
    "gold_label": "AGE",
    "pred_label": null,
    "leaked": true,
@@ -18590,16 +17660,6 @@
   {
    "doc_id": "dev-00226",
    "kind": "missed",
-   "gold_label": "EMAIL",
-   "pred_label": null,
-   "leaked": true,
-   "left": "ca rezultatele vor fi trimise pe adresa ",
-   "span": "rebeca.stoica@gmail.com",
-   "right": ". Pentru programari, suna la 0212679173."
-  },
-  {
-   "doc_id": "dev-00226",
-   "kind": "missed",
    "gold_label": "PERSON_STAFF",
    "pred_label": null,
    "leaked": true,
@@ -18680,16 +17740,6 @@
   {
    "doc_id": "dev-00227",
    "kind": "missed",
-   "gold_label": "EMAIL",
-   "pred_label": null,
-   "leaked": true,
-   "left": "te fi contactată la +40 728 239 855 sau ",
-   "span": "anistor@gmail.com",
-   "right": ".\n\nCu stimă,\nDUMITRESCU Petronela\nClinic"
-  },
-  {
-   "doc_id": "dev-00227",
-   "kind": "missed",
    "gold_label": "PERSON_STAFF",
    "pred_label": null,
    "leaked": true,
@@ -18740,16 +17790,6 @@
   {
    "doc_id": "dev-00228",
    "kind": "missed",
-   "gold_label": "CNP",
-   "pred_label": null,
-   "leaked": true,
-   "left": "/2026, ora 3:15\nNume: TABACU Ivona\nCNP: ",
-   "span": "2420\n719408944",
-   "right": "\nVârsta: 83\nAdresa: Strada Georgescu, lo"
-  },
-  {
-   "doc_id": "dev-00228",
-   "kind": "missed",
    "gold_label": "AGE",
    "pred_label": null,
    "leaked": true,
@@ -18776,16 +17816,6 @@
    "left": ". Fundulea\nPersoană de contact: familia ",
    "span": "Tabacu",
    "right": ", tel. (0217) 917 277\n\nMotivul prezentăr"
-  },
-  {
-   "doc_id": "dev-00228",
-   "kind": "missed",
-   "gold_label": "PHONE",
-   "pred_label": null,
-   "leaked": true,
-   "left": "rsoană de contact: familia Tabacu, tel. ",
-   "span": "(0217) 917 277",
-   "right": "\n\nMotivul prezentării: traumatism\nTriaj:"
   },
   {
    "doc_id": "dev-00228",
@@ -19230,16 +18260,6 @@
   {
    "doc_id": "dev-00234",
    "kind": "missed",
-   "gold_label": "EMAIL",
-   "pred_label": null,
-   "leaked": true,
-   "left": "că rezultatele vor fi trimise pe adresa ",
-   "span": "gdima@gmail.com",
-   "right": ". Pentru programări, poate suna la +40 7"
-  },
-  {
-   "doc_id": "dev-00234",
-   "kind": "missed",
    "gold_label": "PERSON_STAFF",
    "pred_label": null,
    "leaked": true,
@@ -19320,26 +18340,6 @@
   {
    "doc_id": "dev-00235",
    "kind": "missed",
-   "gold_label": "PHONE",
-   "pred_label": null,
-   "leaked": true,
-   "left": "650190.\nPacientul poate fi contactat la ",
-   "span": "(0702) 963 088",
-   "right": " sau rafael_mocanu@mail.ro.\n\nCu stimă,\nM"
-  },
-  {
-   "doc_id": "dev-00235",
-   "kind": "missed",
-   "gold_label": "EMAIL",
-   "pred_label": null,
-   "leaked": true,
-   "left": "oate fi contactat la (0702) 963 088 sau ",
-   "span": "rafael_mocanu@mail.ro",
-   "right": ".\n\nCu stimă,\nMaria Florea\nSpitalul Clini"
-  },
-  {
-   "doc_id": "dev-00235",
-   "kind": "missed",
    "gold_label": "PERSON_STAFF",
    "pred_label": null,
    "leaked": true,
@@ -19386,16 +18386,6 @@
    "left": "6\n\nData/ora: 01/06/2025, ora 5:15\nNume: ",
    "span": "Iosefina Dobre",
    "right": "\nCNP: 60611\n17156079\nVârsta: 18\nAdresa: "
-  },
-  {
-   "doc_id": "dev-00236",
-   "kind": "missed",
-   "gold_label": "CNP",
-   "pred_label": null,
-   "leaked": true,
-   "left": "025, ora 5:15\nNume: Iosefina Dobre\nCNP: ",
-   "span": "60611\n17156079",
-   "right": "\nVârsta: 18\nAdresa: Drumul Tudor Nr. 227"
   },
   {
    "doc_id": "dev-00236",
@@ -19820,16 +18810,6 @@
   {
    "doc_id": "dev-00241",
    "kind": "missed",
-   "gold_label": "PHONE",
-   "pred_label": null,
-   "leaked": true,
-   "left": "icate prin e-mail lui Lucretiu Suciu la ",
-   "span": "(0214) 938 055",
-   "right": ".\nValidat: biolog Oliviu Stan\n"
-  },
-  {
-   "doc_id": "dev-00241",
-   "kind": "missed",
    "gold_label": "PERSON_STAFF",
    "pred_label": null,
    "leaked": true,
@@ -19886,16 +18866,6 @@
    "left": " cu paracetamol 500 mg.\n\nI-am comunicat ",
    "span": "Monicăi Dima",
    "right": " că rezultatele vor fi trimise pe adresa"
-  },
-  {
-   "doc_id": "dev-00242",
-   "kind": "missed",
-   "gold_label": "EMAIL",
-   "pred_label": null,
-   "leaked": true,
-   "left": "că rezultatele vor fi trimise pe adresa ",
-   "span": "dima.monica48@example.ro",
-   "right": ". Pentru programări, poate suna la 0040 "
   },
   {
    "doc_id": "dev-00242",
@@ -19990,26 +18960,6 @@
   {
    "doc_id": "dev-00243",
    "kind": "missed",
-   "gold_label": "PHONE",
-   "pred_label": null,
-   "leaked": true,
-   "left": "0 2486.\nPacientul poate fi contactat la ",
-   "span": "(0214) 007 849",
-   "right": " sau alex_cristea@mail.ro.\n\nCu stimă,\nVa"
-  },
-  {
-   "doc_id": "dev-00243",
-   "kind": "missed",
-   "gold_label": "EMAIL",
-   "pred_label": null,
-   "leaked": true,
-   "left": "oate fi contactat la (0214) 007 849 sau ",
-   "span": "alex_cristea@mail.ro",
-   "right": ".\n\nCu stimă,\nVasile Albu\nPoliclinica Sal"
-  },
-  {
-   "doc_id": "dev-00243",
-   "kind": "missed",
    "gold_label": "PERSON_STAFF",
    "pred_label": null,
    "leaked": true,
@@ -20096,16 +19046,6 @@
    "left": " Humorului\nPersoană de contact: familia ",
    "span": "Ionescu",
    "right": ", tel. (0790) 782 467\n\nMotivul prezentăr"
-  },
-  {
-   "doc_id": "dev-00244",
-   "kind": "missed",
-   "gold_label": "PHONE",
-   "pred_label": null,
-   "leaked": true,
-   "left": "soană de contact: familia Ionescu, tel. ",
-   "span": "(0790) 782 467",
-   "right": "\n\nMotivul prezentării: febră\nTriaj: cod "
   },
   {
    "doc_id": "dev-00244",
@@ -20410,16 +19350,6 @@
   {
    "doc_id": "dev-00248",
    "kind": "missed",
-   "gold_label": "PHONE",
-   "pred_label": null,
-   "leaked": true,
-   "left": "2529531\nAdresa: Soseaua Mocanu\nTelefon: ",
-   "span": "(0214) 404 456",
-   "right": "\n\nDiagnostic prezumtiv: pneumonie comuni"
-  },
-  {
-   "doc_id": "dev-00248",
-   "kind": "missed",
    "gold_label": "PERSON_STAFF",
    "pred_label": null,
    "leaked": true,
@@ -20560,16 +19490,6 @@
   {
    "doc_id": "dev-00250",
    "kind": "missed",
-   "gold_label": "EMAIL",
-   "pred_label": null,
-   "leaked": true,
-   "left": "ă rezultatele vor fi trimise pe adres a ",
-   "span": "alexondru.tudor@yahoo.com",
-   "right": ". Pentru programări, poate suna la 0040 "
-  },
-  {
-   "doc_id": "dev-00250",
-   "kind": "missed",
    "gold_label": "PHONE",
    "pred_label": null,
    "leaked": true,
@@ -20656,16 +19576,6 @@
    "left": "ar nu am primit confirmare.\nFamilia lui ",
    "span": "Aanei",
    "right": " a cerut ca facturile să fie achitate în"
-  },
-  {
-   "doc_id": "dev-00251",
-   "kind": "missed",
-   "gold_label": "EMAIL",
-   "pred_label": null,
-   "leaked": true,
-   "left": "ate fi contactat la +40 724 404 328 sau ",
-   "span": "theodor_aanei@gmail.com",
-   "right": ".\n\nCu stimă,\nGregorian Stancu\nClinica Me"
   },
   {
    "doc_id": "dev-00251",
@@ -20920,16 +19830,6 @@
   {
    "doc_id": "dev-00255",
    "kind": "missed",
-   "gold_label": "PHONE",
-   "pred_label": null,
-   "leaked": true,
-   "left": "gență Pechea\nSecția Neurologie\nTelefon: ",
-   "span": "(0212) 415 852",
-   "right": "\n\nSCRISOARE MEDICALĂ\n\nNr. foaie de obser"
-  },
-  {
-   "doc_id": "dev-00255",
-   "kind": "missed",
    "gold_label": "RECORD_ID",
    "pred_label": null,
    "leaked": true,
@@ -21036,16 +19936,6 @@
    "left": " identificare asigurat\nNume și prenume: ",
    "span": "Mugur Tabacu",
    "right": "\nCNP / cod unic asigurare: 199040635\n499"
-  },
-  {
-   "doc_id": "dev-00256",
-   "kind": "missed",
-   "gold_label": "CNP",
-   "pred_label": null,
-   "leaked": true,
-   "left": " Mugur Tabacu\nCNP / cod unic asigurare: ",
-   "span": "199040635\n4992",
-   "right": "\nNr. card de sănătate: 80642316225809736"
   },
   {
    "doc_id": "dev-00256",
@@ -21210,16 +20100,6 @@
   {
    "doc_id": "dev-00258",
    "kind": "missed",
-   "gold_label": "EMAIL",
-   "pred_label": null,
-   "leaked": true,
-   "left": "că rezultatele vor fi trimise pe adresa ",
-   "span": "matei_popescu@mail.ro",
-   "right": ". Pentru programări, poate suna  la 0733"
-  },
-  {
-   "doc_id": "dev-00258",
-   "kind": "missed",
    "gold_label": "PERSON_STAFF",
    "pred_label": null,
    "leaked": true,
@@ -21296,16 +20176,6 @@
    "left": "u am primit confirmare.\nFamilia doamnei ",
    "span": "Tabacu",
    "right": " a cerut ca facturile să fie achitate în"
-  },
-  {
-   "doc_id": "dev-00259",
-   "kind": "missed",
-   "gold_label": "EMAIL",
-   "pred_label": null,
-   "leaked": true,
-   "left": "te fi contactată la +40 704 178 222 sau ",
-   "span": "nadia_tabacu@example.ro",
-   "right": ".\n\nCu stimă,\nDiaconu Minodora\nInstitutul"
   },
   {
    "doc_id": "dev-00259",
@@ -21509,16 +20379,6 @@
   },
   {
    "doc_id": "dev-00262",
-   "kind": "missed",
-   "gold_label": "CNP",
-   "pred_label": null,
-   "leaked": true,
-   "left": "r. P3576389\n\nacierit: D. Marin     CNP: ",
-   "span": "60212023\n24832",
-   "right": "\nDa ta naşteril: 02.12.2002\nAsigurat CNA"
-  },
-  {
-   "doc_id": "dev-00262",
    "kind": "wrong_label",
    "gold_label": "DATE_OF_BIRTH",
    "pred_label": "DATE",
@@ -21556,16 +20416,6 @@
    "left": "",
    "span": "Clinica Medicală Mazilescu",
    "right": "\nSecția  Medicină Internă\nTel. secție: ("
-  },
-  {
-   "doc_id": "dev-00263",
-   "kind": "missed",
-   "gold_label": "PHONE",
-   "pred_label": null,
-   "leaked": true,
-   "left": "u\nSecția  Medicină Internă\nTel. secție: ",
-   "span": "(0747) 078 886",
-   "right": "\n\nSCRISOARE MEDICAL \nNr. foaie de observ"
   },
   {
    "doc_id": "dev-00263",
@@ -21840,16 +20690,6 @@
   {
    "doc_id": "dev-00266",
    "kind": "missed",
-   "gold_label": "EMAIL",
-   "pred_label": null,
-   "leaked": true,
-   "left": "ca rezultatele vor fi trimise pe adresa ",
-   "span": "ddobre@mail.ro",
-   "right": ". Pentru programari, poate suna la 0217 "
-  },
-  {
-   "doc_id": "dev-00266",
-   "kind": "missed",
    "gold_label": "PERSON_STAFF",
    "pred_label": null,
    "leaked": true,
@@ -21930,16 +20770,6 @@
   {
    "doc_id": "dev-00267",
    "kind": "missed",
-   "gold_label": "EMAIL",
-   "pred_label": null,
-   "leaked": true,
-   "left": "a poate fi contactată la 0739387402 sau ",
-   "span": "cosmina_oprea@gmail.com",
-   "right": ".\n\nCu stimă,\nȘtefana Marin\nCabinetul Med"
-  },
-  {
-   "doc_id": "dev-00267",
-   "kind": "missed",
    "gold_label": "PERSON_STAFF",
    "pred_label": null,
    "leaked": true,
@@ -21986,16 +20816,6 @@
    "left": "\n\nData/ora: 27.06.2024, ora 28:15\nNume: ",
    "span": "ALBU Cristea",
    "right": "\nCNP: 163021133\n9678\nVârsta: 61\nAdresa: "
-  },
-  {
-   "doc_id": "dev-00268",
-   "kind": "missed",
-   "gold_label": "CNP",
-   "pred_label": null,
-   "leaked": true,
-   "left": "2024, ora 28:15\nNume: ALBU Cristea\nCNP: ",
-   "span": "163021133\n9678",
-   "right": "\nVârsta: 61\nAdresa: Intrarea Ștefania Ef"
   },
   {
    "doc_id": "dev-00268",
@@ -22470,16 +21290,6 @@
   {
    "doc_id": "dev-00274",
    "kind": "missed",
-   "gold_label": "EMAIL",
-   "pred_label": null,
-   "leaked": true,
-   "left": "că rezultatele vor fi trimise pe adresa ",
-   "span": "ababei.severin73@example.ro",
-   "right": ". Pentru programări, sună la 0771.481.83"
-  },
-  {
-   "doc_id": "dev-00274",
-   "kind": "missed",
    "gold_label": "PERSON_STAFF",
    "pred_label": null,
    "leaked": true,
@@ -22556,16 +21366,6 @@
    "left": "e, dar nu am primit confirmare.\nFamilia ",
    "span": "Georgescului",
    "right": " a cerut ca facturile să fie achitate în"
-  },
-  {
-   "doc_id": "dev-00275",
-   "kind": "missed",
-   "gold_label": "EMAIL",
-   "pred_label": null,
-   "leaked": true,
-   "left": "ate fi contactat la +40 720 809 367 sau ",
-   "span": "georgescu.florin45@mail.ro",
-   "right": ".\n\nCu stimă,\nCatrina Tomescu\nSpitalul Cl"
   },
   {
    "doc_id": "dev-00275",
@@ -22990,16 +21790,6 @@
   {
    "doc_id": "dev-00281",
    "kind": "missed",
-   "gold_label": "CNP",
-   "pred_label": null,
-   "leaked": true,
-   "left": " 77631\n\nNume pacient: O. Mazilcscu\nCNP: ",
-   "span": "150060\n7198747",
-   "right": "        Varsta: 75 ani Data recoltării: "
-  },
-  {
-   "doc_id": "dev-00281",
-   "kind": "missed",
    "gold_label": "AGE",
    "pred_label": null,
    "leaked": true,
@@ -23090,16 +21880,6 @@
   {
    "doc_id": "dev-00282",
    "kind": "missed",
-   "gold_label": "EMAIL",
-   "pred_label": null,
-   "leaked": true,
-   "left": "că rezultatele vor fi trimise pe adresa ",
-   "span": "inocentiu.florea@yahoo.com",
-   "right": ". Pentru programări, poate suna la 0704."
-  },
-  {
-   "doc_id": "dev-00282",
-   "kind": "missed",
    "gold_label": "PERSON_STAFF",
    "pred_label": null,
    "leaked": true,
@@ -23176,26 +21956,6 @@
    "left": "ar nu am primit confirmare.\nFamilia lui ",
    "span": "Toma",
    "right": " a cerut ca facturile sa fie achitate in"
-  },
-  {
-   "doc_id": "dev-00283",
-   "kind": "missed",
-   "gold_label": "PHONE",
-   "pred_label": null,
-   "leaked": true,
-   "left": "0 5980.\nPacientul poate fi contactat la ",
-   "span": "(0799) 743 979",
-   "right": " sau mihail_toma@yahoo.com.\n\nCu stima,\nX"
-  },
-  {
-   "doc_id": "dev-00283",
-   "kind": "missed",
-   "gold_label": "EMAIL",
-   "pred_label": null,
-   "leaked": true,
-   "left": "oate fi contactat la (0799) 743 979 sau ",
-   "span": "mihail_toma@yahoo.com",
-   "right": ".\n\nCu stima,\nXenia Albu\nSpitalul Orasene"
   },
   {
    "doc_id": "dev-00283",
@@ -23590,16 +22350,6 @@
   {
    "doc_id": "dev-00288",
    "kind": "missed",
-   "gold_label": "PHONE",
-   "pred_label": null,
-   "leaked": true,
-   "left": "Drumul Popescu Nr. 75, Prejmer\nTelefon: ",
-   "span": "(0790) 706 735",
-   "right": "\n\nDiagnostic prezumtiv: lombosciatică st"
-  },
-  {
-   "doc_id": "dev-00288",
-   "kind": "missed",
    "gold_label": "PERSON_STAFF",
    "pred_label": null,
    "leaked": true,
@@ -23730,26 +22480,6 @@
   {
    "doc_id": "dev-00290",
    "kind": "missed",
-   "gold_label": "EMAIL",
-   "pred_label": null,
-   "leaked": true,
-   "left": "ca rezultatele vor fi trimise pe adresa ",
-   "span": "rada_dobre@mail.ro",
-   "right": ". Pentru programari, poate suna la (0760"
-  },
-  {
-   "doc_id": "dev-00290",
-   "kind": "missed",
-   "gold_label": "PHONE",
-   "pred_label": null,
-   "leaked": true,
-   "left": "il.ro. Pentru programari, poate suna la ",
-   "span": "(0760) 206 601",
-   "right": ".\n\nDr. E. Marin\nSpitalul Orasenesc Ocna "
-  },
-  {
-   "doc_id": "dev-00290",
-   "kind": "missed",
    "gold_label": "PERSON_STAFF",
    "pred_label": null,
    "leaked": true,
@@ -23849,19 +22579,9 @@
   },
   {
    "doc_id": "dev-00291",
-   "kind": "missed",
-   "gold_label": "PHONE",
-   "pred_label": null,
-   "leaked": true,
-   "left": "556689.\nPacientu1 poate fi contactat la ",
-   "span": "(0736) 784 251",
-   "right": " sau ionescu.florent in98@yahoo.com.\n\nCu"
-  },
-  {
-   "doc_id": "dev-00291",
-   "kind": "missed",
+   "kind": "boundary",
    "gold_label": "EMAIL",
-   "pred_label": null,
+   "pred_label": "EMAIL",
    "leaked": true,
    "left": "oate fi contactat la (0736) 784 251 sau ",
    "span": "ionescu.florent in98@yahoo.com",
@@ -24149,16 +22869,6 @@
   },
   {
    "doc_id": "dev-00295",
-   "kind": "missed",
-   "gold_label": "CNP",
-   "pred_label": null,
-   "leaked": true,
-   "left": ": Delia Marin, în vârstă de 55 ani\nCNP: ",
-   "span": "268010920\n1621",
-   "right": "\nData naşterii: 09.01.1968\nDomiciliu: Dr"
-  },
-  {
-   "doc_id": "dev-00295",
    "kind": "wrong_label",
    "gold_label": "DATE_OF_BIRTH",
    "pred_label": "DATE",
@@ -24256,16 +22966,6 @@
    "left": " sănătate: 80642803641954220192\nAdresa: ",
    "span": "Bd. Ionescu, Huedin, jud. Mihail Kogalniceanu",
    "right": "\nTelefon: (0745) 583 701\n\nDiagnostic pre"
-  },
-  {
-   "doc_id": "dev-00296",
-   "kind": "missed",
-   "gold_label": "PHONE",
-   "pred_label": null,
-   "leaked": true,
-   "left": "edin, jud. Mihail Kogalniceanu\nTelefon: ",
-   "span": "(0745) 583 701",
-   "right": "\n\nDiagnostic prezumtiv: fibrilație atria"
   },
   {
    "doc_id": "dev-00296",
@@ -24410,16 +23110,6 @@
   {
    "doc_id": "dev-00298",
    "kind": "missed",
-   "gold_label": "EMAIL",
-   "pred_label": null,
-   "leaked": true,
-   "left": "că rezultatele vor fi trimise pe adresa ",
-   "span": "vdumitrescu@yahoo.com",
-   "right": ". Pentru programări, sună la 0211 320 15"
-  },
-  {
-   "doc_id": "dev-00298",
-   "kind": "missed",
    "gold_label": "PERSON_STAFF",
    "pred_label": null,
    "leaked": true,
@@ -24496,16 +23186,6 @@
    "left": "ar nu am primit confirmare.\nFamilia lui ",
    "span": "anole",
    "right": " a cerut ca facturile s ă fie achitate î"
-  },
-  {
-   "doc_id": "dev-00299",
-   "kind": "missed",
-   "gold_label": "EMAIL",
-   "pred_label": null,
-   "leaked": true,
-   "left": "u1 poate fl contactat la 0215809852 sau ",
-   "span": "ciprian.manole@yahoo.com",
-   "right": ".\n\nCu stimă,\nIna Prcda\nInstitutul de Car"
   },
   {
    "doc_id": "dev-00299",

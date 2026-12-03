@@ -63,8 +63,10 @@ Ingest -> Extract -> Detect -> Resolve -> Pseudonymize -> Validate -> Deliver + 
   map back to the source (offsets survive for redacted-PDF rebuilds later).
 - **Detect — Engine A (this phase)**: regex + checksum validators:
   CNP (official weights `279146358279`, remainder 10 → control digit 1,
-  prose variants with spaces/dots/dashes), IBAN (RO + generic mod-97),
-  RO phones (+40/0040/07xx/landlines), e-mail, CI serie, vehicle plates,
+  prose variants with spaces/dots/dashes/line breaks), IBAN (RO + generic mod-97),
+  RO phones (+40/0040/07xx/landlines, bracketed prefixes), e-mail,
+  CUI/CIF (key `753217532`, only next to "CUI"/"CIF"/"cod fiscal" or an "RO" prefix),
+  CI serie, vehicle plates,
   dates (`03.03.1985`, `3 martie 1985`). Engines B (NER) / C (LLM verifier)
   are hot-swap stubs until Phases 3–4.
 - **Resolve**: mentions cluster per (type, normalized value); same value ⇒
@@ -181,3 +183,13 @@ make eval SYSTEMS=rules           # just one system
 about real documents. Follow `ml/labelstudio/GUIDELINES.md` to label 300–500
 real-looking documents locally in Label Studio, then
 `make eval GOLD=data/gold/gold.jsonl`. Results on that file are marked `GOLD`.
+
+### Phase 2: rules layer
+
+The rules live in the existing `app/pipeline/detect.py` (Engine A), not in
+Presidio: they already covered most of what was needed, and a second rules
+engine would mean two places to fix every bug. Phase 2 added CUI/CIF, CNPs
+broken across lines or next to other numbers, bracketed phone prefixes, and
+fixed e-mails at the end of a sentence. Tests: `tests/test_validators_*.py`.
+Rules are exact but brittle: an OCR error inside a CNP breaks the checksum, so
+the rules (correctly) reject it. The trained model covers those cases.

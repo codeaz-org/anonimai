@@ -2,7 +2,7 @@
 
 Detectors implemented here (Phase 1):
   CNP (official checksum), IBAN (mod-97), RO phone numbers, e-mail,
-  CI serie+number, vehicle plates, dates in Romanian formats.
+  CUI/CIF (key 753217532), CI serie+number, vehicle plates, dates in Romanian formats.
 
 The module also provides the engine-merge layer used by Detect stage:
 precedence deterministic > ner > llm, overlapping spans unify to the widest.
@@ -24,6 +24,7 @@ from datetime import date
 from app.pipeline.types import (
     CI_SERIE,
     CNP,
+    CUI,
     DATE,
     EMAIL,
     ENGINE_PRECEDENCE,
@@ -38,8 +39,13 @@ from app.pipeline.types import (
 # ---------------------------------------------------------------------------
 CNP_WEIGHTS = (2, 7, 9, 1, 4, 6, 3, 5, 8, 2, 7, 9)
 
-# Candidate: digit groups separated by single space/dot/dash (prose variants)
-_CNP_CANDIDATE = re.compile(r"(?<![A-Za-z0-9])\d+(?:[ .\-]\d+)*(?![A-Za-z0-9])")
+# Candidate: digit groups separated by a single space/dot/dash or a line break
+# (prose and wrapped-line variants). Any contiguous run of groups holding
+# exactly 13 digits is then validated, so a neighbouring number ("CNP ... 2 zile")
+# no longer hides the CNP.
+_CNP_CANDIDATE = re.compile(
+    r"(?<![A-Za-z0-9])\d+(?:(?:[ .\-]|[ \t]*\r?\n[ \t]*)\d+)*(?![A-Za-z0-9])"
+)
 
 
 def cnp_control_digit(first12: str) -> int:
@@ -76,21 +82,30 @@ def validate_cnp(digits: str) -> bool:
 def find_cnps(text: str) -> list[Entity]:
     found: list[Entity] = []
     for m in _CNP_CANDIDATE.finditer(text):
-        digits = re.sub(r"\D", "", m.group())
-        if len(digits) != 13 or not validate_cnp(digits):
-            continue
-        prose = bool(re.search(r"[ .\-]", m.group()))
-        found.append(
-            Entity(
-                type=CNP,
-                start=m.start(),
-                end=m.end(),
-                text=m.group(),
-                confidence=0.97 if prose else 0.99,
-                engine="deterministic",
-                meta={"normalized": digits},
+        groups = list(re.finditer(r"\d+", m.group()))
+        i = 0
+        while i < len(groups):
+            digits, j = "", i
+            while j < len(groups) and len(digits) < 13:
+                digits += groups[j].group()
+                j += 1
+            if len(digits) != 13 or not validate_cnp(digits):
+                i += 1
+                continue
+            start, end = m.start() + groups[i].start(), m.start() + groups[j - 1].end()
+            raw = text[start:end]
+            found.append(
+                Entity(
+                    type=CNP,
+                    start=start,
+                    end=end,
+                    text=raw,
+                    confidence=0.97 if j - i > 1 else 0.99,
+                    engine="deterministic",
+                    meta={"normalized": digits},
+                )
             )
-        )
+            i = j
     return found
 
 
@@ -164,12 +179,12 @@ _PHONE_PATTERNS = [
     re.compile(rf"(?<![\d+])(?:\+40|0040){_SEP}?[23]1{_SEP}?\d{{3}}{_SEP}?\d{{4}}(?!\d)"),
     # international county landline: +40/0040 2XX/3XX XXX XXX
     re.compile(rf"(?<![\d+])(?:\+40|0040){_SEP}?[23]\d{{2}}{_SEP}?\d{{3}}{_SEP}?\d{{3}}(?!\d)"),
-    # national mobile: 07XX XXX XXX
-    re.compile(rf"(?<!\d)07\d{{2}}{_SEP}?\d{{3}}{_SEP}?\d{{3}}(?!\d)"),
-    # national Bucharest landline: 021/031 XXX XXXX
-    re.compile(rf"(?<!\d)0[23]1{_SEP}?\d{{3}}{_SEP}?\d{{4}}(?!\d)"),
-    # national county landline: 02X/03X XXX XXX
-    re.compile(rf"(?<!\d)0[23]\d{{2}}{_SEP}?\d{{3}}{_SEP}?\d{{3}}(?!\d)"),
+    # national mobile: 07XX XXX XXX, (07XX) XXX XXX
+    re.compile(rf"(?<![\d(])(?:07\d{{2}}|\(07\d{{2}}\)){_SEP}?\d{{3}}{_SEP}?\d{{3}}(?!\d)"),
+    # national Bucharest landline: 021/031 XXX XXXX, (021) XXX XXXX
+    re.compile(rf"(?<![\d(])(?:0[23]1|\(0[23]1\)){_SEP}?\d{{3}}{_SEP}?\d{{4}}(?!\d)"),
+    # national county landline: 02X/03X XXX XXX, (02XX) XXX XXX
+    re.compile(rf"(?<![\d(])(?:0[23]\d{{2}}|\(0[23]\d{{2}}\)){_SEP}?\d{{3}}{_SEP}?\d{{3}}(?!\d)"),
 ]
 
 
@@ -212,9 +227,10 @@ def find_phones(text: str) -> list[Entity]:
 # ---------------------------------------------------------------------------
 # E-mail
 # ---------------------------------------------------------------------------
+# The address may be followed by a sentence-ending dot ("... la ion@x.ro.").
 _EMAIL_RE = re.compile(
-    r"(?<![A-Za-z0-9._%+\-])[A-Za-z0-9._%+\-]+@[A-Za-z0-9.\-]+\.[A-Za-z]{2,}"
-    r"(?![A-Za-z0-9.\-])"
+    r"(?<![A-Za-z0-9._%+\-])[A-Za-z0-9._%+\-]+@[A-Za-z0-9\-]+(?:\.[A-Za-z0-9\-]+)*"
+    r"\.[A-Za-z]{2,}(?![A-Za-z0-9\-]|\.[A-Za-z0-9])"
 )
 
 
@@ -252,6 +268,46 @@ def find_ci_series(text: str) -> list[Entity]:
         )
         for m in _CI_RE.finditer(text)
     ]
+
+
+# ---------------------------------------------------------------------------
+# CUI / CIF - company (or PFA) fiscal code, control key 753217532
+# ---------------------------------------------------------------------------
+CUI_WEIGHTS = (7, 5, 3, 2, 1, 7, 5, 3, 2)
+
+# Bare 2-10 digit numbers are everywhere, so a CUI needs context: a keyword
+# (CUI / CIF / cod fiscal) or the VAT prefix "RO". Span = the code itself.
+_CUI_RE = re.compile(
+    r"(?:\b(?:CUI|C\.U\.I\.|CIF|C\.I\.F\.|cod(?:ul)? fiscal|"
+    r"cod(?:ul)? de identificare fiscal[aă])\s*(?:nr\.?\s*)?[:\-]?\s*"
+    r"(?P<kw>(?:RO\s?)?\d{2,10})"
+    r"|(?<![A-Za-z0-9])(?P<vat>(?-i:RO)\s?\d{2,10}))(?![A-Za-z0-9])",
+    re.IGNORECASE,
+)
+
+
+def validate_cui(digits: str) -> bool:
+    """Control digit: weighted sum of the zero-padded body * 10 mod 11 (10 -> 0)."""
+    if not (2 <= len(digits) <= 10) or not digits.isdigit():
+        return False
+    body = digits[:-1].zfill(9)
+    c = sum(int(d) * w for d, w in zip(body, CUI_WEIGHTS, strict=True)) * 10 % 11
+    return int(digits[-1]) == (0 if c == 10 else c)
+
+
+def find_cuis(text: str) -> list[Entity]:
+    found: list[Entity] = []
+    for m in _CUI_RE.finditer(text):
+        grp = "kw" if m.group("kw") else "vat"
+        digits = re.sub(r"\D", "", m.group(grp))
+        if not validate_cui(digits):
+            continue
+        found.append(
+            Entity(type=CUI, start=m.start(grp), end=m.end(grp), text=m.group(grp),
+                   confidence=0.95 if grp == "kw" else 0.9, engine="deterministic",
+                   meta={"normalized": digits})
+        )
+    return found
 
 
 # ---------------------------------------------------------------------------
@@ -344,6 +400,7 @@ DETECTORS = {
     PHONE: find_phones,
     EMAIL: find_emails,
     CI_SERIE: find_ci_series,
+    CUI: find_cuis,
     PLATE: find_plates,
     DATE: find_dates,
 }
