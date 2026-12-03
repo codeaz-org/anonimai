@@ -1,55 +1,73 @@
-"""Deploy the dashboard to a PRIVATE Hugging Face Space (free CPU, Docker).
+"""Deploy the dashboard to a PRIVATE, free, static Hugging Face Space.
 
     python dashboard/space.py --hf-user <user> [--dry-run]
 
-Uploads the committed code (git archive HEAD: app, dashboard, config.yaml,
-pyproject.toml), the scores in results/*.json (not the raw predictions) and,
-if present, the ONNX model in models/ner so the live demo runs the real
-detector. No token or secret goes to the Space. Needs HF_TOKEN locally.
+Free Spaces must be static, so Streamlit runs in the viewer's browser with
+stlite (Pyodide). The page loads the committed dashboard, the scores in
+results/*.json (not raw predictions) and the rules detector from app/. The
+ONNX model cannot run there, so the live demo is rules only. No token or
+secret goes to the Space. Needs HF_TOKEN locally.
 """
 
 from __future__ import annotations
 
 import argparse
+import json
 import shutil
 import subprocess
 from pathlib import Path
 
 BUILD = Path("runs/space")
+STLITE = "https://cdn.jsdelivr.net/npm/@stlite/browser@1.12.2/build"
+# What the dashboard + the rules demo import (app.pipeline.detect and friends).
+CODE = ["dashboard/streamlit_app.py", "config.yaml", "app/__init__.py", "app/core/__init__.py",
+        "app/core/config.py", "app/pipeline/detect.py", "app/pipeline/ner.py",
+        "app/pipeline/types.py"]
 
 README = """---
 title: AnonimAI benchmark
-sdk: docker
-app_port: 8501
+sdk: static
 pinned: false
 ---
 Detection benchmark for AnonimAI. SYNTHETIC data only; see the banner.
 """
 
-DOCKERFILE = """FROM python:3.12-slim
-RUN useradd -m -u 1000 user
-WORKDIR /home/user/app
-COPY --chown=user . .
-RUN pip install --no-cache-dir ".[ner]" streamlit pandas
-USER user
-EXPOSE 8501
-CMD ["streamlit", "run", "dashboard/streamlit_app.py", "--server.port=8501", "--server.address=0.0.0.0"]
+INDEX = """<!doctype html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AnonimAI benchmark</title>
+<link rel="stylesheet" href="{stlite}/stlite.css">
+</head>
+<body>
+<div id="root"></div>
+<script type="module">
+import {{ mount }} from "{stlite}/stlite.js";
+mount({{
+  requirements: ["pandas", "pyyaml", "pydantic-settings", "numpy"],
+  entrypoint: "dashboard/streamlit_app.py",
+  files: {files},
+}}, document.getElementById("root"));
+</script>
+</body>
+</html>
 """
 
 
 def build() -> None:
     shutil.rmtree(BUILD, ignore_errors=True)
     BUILD.mkdir(parents=True)
-    tar = subprocess.run(["git", "archive", "HEAD", "app", "dashboard", "config.yaml",
-                          "pyproject.toml"], capture_output=True, check=True).stdout
+    tar = subprocess.run(["git", "archive", "HEAD", *CODE], capture_output=True,
+                         check=True).stdout  # committed code only
     subprocess.run(["tar", "-x", "-C", str(BUILD)], input=tar, check=True)
     (BUILD / "results").mkdir()
     for p in Path("results").glob("*.json"):
         shutil.copy(p, BUILD / "results" / p.name)
-    if (Path("models/ner") / "model.onnx").exists():
-        shutil.copytree("models/ner", BUILD / "models" / "ner")
-    (BUILD / "README.md").write_text(README)  # Space card; pyproject also needs a README
-    (BUILD / "Dockerfile").write_text(DOCKERFILE)
+    paths = sorted(str(p.relative_to(BUILD)) for p in BUILD.rglob("*") if p.is_file())
+    files = {p: {"url": "./" + p} for p in paths}
+    (BUILD / "index.html").write_text(INDEX.format(stlite=STLITE, files=json.dumps(files)))
+    (BUILD / "README.md").write_text(README)
 
 
 def main() -> None:
@@ -63,7 +81,7 @@ def main() -> None:
     from huggingface_hub import HfApi
 
     api, repo = HfApi(), f"{a.hf_user}/anonimai-dashboard"
-    api.create_repo(repo, repo_type="space", space_sdk="docker", private=True, exist_ok=True)
+    api.create_repo(repo, repo_type="space", space_sdk="static", private=True, exist_ok=True)
     if not api.repo_info(repo, repo_type="space").private:
         raise SystemExit(f"{repo} is PUBLIC; refusing to upload")
     api.upload_folder(folder_path=str(BUILD), repo_id=repo, repo_type="space",

@@ -74,7 +74,8 @@ with tab_lb:
                      help="share of documents where at least one gold entity leaked")})
     st.subheader("Recall per label")
     per = pd.DataFrame({r["system"]: {k: v[match]["recall"]
-                                      for k, v in r[view]["per_label"].items()}
+                                      for k, v in r[view]["per_label"].items()
+                                      if v[match]["n_gold"]}  # no gold -> recall undefined
                         for r in runs}).T
     st.dataframe(per.style.format("{:.3f}", na_rep="–"), width="stretch")
     if latency:
