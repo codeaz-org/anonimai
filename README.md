@@ -320,6 +320,9 @@ make space HF_USER=<you>           # same app on a private Hugging Face Space
   surrounding text, filterable by system, kind and label.
 - **Live demo**: runs the API's `detect()` (rules + `models/ner` if present).
   Type synthetic text only.
+- **The Space is static** (the only free kind): Streamlit runs inside the
+  visitor's browser (stlite). The ONNX model can't run there, so the Space's
+  live demo uses the rules only; `make dashboard` locally uses the model too.
 - The Space is created **private** and the script refuses to upload if it is
-  public. It gets the code, the scores and the ONNX model, but no tokens and
-  no raw predictions.
+  public. It gets the code and the scores, but no tokens, no model and no raw
+  predictions.
