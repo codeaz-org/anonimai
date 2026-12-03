@@ -72,7 +72,7 @@ kaggle-fetch:
 
 # Benchmark dashboard (Phase 6): reads results/*.json. Needs pip install -e ".[dashboard]"
 dashboard:
-	streamlit run dashboard/app.py
+	streamlit run dashboard/streamlit_app.py
 # Deploy it to a PRIVATE Hugging Face Space (needs HF_TOKEN; commit first, it ships HEAD)
 space:
 	python dashboard/space.py --hf-user $(HF_USER)

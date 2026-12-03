@@ -33,7 +33,7 @@ COPY --chown=user . .
 RUN pip install --no-cache-dir ".[ner]" streamlit pandas
 USER user
 EXPOSE 8501
-CMD ["streamlit", "run", "dashboard/app.py", "--server.port=8501", "--server.address=0.0.0.0"]
+CMD ["streamlit", "run", "dashboard/streamlit_app.py", "--server.port=8501", "--server.address=0.0.0.0"]
 """
 
 
