@@ -1,0 +1,44 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+.venv/
+venv/
+
+# Testing / tooling
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Environment & secrets - NEVER commit real keys or vault material
+.env
+*.key
+data/vault/
+
+# Runtime data (documents, outputs, feedback) - operator-owned, never in git
+data/inbox/
+data/outbox/
+data/feedback/
+!data/**/.gitkeep
+
+# Local models (large binaries; checksums tracked instead)
+models/**/*.safetensors
+models/**/*.bin
+models/**/*.onnx
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+
+# Frontend (Phase 5)
+node_modules/
+dashboard/dist/
+# Stray local SQLite (tests default)
+anonimai.db

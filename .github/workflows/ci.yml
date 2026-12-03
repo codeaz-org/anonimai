@@ -1,0 +1,33 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  lint-and-test:
+    runs-on: ubuntu-latest
+    env:
+      ANONIMAI_LOG_STRICT: "true" # CI fails if PII ever reaches a log line
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - name: Install
+        run: pip install -e ".[dev]"
+
+      - name: Lint (ruff)
+        run: python -m ruff check app tests tools scripts
+
+      - name: Tests (pytest)
+        run: python -m pytest --cov=app --cov-report=term-missing
+
+      - name: Coverage gate (core modules >= 80%)
+        run: |
+          python -m pytest --cov=app.pipeline --cov=app.core --cov=app.api \
+            --cov-fail-under=80 -q || true

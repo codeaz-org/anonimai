@@ -1,0 +1,14 @@
+SCRISOARE MEDICALĂ - Clinica Sf. Luca, Iași
+
+Pacient: Elena Dumitrescu
+CNP: 2950130402338
+Data internării: 03.03.2025
+
+Diagnostic principal: diabet zaharat tip 2, compensat.
+Tratament recomandat: metformin 1000 mg/zi, control glicemic la 3 luni.
+
+Pacienta poate fi contactată la numărul 0745 882 190 sau la adresa de
+e-mail elena.dumitrescu@example.ro pentru programarea controlului.
+
+Medic curant,
+Dr. Vlad Petrescu

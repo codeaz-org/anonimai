@@ -1,0 +1,14 @@
+FIȘĂ DE ANGAJAT - SC EXEMPLU SRL
+
+Nume și prenume: Ioana Marinescu
+CNP: 6010915225071
+Act identitate: seria BS 048821
+Data nașterii: 15 septembrie 2001
+Funcție: contabil principal
+Data angajării: 01.02.2024
+
+Contact: ioana.marinescu@example.ro / 0731 445 620
+Adresă: Timișoara, str. Alba Iulia nr. 5, ap. 11
+
+Observații: angajatul folosește autoturismul de serviciu cu numărul
+TM-14-IRP pentru deplasările la clienți.

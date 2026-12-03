@@ -1,0 +1,98 @@
+# AnonimAI configuration
+# Loaded at startup; env vars (ANONIMAI_*) override operational settings
+# (DB/Redis URLs, API keys, data dir). This file owns pipeline + policy logic.
+
+pipeline:
+  engines:
+    deterministic: true   # Engine A: regex + checksum validators (always on)
+    ner: false            # Engine B: transformer NER (Phase 3 hot-swap loader)
+    llm_verifier: false   # Engine C: local LLM verifier (flagged off by default)
+
+  # Token numbering scope: document | case | global
+  namespace_scope: document
+
+extract:
+  pdf:
+    # Mark documents needing OCR when the text layer is below this many chars/page
+    min_chars_per_page_for_text: 40
+
+validate:
+  risk_weights:           # contributions in percentage points
+    leak_high: 3.0        # per leaked high-severity entity (CNP, IBAN, CI_SERIE)
+    leak_medium: 1.0      # per leaked medium-severity entity (PHONE, EMAIL, DATE...)
+    low_confidence_span: 0.5   # per skipped low-confidence span (populated Phase 3+)
+    quasi_identifier_combo: 1.0  # rare job title + small locality combos (Phase 3+)
+  bands:
+    ok_below: 1.0         # score < ok_below        -> OK
+    review_below: 5.0     # ok..review_below        -> REVIEW ; above -> FAIL
+
+security:
+  session_idle_timeout_minutes: 15   # vault auto-lock (used from Phase 2)
+  rate_limit_per_min: 120
+
+# Policy profiles: which entity types to act on and how.
+# action: tokenize | mask | keep
+policies:
+  legal:
+    review_required_bands: [REVIEW]
+    actions:
+      CNP: tokenize
+      IBAN: tokenize
+      PHONE: tokenize
+      EMAIL: tokenize
+      CI_SERIE: tokenize
+      PLATE: tokenize
+      DATE: tokenize
+      PERSON: tokenize
+      ADDRESS: tokenize
+      ORG: keep
+      MEDICAL_CONDITION: tokenize
+      JOB_TITLE_EMPLOYER_COMBO: tokenize
+
+  medical:
+    review_required_bands: [REVIEW, FAIL]   # stricter: wider review band
+    actions:
+      CNP: tokenize
+      IBAN: tokenize
+      PHONE: tokenize
+      EMAIL: tokenize
+      CI_SERIE: tokenize
+      PLATE: tokenize
+      DATE: tokenize
+      PERSON: tokenize
+      ADDRESS: tokenize
+      ORG: keep
+      MEDICAL_CONDITION: tokenize   # diagnoses tokenized (stricter than legal)
+      JOB_TITLE_EMPLOYER_COMBO: tokenize
+
+  hr:
+    review_required_bands: [REVIEW]
+    actions:
+      CNP: tokenize
+      IBAN: tokenize
+      PHONE: tokenize
+      EMAIL: tokenize
+      CI_SERIE: tokenize
+      PLATE: keep                   # company fleet plates are business data
+      DATE: tokenize
+      PERSON: tokenize
+      ADDRESS: tokenize
+      ORG: keep
+      MEDICAL_CONDITION: tokenize   # sick-leave notes
+      JOB_TITLE_EMPLOYER_COMBO: tokenize
+
+  custom:
+    review_required_bands: [REVIEW]
+    actions:
+      CNP: tokenize
+      IBAN: tokenize
+      PHONE: tokenize
+      EMAIL: tokenize
+      CI_SERIE: tokenize
+      PLATE: tokenize
+      DATE: tokenize
+      PERSON: tokenize
+      ADDRESS: tokenize
+      ORG: tokenize
+      MEDICAL_CONDITION: tokenize
+      JOB_TITLE_EMPLOYER_COMBO: tokenize

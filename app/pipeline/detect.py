@@ -1,0 +1,417 @@
+"""Engine A - deterministic detection: regex + checksum validators.
+
+Detectors implemented here (Phase 1):
+  CNP (official checksum), IBAN (mod-97), RO phone numbers, e-mail,
+  CI serie+number, vehicle plates, dates in Romanian formats.
+
+The module also provides the engine-merge layer used by Detect stage:
+precedence deterministic > ner > llm, overlapping spans unify to the widest.
+
+Design notes:
+  * Numeric detectors first collect *candidate* spans (digit/letter runs with
+    optional single separators such as space, dot, dash - the way they appear
+    in Romanian prose), strip separators, then run strict validators. This
+    catches ``185.031.225.478.9`` style CNPs while rejecting anything that
+    fails the checksum/calendar rules.
+  * Every detector returns Entity objects with absolute char offsets.
+"""
+
+from __future__ import annotations
+
+import re
+from datetime import date
+
+from app.pipeline.types import (
+    CI_SERIE,
+    CNP,
+    DATE,
+    EMAIL,
+    ENGINE_PRECEDENCE,
+    IBAN,
+    PHONE,
+    PLATE,
+    Entity,
+)
+
+# ---------------------------------------------------------------------------
+# CNP - Cod Numeric Personal
+# ---------------------------------------------------------------------------
+CNP_WEIGHTS = (2, 7, 9, 1, 4, 6, 3, 5, 8, 2, 7, 9)
+
+# Candidate: digit groups separated by single space/dot/dash (prose variants)
+_CNP_CANDIDATE = re.compile(r"(?<![A-Za-z0-9])\d+(?:[ .\-]\d+)*(?![A-Za-z0-9])")
+
+
+def cnp_control_digit(first12: str) -> int:
+    """Official checksum: weights 279146358279 over the first 12 digits;
+    remainder 10 means control digit 1."""
+    s = sum(int(d) * w for d, w in zip(first12, CNP_WEIGHTS, strict=True))
+    r = s % 11
+    return 1 if r == 10 else r
+
+
+def _cnp_century(s: int) -> int:
+    return {1: 1900, 2: 1900, 3: 1800, 4: 1800, 5: 2000, 6: 2000, 7: 1900, 8: 1900}[s]
+
+
+def validate_cnp(digits: str) -> bool:
+    """Strict CNP validation: S digit, real calendar date, county, checksum."""
+    if len(digits) != 13 or not digits.isdigit():
+        return False
+    s = int(digits[0])
+    if s < 1 or s > 8:
+        return False
+    yy, mm, dd = int(digits[1:3]), int(digits[3:5]), int(digits[5:7])
+    year = _cnp_century(s) + yy
+    try:
+        date(year, mm, dd)
+    except ValueError:
+        return False
+    county = int(digits[7:9])
+    if not (1 <= county <= 46 or county in (51, 52)):
+        return False
+    return int(digits[12]) == cnp_control_digit(digits[:12])
+
+
+def find_cnps(text: str) -> list[Entity]:
+    found: list[Entity] = []
+    for m in _CNP_CANDIDATE.finditer(text):
+        digits = re.sub(r"\D", "", m.group())
+        if len(digits) != 13 or not validate_cnp(digits):
+            continue
+        prose = bool(re.search(r"[ .\-]", m.group()))
+        found.append(
+            Entity(
+                type=CNP,
+                start=m.start(),
+                end=m.end(),
+                text=m.group(),
+                confidence=0.97 if prose else 0.99,
+                engine="deterministic",
+                meta={"normalized": digits},
+            )
+        )
+    return found
+
+
+# ---------------------------------------------------------------------------
+# IBAN - mod-97 validation (RO-specific shape + generic)
+# ---------------------------------------------------------------------------
+_IBAN_CANDIDATE = re.compile(
+    r"(?<![A-Za-z0-9])[A-Za-z]{2}\d{2}(?:[ .\-]?[A-Za-z0-9]{4}){2,8}(?![A-Za-z0-9])"
+)
+
+
+def validate_iban(value: str) -> bool:
+    """ISO 13616 mod-97 check. Accepts spaced/dotted formatting."""
+    v = re.sub(r"[ .\-]", "", value).upper()
+    if not (15 <= len(v) <= 34) or not v[:2].isalpha() or not v[2:4].isdigit():
+        return False
+    rearranged = v[4:] + v[:4]
+    num = "".join(str(int(c, 36)) for c in rearranged)  # A=10 .. Z=35, digits pass
+    try:
+        return int(num) % 97 == 1
+    except ValueError:
+        return False
+
+
+def find_ibans(text: str) -> list[Entity]:
+    """The candidate regex greedily consumes trailing 4-char groups (it may
+    swallow a following word like ``...0000 este``), so each match is trimmed
+    group-by-group and revalidated until mod-97 passes or it's too short."""
+    found: list[Entity] = []
+    claimed: set[tuple[int, int]] = set()
+    for m in _IBAN_CANDIDATE.finditer(text):
+        candidate = m.group()
+        while True:
+            normalized = re.sub(r"[ .\-]", "", candidate).upper()
+            if len(normalized) < 15:
+                break
+            if validate_iban(normalized):
+                span = (m.start(), m.start() + len(candidate))
+                if span not in claimed:
+                    claimed.add(span)
+                    is_ro = normalized.startswith("RO") and len(normalized) == 24
+                    found.append(
+                        Entity(
+                            type=IBAN,
+                            start=span[0],
+                            end=span[1],
+                            text=candidate,
+                            confidence=0.99 if is_ro else 0.95,
+                            engine="deterministic",
+                            meta={"normalized": normalized},
+                        )
+                    )
+                break
+            trimmed = re.sub(r"[ .\-]?[A-Za-z0-9]{4}$", "", candidate)
+            if trimmed == candidate:
+                break
+            candidate = trimmed
+    return found
+
+
+# ---------------------------------------------------------------------------
+# Phone numbers (Romania): +40 / 0040 / 0 prefixes, mobile 07xx, landlines
+# ---------------------------------------------------------------------------
+_SEP = r"[ .\-]"
+# Bucharest geographic numbers (021/031) carry 7 subscriber digits; all other
+# county areas carry 6. Both shapes are matched explicitly.
+_PHONE_PATTERNS = [
+    # international mobile: +40/0040 7XX XXX XXX
+    re.compile(rf"(?<![\d+])(?:\+40|0040){_SEP}?7\d{{2}}{_SEP}?\d{{3}}{_SEP}?\d{{3}}(?!\d)"),
+    # international Bucharest landline: +40/0040 21|31 XXX XXXX
+    re.compile(rf"(?<![\d+])(?:\+40|0040){_SEP}?[23]1{_SEP}?\d{{3}}{_SEP}?\d{{4}}(?!\d)"),
+    # international county landline: +40/0040 2XX/3XX XXX XXX
+    re.compile(rf"(?<![\d+])(?:\+40|0040){_SEP}?[23]\d{{2}}{_SEP}?\d{{3}}{_SEP}?\d{{3}}(?!\d)"),
+    # national mobile: 07XX XXX XXX
+    re.compile(rf"(?<!\d)07\d{{2}}{_SEP}?\d{{3}}{_SEP}?\d{{3}}(?!\d)"),
+    # national Bucharest landline: 021/031 XXX XXXX
+    re.compile(rf"(?<!\d)0[23]1{_SEP}?\d{{3}}{_SEP}?\d{{4}}(?!\d)"),
+    # national county landline: 02X/03X XXX XXX
+    re.compile(rf"(?<!\d)0[23]\d{{2}}{_SEP}?\d{{3}}{_SEP}?\d{{3}}(?!\d)"),
+]
+
+
+def _validate_ro_phone(digits: str) -> bool:
+    if digits.startswith("00"):  # 0040 international prefix
+        digits = digits[2:]
+    if digits.startswith("40"):  # +40 international prefix ('+' stripped earlier)
+        rest = digits[2:]
+        return len(rest) == 9 and rest[0] in "723"
+    if digits.startswith("0"):
+        return len(digits) == 10 and digits[1] in "723"
+    return False
+
+
+def find_phones(text: str) -> list[Entity]:
+    found: list[Entity] = []
+    seen: set[tuple[int, int]] = set()
+    for pat in _PHONE_PATTERNS:
+        for m in pat.finditer(text):
+            if (m.start(), m.end()) in seen:
+                continue
+            digits = re.sub(r"\D", "", m.group())
+            if not _validate_ro_phone(digits):
+                continue
+            seen.add((m.start(), m.end()))
+            found.append(
+                Entity(
+                    type=PHONE,
+                    start=m.start(),
+                    end=m.end(),
+                    text=m.group(),
+                    confidence=0.95,
+                    engine="deterministic",
+                    meta={"normalized": digits},
+                )
+            )
+    return found
+
+
+# ---------------------------------------------------------------------------
+# E-mail
+# ---------------------------------------------------------------------------
+_EMAIL_RE = re.compile(
+    r"(?<![A-Za-z0-9._%+\-])[A-Za-z0-9._%+\-]+@[A-Za-z0-9.\-]+\.[A-Za-z]{2,}"
+    r"(?![A-Za-z0-9.\-])"
+)
+
+
+def find_emails(text: str) -> list[Entity]:
+    return [
+        Entity(
+            type=EMAIL,
+            start=m.start(),
+            end=m.end(),
+            text=m.group(),
+            confidence=0.95,
+            engine="deterministic",
+            meta={"normalized": m.group().lower()},
+        )
+        for m in _EMAIL_RE.finditer(text)
+    ]
+
+
+# ---------------------------------------------------------------------------
+# CI serie + number (e.g. AB 123456 / RX045632) - uppercase only
+# ---------------------------------------------------------------------------
+_CI_RE = re.compile(r"(?<![A-Za-z0-9])[A-Z]{2}[ .\-]?\d{6}(?![A-Za-z0-9])")
+
+
+def find_ci_series(text: str) -> list[Entity]:
+    return [
+        Entity(
+            type=CI_SERIE,
+            start=m.start(),
+            end=m.end(),
+            text=m.group(),
+            confidence=0.95,
+            engine="deterministic",
+            meta={"normalized": re.sub(r"[ .\-]", "", m.group())},
+        )
+        for m in _CI_RE.finditer(text)
+    ]
+
+
+# ---------------------------------------------------------------------------
+# Vehicle plates (post-1992 RO format: county code + 2 digits + 3 letters)
+# ---------------------------------------------------------------------------
+RO_COUNTY_CODES = frozenset(
+    """AB AG AR B BC BH BN BR BT BV BZ CJ CL CS CT CV DB DJ GJ GL GR HD HR
+       IF IL IS MH MM MS NT OT PH SB SJ SM SV TL TM TR VL VN VS""".split()
+)
+
+_PLATE_RE = re.compile(r"(?<![A-Za-z0-9])(B|[A-Z]{2})[ .\-]?\d{2}[ .\-]?[A-Z]{3}(?![A-Za-z0-9])")
+
+
+def find_plates(text: str) -> list[Entity]:
+    found: list[Entity] = []
+    for m in _PLATE_RE.finditer(text):
+        county = m.group(1)
+        if county not in RO_COUNTY_CODES:
+            continue
+        found.append(
+            Entity(
+                type=PLATE,
+                start=m.start(),
+                end=m.end(),
+                text=m.group(),
+                confidence=0.95,
+                engine="deterministic",
+                meta={"normalized": re.sub(r"[ .\-]", "", m.group()).upper()},
+            )
+        )
+    return found
+
+
+# ---------------------------------------------------------------------------
+# Dates in Romanian formats (numeric + prose month names)
+# ---------------------------------------------------------------------------
+_DATE_NUMERIC_RE = re.compile(
+    r"(?<!\d)(0?[1-9]|[12]\d|3[01])[./\-](0?[1-9]|1[0-2])[./\-](19\d{2}|20[0-4]\d)(?!\d)"
+)
+
+_RO_MONTHS = {
+    "ianuarie": 1, "februarie": 2, "martie": 3, "aprilie": 4, "mai": 5,
+    "iunie": 6, "iulie": 7, "august": 8, "septembrie": 9, "octombrie": 10,
+    "noiembrie": 11, "decembrie": 12,
+}
+_DATE_PROSE_RE = re.compile(
+    r"(?<!\d)\b([0-3]?\d)\s+(" + "|".join(_RO_MONTHS) + r")\s+(\d{4})\b",
+    re.IGNORECASE,
+)
+
+
+def _valid_date(y: int, m: int, d: int) -> bool:
+    try:
+        date(y, m, d)
+        return True
+    except ValueError:
+        return False
+
+
+def find_dates(text: str) -> list[Entity]:
+    found: list[Entity] = []
+    for m in _DATE_NUMERIC_RE.finditer(text):
+        d_, mo, y = int(m.group(1)), int(m.group(2)), int(m.group(3))
+        if not _valid_date(y, mo, d_):
+            continue
+        found.append(
+            Entity(type=DATE, start=m.start(), end=m.end(), text=m.group(),
+                   confidence=0.95, engine="deterministic",
+                   meta={"iso": f"{y:04d}-{mo:02d}-{d_:02d}"})
+        )
+    for m in _DATE_PROSE_RE.finditer(text):
+        d_, y = int(m.group(1)), int(m.group(3))
+        mo = _RO_MONTHS[m.group(2).lower()]
+        if not (1900 <= y <= 2039) or not _valid_date(y, mo, d_):
+            continue
+        found.append(
+            Entity(type=DATE, start=m.start(), end=m.end(), text=m.group(),
+                   confidence=0.95, engine="deterministic",
+                   meta={"iso": f"{y:04d}-{mo:02d}-{d_:02d}"})
+        )
+    return found
+
+
+# ---------------------------------------------------------------------------
+# Detector registry + merge layer
+# ---------------------------------------------------------------------------
+DETECTORS = {
+    CNP: find_cnps,
+    IBAN: find_ibans,
+    PHONE: find_phones,
+    EMAIL: find_emails,
+    CI_SERIE: find_ci_series,
+    PLATE: find_plates,
+    DATE: find_dates,
+}
+
+
+def run_deterministic(text: str) -> list[Entity]:
+    """Run every Engine A detector and merge their results."""
+    results = [det(text) for det in DETECTORS.values()]
+    return merge_entities(results)
+
+
+def run_ner(text: str) -> list[Entity]:
+    """Engine B stub - hot-swappable checkpoint loader lands in Phase 3."""
+    return []
+
+
+def run_llm_verifier(text: str, spans: list[Entity]) -> list[Entity]:
+    """Engine C stub - local LLM verifier, flagged off by default (Phase 4)."""
+    return []
+
+
+def merge_entities(entity_lists: list[list[Entity]]) -> list[Entity]:
+    """Merge entities from multiple engines.
+
+    Rules (spec §3): precedence deterministic > NER > LLM; overlapping spans
+    unify to the widest span within the winning precedence class.
+    """
+    flat = [e for lst in entity_lists for e in lst]
+    if not flat:
+        return []
+    flat.sort(key=lambda e: (e.start, -e.end))
+
+    # Group transitively-overlapping entities into clusters
+    clusters: list[list[Entity]] = []
+    current: list[Entity] = []
+    cluster_end = -1
+    for e in flat:
+        if current and e.start >= cluster_end:
+            clusters.append(current)
+            current = []
+        current.append(e)
+        cluster_end = max(cluster_end, e.end)
+    if current:
+        clusters.append(current)
+
+    merged: list[Entity] = []
+    for cluster in clusters:
+        cluster.sort(key=lambda e: (-ENGINE_PRECEDENCE.get(e.engine, 0), -e.width))
+        chosen: list[Entity] = []
+        for e in cluster:
+            if not any(e.start < c.end and c.start < e.end for c in chosen):
+                chosen.append(e)
+        merged.extend(chosen)
+
+    merged.sort(key=lambda e: e.start)
+    return merged
+
+
+def detect(text: str, engines: dict[str, bool] | None = None) -> list[Entity]:
+    """Detect stage entrypoint: run enabled engines, merge with precedence."""
+    engines = engines or {"deterministic": True, "ner": False, "llm_verifier": False}
+    results: list[list[Entity]] = []
+    if engines.get("deterministic", True):
+        results.append(run_deterministic(text))
+    if engines.get("ner", False):
+        results.append(run_ner(text))
+    base = merge_entities(results)
+    if engines.get("llm_verifier", False):
+        verified = run_llm_verifier(text, base)
+        base = merge_entities([base, verified])
+    return base
