@@ -17,6 +17,7 @@ import argparse
 import json
 import shutil
 import subprocess
+import time
 from pathlib import Path
 
 BUILD = Path("runs/kaggle")
@@ -101,6 +102,12 @@ def push(_a) -> None:
         kaggle("datasets", "version", "-p", str(ds), "-m", "update", "--dir-mode", "skip")
     else:
         kaggle("datasets", "create", "-p", str(ds))  # private by default
+    for _ in range(60):  # the kernel cannot attach a dataset that is still processing
+        r = subprocess.run(["kaggle", "datasets", "status", f"{owner}/{SLUG}-bundle"],
+                           capture_output=True, text=True)
+        if "ready" in r.stdout.lower():
+            break
+        time.sleep(10)
     (kn / "run.py").write_text(KERNEL_SCRIPT)
     (kn / "kernel-metadata.json").write_text(json.dumps({
         "id": f"{owner}/{SLUG}", "title": SLUG, "code_file": "run.py", "language": "python",
