@@ -38,10 +38,14 @@ dev = [
 # environments stay lightweight. Install with: pip install -e ".[ml]"
 ml = [
     "torch>=2.3",
-    "transformers>=4.42",
+    "transformers>=4.48",  # 4.48: ModernBERT (mmBERT)
+    "accelerate>=1.1",
     "gliner>=0.2.20",
     "sentencepiece>=0.2",
     "protobuf>=4",
+    "onnx>=1.16",
+    "onnxruntime>=1.18",
+    "tensorboard>=2.16",
 ]
 # Synthetic data generator + benchmark harness (ml/)
 bench = [

@@ -47,3 +47,4 @@ anonimai.db
 data/synthetic/
 data/gold/
 results/preds/
+runs/

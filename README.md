@@ -223,3 +223,37 @@ make data                                   # train 8000, val 500, dev 300, rone
 export HF_TOKEN=hf_...                      # write token, huggingface.co/settings/tokens
 make push-data HF_DATASET=<your-user>/anonimai-medical-ro   # creates a PRIVATE repo
 ```
+
+### Phase 4: fine-tuning (Colab / Kaggle)
+
+**What "fine-tuning" means here.** We start from a model that already knows
+Romanian (pre-trained on lots of text) and teach it our 13 labels by showing
+it the synthetic documents with their answers. Two starting models are
+compared with identical settings: `bert-base-romanian-cased-v1` (Romanian
+only) and `mmBERT-base` (multilingual, newer architecture).
+
+**How to run.** Open `notebooks/train_colab.ipynb` in Colab (or Kaggle), pick a
+T4 GPU, add the `HF_TOKEN` secret (plus `GITHUB_TOKEN` if the code repo is
+private), then **Run all**. Checkpoints go to private model repos
+`<user>/anonimai-ner-robert` and `<user>/anonimai-ner-mmbert`. Bring the
+scores back with `make fetch-results HF_MODEL=<user>/anonimai-ner-robert`.
+
+Terms used in `ml/train.py`:
+
+- **BIO tags**: each token gets `B-LABEL` (first piece of an entity),
+  `I-LABEL` (inside) or `O` (nothing). Predictions are turned back into
+  character spans and scored with the same evaluator as the baselines.
+- **Sliding window**: models read at most 512 tokens at a time. Long
+  documents are cut into overlapping windows (128 tokens overlap); where
+  two windows see the same token, their predictions are averaged.
+- **Cedilla fix**: ş/ţ are replaced by ș/ț before the model sees the text;
+  the Romanian BERT vocabulary only knows the comma forms.
+- **Epoch / early stopping**: an epoch is one pass over the training data.
+  After each epoch the model is scored on the *val* templates; if recall
+  stops improving, training stops and the best epoch is kept. Recall
+  (share of personal data found) comes first, because a miss is a leak.
+- **ONNX int8**: the best model is converted to a CPU-friendly format with
+  8-bit weights (about 4x smaller, faster). It is scored on dev again so the
+  cost of compression is visible, and timed in ms per 2000-character page
+  (`results/latency__*.json`). Colab CPUs differ from production servers;
+  re-time on the target machine before quoting latency.

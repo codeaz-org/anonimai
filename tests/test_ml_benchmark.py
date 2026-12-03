@@ -128,3 +128,29 @@ def test_ronec_mapping_filters_non_personal_spans():
     got = [(doc["text"][s["start"]:s["end"]], s["label"]) for s in doc["spans"]]
     assert got == [("Ion Iliescu", "PERSON_PATIENT"), ("Spitalul Municipal", "FACILITY"),
                    ("3 martie 2004", "DATE"), ("70", "AGE")]
+
+
+def test_train_bio_roundtrip_and_window_merge():
+    np = pytest.importorskip("numpy")
+    from ml.labels import BIO_TAGS, TAG2ID
+    from ml.train import decode, merge_windows, token_labels
+
+    text = "Pacient Ion Pop, CNP 1850312400012."
+    spans = [{"start": 8, "end": 15, "label": "PERSON_PATIENT"},
+             {"start": 21, "end": 34, "label": "CNP"}]
+    # leading-space offsets like mmBERT's tokenizer; (0, 0) = special token
+    offs = [(0, 0), (0, 7), (7, 11), (11, 15), (15, 16), (16, 20), (20, 27), (27, 34), (34, 35)]
+    labels = token_labels(offs, spans)
+    assert [BIO_TAGS[i] if i >= 0 else None for i in labels] == [
+        None, "O", "B-PERSON_PATIENT", "I-PERSON_PATIENT", "O", "O", "B-CNP", "I-CNP", "O"]
+    assert decode(text, offs[1:], labels[1:]) == spans
+
+    # two overlapping windows disagree on token (7, 11); the average decides
+    one_hot = lambda t, p: np.eye(len(BIO_TAGS))[TAG2ID[t]] * p  # noqa: E731
+    w1 = [(0, 0), (0, 7), (7, 11)]
+    w2 = [(0, 0), (7, 11), (11, 15)]
+    p1 = [one_hot("O", 1), one_hot("O", 1), one_hot("O", 0.4)]
+    p2 = [one_hot("O", 1), one_hot("B-PERSON_PATIENT", 0.9), one_hot("I-PERSON_PATIENT", 1)]
+    keys, tags = merge_windows([w1, w2], [p1, p2])
+    assert keys == [(0, 7), (7, 11), (11, 15)]
+    assert decode(text, keys, tags) == [spans[0]]

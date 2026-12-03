@@ -1,5 +1,5 @@
 # AnonimAI - developer & operator entrypoints
-.PHONY: up down logs ps test lint demo clean env data eval push-data
+.PHONY: up down logs ps test lint demo clean env data eval push-data fetch-results
 
 # Start the full stack (api + worker + db + redis). Copies .env on first run.
 up:
@@ -50,3 +50,8 @@ push-data:
 # Run every baseline on $(GOLD) and write results/<dataset>__<system>.json
 eval:
 	@for s in $(SYSTEMS); do python -m ml.baselines --system $$s --gold $(GOLD) || exit 1; done
+
+# Training runs on Colab/Kaggle (notebooks/train_colab.ipynb). This copies the
+# results/*.json it pushed to a model repo back here (needs HF_TOKEN).
+fetch-results:
+	python -m ml.train fetch --hub-repo $(HF_MODEL)

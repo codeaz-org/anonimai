@@ -30,6 +30,11 @@ Only licenses that allow commercial use. Checked against the Hugging Face API
 | GLiNER | Apache-2.0 | https://github.com/urchade/GLiNER |
 | PyTorch | BSD-3-Clause | https://github.com/pytorch/pytorch |
 | Hugging Face Transformers | Apache-2.0 | https://github.com/huggingface/transformers |
+| Accelerate | Apache-2.0 | https://github.com/huggingface/accelerate |
+| ONNX | Apache-2.0 | https://github.com/onnx/onnx |
+| ONNX Runtime | MIT | https://github.com/microsoft/onnxruntime |
+| TensorBoard | Apache-2.0 | https://github.com/tensorflow/tensorboard |
+| wandb client (optional, only if a key is given) | MIT | https://github.com/wandb/wandb |
 | Label Studio (run locally, not a dependency) | Apache-2.0 | https://github.com/HumanSignal/label-studio |
 
 ## Considered and skipped
