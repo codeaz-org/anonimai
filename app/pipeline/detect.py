@@ -43,8 +43,14 @@ CNP_WEIGHTS = (2, 7, 9, 1, 4, 6, 3, 5, 8, 2, 7, 9)
 # (prose and wrapped-line variants). Any contiguous run of groups holding
 # exactly 13 digits is then validated, so a neighbouring number ("CNP ... 2 zile")
 # no longer hides the CNP.
+# OCR often reads digits as look-alike letters (l/I -> 1, O -> 0, S -> 5); a
+# group may contain them as long as it also holds a real digit. Substituted
+# CNPs still have to pass the full checksum and get a lower confidence.
+_OCR_DIGITS = str.maketrans("lIOS", "1105")
+_CNP_GROUP = r"[lIOS]*\d[\dlIOS]*"
 _CNP_CANDIDATE = re.compile(
-    r"(?<![A-Za-z0-9])\d+(?:(?:[ .\-]|[ \t]*\r?\n[ \t]*)\d+)*(?![A-Za-z0-9])"
+    rf"(?<![A-Za-z0-9]){_CNP_GROUP}(?:(?:[ .\-]|[ \t]*\r?\n[ \t]*){_CNP_GROUP})*"
+    r"(?![A-Za-z0-9])"
 )
 
 
@@ -74,7 +80,8 @@ def validate_cnp(digits: str) -> bool:
     except ValueError:
         return False
     county = int(digits[7:9])
-    if not (1 <= county <= 46 or county in (51, 52)):
+    # 47/48 = former Bucharest sectors 7 and 8 (still found on older CNPs)
+    if not (1 <= county <= 48 or county in (51, 52)):
         return False
     return int(digits[12]) == cnp_control_digit(digits[:12])
 
@@ -82,12 +89,12 @@ def validate_cnp(digits: str) -> bool:
 def find_cnps(text: str) -> list[Entity]:
     found: list[Entity] = []
     for m in _CNP_CANDIDATE.finditer(text):
-        groups = list(re.finditer(r"\d+", m.group()))
+        groups = list(re.finditer(_CNP_GROUP, m.group()))
         i = 0
         while i < len(groups):
             digits, j = "", i
             while j < len(groups) and len(digits) < 13:
-                digits += groups[j].group()
+                digits += groups[j].group().translate(_OCR_DIGITS)
                 j += 1
             if len(digits) != 13 or not validate_cnp(digits):
                 i += 1
@@ -100,7 +107,8 @@ def find_cnps(text: str) -> list[Entity]:
                     start=start,
                     end=end,
                     text=raw,
-                    confidence=0.97 if j - i > 1 else 0.99,
+                    confidence=(0.85 if re.search("[lIOS]", raw) else
+                                0.97 if j - i > 1 else 0.99),
                     engine="deterministic",
                     meta={"normalized": digits},
                 )

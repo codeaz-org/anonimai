@@ -54,11 +54,11 @@ def test_invalid_calendar_date_rejected():
 
 
 def test_invalid_county_code():
-    for county in ("00", "47", "53", "99"):
+    for county in ("00", "49", "53", "99"):
         f12 = "1" + "85" + "03" + "12" + county + "001"
         assert not validate_cnp(f12 + str(cnp_control_digit(f12)))
-    # 51 and 52 (Calarasi/Giurgiu) are valid
-    for county in ("51", "52"):
+    # 51 and 52 (Calarasi/Giurgiu), 47 and 48 (former Bucharest sectors 7/8) are valid
+    for county in ("51", "52", "47", "48"):
         f12 = "1" + "85" + "03" + "12" + county + "001"
         assert validate_cnp(f12 + str(cnp_control_digit(f12)))
 
@@ -109,3 +109,13 @@ def test_noisy_cnp_variants_rejected_when_invalid():
     assert find_cnps(f"CNP {bad[:6]}\n{bad[6:]}") == []        # wrapped, bad checksum
     assert find_cnps(f"CNP {cnp[:6]}\n\n{cnp[6:]}") == []      # blank line = two numbers
     assert find_cnps(f"CNP {cnp[:6]}  {cnp[6:]}") == []        # two spaces = two numbers
+
+
+def test_ocr_lookalike_digits_in_cnp():
+    cnp = make_cnp(1, "85", "03", "12", "40", "001")  # 1850312400012
+    for raw in ("l850312400012", "185O3124000l2", "18503l2\n4OOO12"):
+        hits = find_cnps(f"CNP: {raw} x")
+        assert len(hits) == 1 and hits[0].meta["normalized"] == cnp, raw
+        assert hits[0].confidence < 0.9
+    assert find_cnps("CNP: lOSlOSlOSlOSl") == []          # no real digits
+    assert find_cnps("SOS 1850312400013") == []           # bad checksum stays rejected

@@ -20,18 +20,18 @@
  "fine": {
   "overall": {
    "strict": {
-    "precision": 0.9093816631130064,
-    "recall": 0.2740122068743977,
-    "f1": 0.4211305850407307,
+    "precision": 0.9096705632306057,
+    "recall": 0.27497590748474143,
+    "f1": 0.42229896398618655,
     "n_gold": 3113,
-    "n_pred": 938
+    "n_pred": 941
    },
    "partial": {
-    "precision": 0.9104477611940298,
-    "recall": 0.2743334404111789,
-    "f1": 0.4216242902986917,
+    "precision": 0.9107332624867163,
+    "recall": 0.27529714102152264,
+    "f1": 0.4227923038973852,
     "n_gold": 3113,
-    "n_pred": 938
+    "n_pred": 941
    }
   },
   "per_label": {
@@ -70,17 +70,17 @@
    "CNP": {
     "strict": {
      "precision": 1.0,
-     "recall": 0.9625668449197861,
-     "f1": 0.9809264305177112,
+     "recall": 0.9786096256684492,
+     "f1": 0.9891891891891893,
      "n_gold": 187,
-     "n_pred": 180
+     "n_pred": 183
     },
     "partial": {
      "precision": 1.0,
-     "recall": 0.9625668449197861,
-     "f1": 0.9809264305177112,
+     "recall": 0.9786096256684492,
+     "f1": 0.9891891891891893,
      "n_gold": 187,
-     "n_pred": 180
+     "n_pred": 183
     }
    },
    "DATE": {
@@ -248,18 +248,18 @@
  "coarse": {
   "overall": {
    "strict": {
-    "precision": 0.9989339019189766,
-    "recall": 0.30099582396402186,
-    "f1": 0.46260182670945443,
+    "precision": 0.9989373007438895,
+    "recall": 0.3019595245743656,
+    "f1": 0.46373951652688705,
     "n_gold": 3113,
-    "n_pred": 938
+    "n_pred": 941
    },
    "partial": {
     "precision": 1.0,
-    "recall": 0.30131705750080306,
-    "f1": 0.46309553196741543,
+    "recall": 0.3022807581111468,
+    "f1": 0.4642328564380858,
     "n_gold": 3113,
-    "n_pred": 938
+    "n_pred": 941
    }
   },
   "per_label": {
@@ -298,17 +298,17 @@
    "CNP": {
     "strict": {
      "precision": 1.0,
-     "recall": 0.9625668449197861,
-     "f1": 0.9809264305177112,
+     "recall": 0.9786096256684492,
+     "f1": 0.9891891891891893,
      "n_gold": 187,
-     "n_pred": 180
+     "n_pred": 183
     },
     "partial": {
      "precision": 1.0,
-     "recall": 0.9625668449197861,
-     "f1": 0.9809264305177112,
+     "recall": 0.9786096256684492,
+     "f1": 0.9891891891891893,
      "n_gold": 187,
-     "n_pred": 180
+     "n_pred": 183
     }
    },
    "DATE": {
@@ -449,34 +449,34 @@
    "n_docs": 48,
    "fine": {
     "strict": {
-     "precision": 0.9182389937106918,
-     "recall": 0.2937625754527163,
-     "f1": 0.44512195121951215,
+     "precision": 0.91875,
+     "recall": 0.29577464788732394,
+     "f1": 0.44748858447488576,
      "n_gold": 497,
-     "n_pred": 159
+     "n_pred": 160
     },
     "partial": {
-     "precision": 0.9182389937106918,
-     "recall": 0.2937625754527163,
-     "f1": 0.44512195121951215,
+     "precision": 0.91875,
+     "recall": 0.29577464788732394,
+     "f1": 0.44748858447488576,
      "n_gold": 497,
-     "n_pred": 159
+     "n_pred": 160
     }
    },
    "coarse": {
     "strict": {
      "precision": 1.0,
-     "recall": 0.3199195171026157,
-     "f1": 0.4847560975609756,
+     "recall": 0.32193158953722334,
+     "f1": 0.4870624048706241,
      "n_gold": 497,
-     "n_pred": 159
+     "n_pred": 160
     },
     "partial": {
      "precision": 1.0,
-     "recall": 0.3199195171026157,
-     "f1": 0.4847560975609756,
+     "recall": 0.32193158953722334,
+     "f1": 0.4870624048706241,
      "n_gold": 497,
-     "n_pred": 159
+     "n_pred": 160
     }
    },
    "leak_rate": 1.0,
@@ -486,34 +486,34 @@
    "n_docs": 53,
    "fine": {
     "strict": {
-     "precision": 0.9166666666666666,
-     "recall": 0.21960072595281308,
-     "f1": 0.3543191800878477,
+     "precision": 0.9185185185185185,
+     "recall": 0.2250453720508167,
+     "f1": 0.36151603498542273,
      "n_gold": 551,
-     "n_pred": 132
+     "n_pred": 135
     },
     "partial": {
-     "precision": 0.9242424242424242,
-     "recall": 0.22141560798548093,
-     "f1": 0.35724743777452417,
+     "precision": 0.9259259259259259,
+     "recall": 0.22686025408348456,
+     "f1": 0.36443148688046645,
      "n_gold": 551,
-     "n_pred": 132
+     "n_pred": 135
     }
    },
    "coarse": {
     "strict": {
-     "precision": 0.9924242424242424,
-     "recall": 0.23774954627949182,
-     "f1": 0.383601756954612,
+     "precision": 0.9925925925925926,
+     "recall": 0.24319419237749546,
+     "f1": 0.39067055393586003,
      "n_gold": 551,
-     "n_pred": 132
+     "n_pred": 135
     },
     "partial": {
      "precision": 1.0,
-     "recall": 0.2395644283121597,
-     "f1": 0.38653001464128844,
+     "recall": 0.24500907441016334,
+     "f1": 0.39358600583090375,
      "n_gold": 551,
-     "n_pred": 132
+     "n_pred": 135
     }
    },
    "leak_rate": 1.0,
@@ -523,34 +523,34 @@
    "n_docs": 188,
    "fine": {
     "strict": {
-     "precision": 0.9093701996927803,
-     "recall": 0.2862669245647969,
-     "f1": 0.43545421110702465,
+     "precision": 0.9095092024539877,
+     "recall": 0.2867504835589942,
+     "f1": 0.4360294117647058,
      "n_gold": 2068,
-     "n_pred": 651
+     "n_pred": 652
     },
     "partial": {
-     "precision": 0.9109062980030722,
-     "recall": 0.2867504835589942,
-     "f1": 0.4361897756528135,
+     "precision": 0.911042944785276,
+     "recall": 0.2872340425531915,
+     "f1": 0.43676470588235294,
      "n_gold": 2068,
-     "n_pred": 651
+     "n_pred": 652
     }
    },
    "coarse": {
     "strict": {
-     "precision": 0.9984639016897081,
-     "recall": 0.31431334622823986,
-     "f1": 0.4781169547627805,
+     "precision": 0.9984662576687117,
+     "recall": 0.31479690522243714,
+     "f1": 0.47867647058823526,
      "n_gold": 2068,
-     "n_pred": 651
+     "n_pred": 652
     },
     "partial": {
      "precision": 1.0,
-     "recall": 0.31479690522243714,
-     "f1": 0.47885251930856937,
+     "recall": 0.3152804642166344,
+     "f1": 0.4794117647058823,
      "n_gold": 2068,
-     "n_pred": 651
+     "n_pred": 652
     }
    },
    "leak_rate": 1.0,
@@ -566,43 +566,43 @@
    "n_docs": 56,
    "fine": {
     "strict": {
-     "precision": 0.9111111111111111,
-     "recall": 0.28130360205831906,
-     "f1": 0.4298820445609437,
+     "precision": 0.9116022099447514,
+     "recall": 0.2830188679245283,
+     "f1": 0.43193717277486915,
      "n_gold": 583,
-     "n_pred": 180
+     "n_pred": 181
     },
     "partial": {
-     "precision": 0.9111111111111111,
-     "recall": 0.28130360205831906,
-     "f1": 0.4298820445609437,
+     "precision": 0.9116022099447514,
+     "recall": 0.2830188679245283,
+     "f1": 0.43193717277486915,
      "n_gold": 583,
-     "n_pred": 180
+     "n_pred": 181
     }
    },
    "coarse": {
     "strict": {
      "precision": 1.0,
-     "recall": 0.30874785591766724,
-     "f1": 0.47182175622542594,
+     "recall": 0.31046312178387653,
+     "f1": 0.47382198952879584,
      "n_gold": 583,
-     "n_pred": 180
+     "n_pred": 181
     },
     "partial": {
      "precision": 1.0,
-     "recall": 0.30874785591766724,
-     "f1": 0.47182175622542594,
+     "recall": 0.31046312178387653,
+     "f1": 0.47382198952879584,
      "n_gold": 583,
-     "n_pred": 180
+     "n_pred": 181
     }
    },
    "leak_rate": 1.0,
    "n_leaked_docs": 56,
    "tagged_spans": {
     "n_spans": 56,
-    "coarse_strict_recall": 0.9464285714285714,
-    "coarse_partial_recall": 0.9464285714285714,
-    "span_leak_rate": 0.05357142857142857
+    "coarse_strict_recall": 0.9642857142857143,
+    "coarse_partial_recall": 0.9642857142857143,
+    "span_leak_rate": 0.03571428571428571
    }
   }
  },
@@ -6130,16 +6130,6 @@
   {
    "doc_id": "dev-00073",
    "kind": "missed",
-   "gold_label": "CNP",
-   "pred_label": null,
-   "leaked": true,
-   "left": "587399\n\nNume pacient: Jeana Nistor\nCNP: ",
-   "span": "60705l\n3151206",
-   "right": "        Vârsta: 18 ani\nDaa recoltării: 1"
-  },
-  {
-   "doc_id": "dev-00073",
-   "kind": "missed",
    "gold_label": "AGE",
    "pred_label": null,
    "leaked": true,
@@ -10150,16 +10140,6 @@
   {
    "doc_id": "dev-00126",
    "kind": "missed",
-   "gold_label": "CNP",
-   "pred_label": null,
-   "leaked": true,
-   "left": "2\n\naeient: Artemisa Dumitrcscu     CNP: ",
-   "span": "232012614921l",
-   "right": "\nData n astrii: 1932-01-26\nAsigurat CNAS"
-  },
-  {
-   "doc_id": "dev-00126",
-   "kind": "missed",
    "gold_label": "DATE_OF_BIRTH",
    "pred_label": null,
    "leaked": true,
@@ -13036,16 +13016,6 @@
    "left": "/ora: l8 octomb ie 2025, ora 4:15\nNume: ",
    "span": "ENE Victor",
    "right": "\nCNP: 19501172O0833\nVârsta: 30\nAdesa: Dr"
-  },
-  {
-   "doc_id": "dev-00164",
-   "kind": "missed",
-   "gold_label": "CNP",
-   "pred_label": null,
-   "leaked": true,
-   "left": "ie 2025, ora 4:15\nNume: ENE Victor\nCNP: ",
-   "span": "19501172O0833",
-   "right": "\nVârsta: 30\nAdesa: Drumul Mihai Dinu Nr."
   },
   {
    "doc_id": "dev-00164",
