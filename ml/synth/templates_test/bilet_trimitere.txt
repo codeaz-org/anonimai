@@ -1,0 +1,16 @@
+BILET DE TRIMITERE CĂTRE [[AMBULATORIUL DE SPECIALITATE|SPITAL]]
+Unitatea medicală: {FACILITY}
+Către: {FACILITY2}
+
+Date de identificare asigurat
+Nume și prenume: {PATIENT}
+CNP / cod unic asigurare: {CNP}
+Nr. card de sănătate: {INSURANCE_ID}
+Adresa: {ADDRESS}
+Telefon: {PHONE}
+
+Diagnostic prezumtiv: {DIAG}
+Motivul trimiterii: [[evaluare de specialitate|investigații suplimentare|reevaluare terapeutică]]
+
+Data emiterii: {DATE1}
+Medic de familie: Dr. {DOCTOR}, cod parafă {NUM}{NUM}{NUM}

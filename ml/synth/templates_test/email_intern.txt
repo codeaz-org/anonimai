@@ -1,0 +1,13 @@
+De la: {DOCTOR2}
+Către: {DOCTOR}
+Subiect: [[Pacient transferat|Rezultate|Programare control]] - {PATIENT_LAST}
+
+[[Bună ziua|Salut|Stimate coleg]],
+
+Vă scriu în legătură cu {PATIENT}, internat<<|ă>> la noi pe {DATE1}. I-am trimis {DOCTOR_GD} rezultatele, dar nu am primit confirmare.
+Familia {PATIENT_LAST_GD} a cerut ca facturile să fie achitate în contul {IBAN}.
+<<Pacientul|Pacienta>> poate fi contactat<<|ă>> la {PHONE} sau {EMAIL}.
+
+Cu stimă,
+{DOCTOR2}
+{FACILITY}

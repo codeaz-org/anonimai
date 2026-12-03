@@ -123,3 +123,61 @@ models/ner/              # hot-swap checkpoint contract (Phase 3)
 ```
 
 See `ASSUMPTIONS.md` for documented defaults and deferred decisions.
+## Detection core (`ml/`): benchmark, training data and models
+
+This part measures and improves *how well* personal data is found. It lives in
+`ml/` so the API image never ships training code. Everything here can be
+re-run from scratch; nothing is hand-edited.
+
+> **Data rule.** Only synthetic or openly licensed data is used. Never put real
+> patient documents in this repo, Colab, Kaggle or a Hugging Face Space.
+> Licenses of everything we use: `LICENSES.md`.
+
+### Setup (once)
+
+```bash
+pip install -e ".[dev,bench,ml]"   # bench = data generator, ml = baseline models
+```
+
+### Phase 1: benchmark harness and baselines
+
+**What it is.** A fixed test set plus an evaluator, so every detector (rules,
+public models, our own models) is scored the same way.
+
+- **Format** (`ml/io.py`): one JSON object per line with `text` and character
+  `spans` (`start`, `end`, `label`). Gold data, synthetic data and model
+  predictions all use it.
+- **Labels** (`ml/labels.py`): PERSON_PATIENT, PERSON_STAFF, CNP,
+  DATE_OF_BIRTH, DATE, AGE, PHONE, EMAIL, ADDRESS, FACILITY, RECORD_ID,
+  INSURANCE_ID, IBAN.
+- **Metrics** (`ml/evaluate.py`):
+  - *Recall* (headline) = share of real personal data the system found.
+    *Precision* = share of what it flagged that really was personal data.
+    *F1* = their balance.
+  - *Strict*: the span must match exactly (same start, end, label).
+    *Partial*: any overlap with the right label counts.
+  - *Coarse*: patient/staff merged into PERSON and birth date into DATE, so
+    public models that cannot tell them apart are still comparable.
+  - *Leak rate*: share of documents where at least one piece of personal data
+    stays visible (not covered by any prediction). This is what matters for
+    privacy: one leak = the document is not safe to send.
+  - *Slices*: the same metrics on hard cases: inflected names ("Mariei",
+    "Popescului", "lui Andrei"), text without diacritics, OCR noise, and CNPs
+    split by spaces or line breaks.
+- **Synthetic dev benchmark**: `make data` writes 300 generated documents to
+  `data/synthetic/dev.jsonl`. They are marked `SYNTHETIC` in every output.
+  They are made from the *test* templates only (`ml/synth/templates_test/`).
+- **Baselines**: `make eval` runs the existing rules engine and three public
+  models, then writes one results file per system to `results/`. How each
+  model's labels map to ours is documented at the top of `ml/baselines.py`.
+
+```bash
+make data    # generate the SYNTHETIC dev set
+make eval    # run all baselines -> results/SYNTHETIC-dev__<system>.json
+make eval SYSTEMS=rules           # just one system
+```
+
+**What you do by hand: the gold test set.** Synthetic data tells us little
+about real documents. Follow `ml/labelstudio/GUIDELINES.md` to label 300–500
+real-looking documents locally in Label Studio, then
+`make eval GOLD=data/gold/gold.jsonl`. Results on that file are marked `GOLD`.

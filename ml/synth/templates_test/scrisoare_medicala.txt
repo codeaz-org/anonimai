@@ -1,0 +1,22 @@
+{FACILITY}
+Secția [[Medicină Internă|Cardiologie|Neurologie|Gastroenterologie]]
+[[Tel. secție|Telefon]]: {PHONE2}
+
+SCRISOARE MEDICALĂ
+
+Nr. foaie de observație: {RECORD_ID}
+Pacient: {PATIENT}, [[vârsta|în vârstă de]] {AGE} ani
+CNP: {CNP}
+Data nașterii: {DOB}
+Domiciliu: {ADDRESS}
+Internat în perioada {DATE1} - {DATE3}
+
+Diagnostic la externare: {DIAG}.
+<<Pacientul|Pacienta>> s-a prezentat pentru [[dispnee de efort|dureri abdominale|cefalee persistentă|palpitații]], debut de aproximativ {NUM} zile.
+Pe parcursul internării s-a administrat {MED}, cu evoluție favorabilă.
+
+Recomandări: {MED} zilnic, control la {NUM} săptămâni.
+Am explicat {PATIENT_GD} riscurile întreruperii tratamentului.
+
+Medic curant: Dr. {DOCTOR}
+Medic șef secție: Dr. {DOCTOR2}

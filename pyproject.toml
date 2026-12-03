@@ -39,10 +39,17 @@ dev = [
 ml = [
     "torch>=2.3",
     "transformers>=4.42",
+    "gliner>=0.2.20",
+    "sentencepiece>=0.2",
+    "protobuf>=4",
+]
+# Synthetic data generator + benchmark harness (ml/)
+bench = [
+    "faker>=30",
 ]
 
 [tool.setuptools.packages.find]
-include = ["app*"]
+include = ["app*", "ml*"]
 
 [tool.ruff]
 line-length = 100

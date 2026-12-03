@@ -1,0 +1,10 @@
+Consult [[ambulatoriu|de specialitate]] - {DATE2}
+
+<<Pacientul|Pacienta>> {PATIENT}, {AGE} ani, se prezintă [[pentru control|la recomandarea medicului de familie|acuzând astenie]]. Din dosarul {PATIENT_LAST_GD} reiese un istoric de {DIAG}, diagnosticat în {DATE1}.
+
+La examenul obiectiv: TA {NUM}0/80 mmHg, AV {NUM}0/min. Se recomandă continuarea tratamentului cu {MED}.
+
+I-am comunicat {PATIENT_GD} că rezultatele vor fi trimise pe adresa {EMAIL}. Pentru programări, [[sună|poate suna]] la {PHONE}.
+
+Dr. {DOCTOR}
+{FACILITY}

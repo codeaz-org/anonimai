@@ -1,0 +1,26 @@
+<!-- AnonimAI gold-set labelling config. Paste into Label Studio:
+     Project > Settings > Labeling Interface > Code. See GUIDELINES.md. -->
+<View>
+  <Header value="Mark every piece of personal data. See GUIDELINES.md."/>
+  <Labels name="label" toName="text">
+    <Label value="PERSON_PATIENT" background="#e6194b" hotkey="1"/>
+    <Label value="PERSON_STAFF" background="#f58231" hotkey="2"/>
+    <Label value="CNP" background="#ffe119" hotkey="3"/>
+    <Label value="DATE_OF_BIRTH" background="#bfef45" hotkey="4"/>
+    <Label value="DATE" background="#3cb44b" hotkey="5"/>
+    <Label value="AGE" background="#42d4f4" hotkey="6"/>
+    <Label value="PHONE" background="#4363d8" hotkey="7"/>
+    <Label value="EMAIL" background="#911eb4" hotkey="8"/>
+    <Label value="ADDRESS" background="#f032e6" hotkey="9"/>
+    <Label value="FACILITY" background="#a9a9a9" hotkey="0"/>
+    <Label value="RECORD_ID" background="#9A6324" hotkey="q"/>
+    <Label value="INSURANCE_ID" background="#469990" hotkey="w"/>
+    <Label value="IBAN" background="#800000" hotkey="e"/>
+  </Labels>
+  <Text name="text" value="$text" granularity="symbol"/>
+  <Header value="Text quality"/>
+  <Choices name="quality" toName="text" choice="single" required="true">
+    <Choice value="clean"/>
+    <Choice value="ocr_noise"/>
+  </Choices>
+</View>

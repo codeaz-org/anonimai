@@ -1,0 +1,103 @@
+"""Benchmark harness: evaluator maths, synthetic generator, Label Studio round trip."""
+
+import json
+
+import pytest
+
+from ml.evaluate import evaluate
+from ml.labelstudio.convert import from_ls
+
+
+def _doc(text, spans, dataset="SYNTHETIC-dev", tags=()):
+    return {"id": "d1", "text": text, "meta": {"dataset": dataset, "tags": list(tags)},
+            "spans": [{"start": s, "end": e, "label": lab} for s, e, lab in spans]}
+
+
+TEXT = "Pacient Ion Pop, CNP 1850312400012, tel 0722 314 556."
+GOLD = [(8, 15, "PERSON_PATIENT"), (21, 34, "CNP"), (40, 52, "PHONE")]
+
+
+def test_perfect_prediction():
+    r = evaluate([_doc(TEXT, GOLD)], [_doc(TEXT, GOLD)], "x")
+    assert r["fine"]["overall"]["strict"]["recall"] == 1.0
+    assert r["fine"]["overall"]["strict"]["precision"] == 1.0
+    assert r["leak_rate"] == 0.0 and r["synthetic"] is True
+
+
+def test_strict_vs_partial_and_leak():
+    # person cut short (boundary), CNP exact, phone missed
+    pred = [(8, 11, "PERSON_PATIENT"), (21, 34, "CNP")]
+    r = evaluate([_doc(TEXT, GOLD)], [_doc(TEXT, pred)], "x")
+    o = r["fine"]["overall"]
+    assert o["strict"]["recall"] == pytest.approx(1 / 3)
+    assert o["partial"]["recall"] == pytest.approx(2 / 3)
+    assert o["partial"]["precision"] == 1.0
+    assert r["leak_rate"] == 1.0  # "Pop" and the phone are visible
+    kinds = sorted(e["kind"] for e in r["errors"])
+    assert kinds == ["boundary", "missed"]
+
+
+def test_generic_person_counts_only_in_coarse_view():
+    pred = [(8, 15, "PERSON"), (21, 34, "CNP"), (40, 52, "PHONE")]
+    r = evaluate([_doc(TEXT, GOLD)], [_doc(TEXT, pred)], "x")
+    assert r["fine"]["overall"]["strict"]["recall"] == pytest.approx(2 / 3)
+    assert r["coarse"]["overall"]["strict"]["recall"] == 1.0
+    assert r["leak_rate"] == 0.0  # wrong label still hides the text
+
+
+def test_gold_docs_get_auto_slices():
+    text = "I-am comunicat lui Andrei Pop rezultatul. CNP 18503\n12400012" + " x" * 100
+    gold = [(19, 29, "PERSON_PATIENT"), (46, 60, "CNP")]
+    r = evaluate([_doc(text, gold, dataset="GOLD-test")], [_doc(text, [])], "x")
+    assert r["synthetic"] is False
+    assert r["slices"]["inflected"]["tagged_spans"]["n_spans"] == 1
+    assert r["slices"]["cnp_split"]["tagged_spans"]["n_spans"] == 1
+    assert r["slices"]["no_diacritics"]["n_docs"] == 1
+
+
+def test_generator_spans_are_exact_and_tagged():
+    pytest.importorskip("faker")
+    from app.pipeline.detect import validate_cnp, validate_iban
+    from ml.synth.generate import generate
+
+    docs = generate("dev", 60, seed=1, p_nodiac=0.3, p_ocr=0.0)
+    labels, tags = set(), set()
+    for d in docs:
+        assert d["meta"]["dataset"] == "SYNTHETIC-dev"
+        for s in d["spans"]:
+            val = d["text"][s["start"]:s["end"]]
+            assert val == val.strip() and val
+            labels.add(s["label"])
+            tags.update(s.get("tags", []))
+            if s["label"] == "CNP":
+                assert validate_cnp("".join(c for c in val if c.isdigit()))
+            if s["label"] == "IBAN":
+                assert validate_iban(val)
+        tags.update(d["meta"]["tags"])
+    assert len(labels) == 13
+    assert {"inflected", "cnp_split", "no_diacritics"} <= tags
+
+
+def test_generator_inflection():
+    from ml.synth.generate import Doc
+
+    assert Doc._fem_gd("Maria") == "Mariei"
+    assert Doc._fem_gd("Ioana") == "Ioanei"
+    assert Doc._fem_gd("Anca") == "Ancăi"
+    assert Doc._fem_gd("Andreea") == "Andreei"
+    assert Doc._fem_gd("Carmen") is None
+
+
+def test_labelstudio_export_roundtrip(tmp_path):
+    export = [{"id": 7, "data": {"text": TEXT, "doc_id": "g1"}, "annotations": [{
+        "was_cancelled": False, "updated_at": "2026-01-01",
+        "result": [
+            {"type": "labels", "value": {"start": 21, "end": 34, "labels": ["CNP"]}},
+            {"type": "choices", "value": {"choices": ["ocr_noise"]}},
+        ]}]}, {"id": 8, "data": {"text": "nelabelat"}, "annotations": []}]
+    p = tmp_path / "export.json"
+    p.write_text(json.dumps(export))
+    docs = from_ls(p, "GOLD-test")
+    assert len(docs) == 1
+    assert docs[0]["id"] == "g1" and docs[0]["meta"]["tags"] == ["ocr_noise"]
+    assert docs[0]["spans"] == [{"start": 21, "end": 34, "label": "CNP"}]

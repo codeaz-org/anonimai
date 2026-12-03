@@ -1,0 +1,15 @@
+UPU - {FACILITY}
+FIȘĂ DE PREZENTARE ÎN URGENȚĂ   Nr. {RECORD_ID}
+
+Data/ora: {DATE3}, ora {NUM}:15
+Nume: {PATIENT}
+CNP: {CNP}
+Vârsta: {AGE}
+Adresa: {ADDRESS}
+Persoană de contact: familia {PATIENT_LAST}, tel. {PHONE}
+
+Motivul prezentării: [[durere toracică|traumatism|febră|dispnee]]
+Triaj: cod [[galben|verde|roșu]]
+Antecedente: {DIAG}
+
+Medic UPU: {DOCTOR}    Asistent: {NURSE}

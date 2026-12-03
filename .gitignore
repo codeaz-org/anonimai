@@ -42,3 +42,8 @@ node_modules/
 dashboard/dist/
 # Stray local SQLite (tests default)
 anonimai.db
+
+# Detection core: regenerable data + predictions; gold set stays local
+data/synthetic/
+data/gold/
+results/preds/

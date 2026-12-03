@@ -1,0 +1,14 @@
+RAPORT DE [[EXAMINARE CT|ECOGRAFIE ABDOMINALĂ|RADIOGRAFIE TORACICĂ|EXAMINARE RMN]]
+{FACILITY} - Laborator de Radiologie și Imagistică Medicală
+
+Pacient: {PATIENT} (n. {DOB})
+ID examinare: {RECORD_ID}
+Data examinării: {DATE2}
+Medic trimițător: Dr. {DOCTOR2}
+
+Descriere: [[Fără modificări semnificative față de examinarea anterioară din|Aspect modificat comparativ cu examinarea din]] {DATE1}. Se recomandă corelare clinică.
+
+Concluzie: aspect compatibil cu {DIAG}.
+
+Rezultatul a fost discutat cu medicul curant al {PATIENT_GD}.
+Medic radiolog: {DOCTOR}

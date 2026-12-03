@@ -1,0 +1,17 @@
+{FACILITY}
+BULETIN DE ANALIZE MEDICALE    Nr. {RECORD_ID}
+
+Nume pacient: {PATIENT}
+CNP: {CNP}        Vârsta: {AGE} ani
+Data recoltării: {DATE1}        Data validării: {DATE2}
+Trimis de: Dr. {DOCTOR}
+
+Analiză                 Rezultat     Interval de referință
+Hemoglobină             {NUM},1 g/dL     12 - 16
+Leucocite               {NUM},4 mii/µL   4 - 10
+Glicemie                1{NUM}  mg/dL      70 - 110
+Creatinină              0,{NUM} mg/dL      0,5 - 1,1
+TGP                     {NUM} U/L        < 40
+
+Rezultatele au fost comunicate [[telefonic|prin e-mail]] {PATIENT_GD} la {PHONE}.
+Validat: biolog {NURSE}

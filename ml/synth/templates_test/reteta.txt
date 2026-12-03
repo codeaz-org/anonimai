@@ -1,0 +1,13 @@
+{FACILITY}
+REȚETĂ MEDICALĂ  Seria {NUM}{NUM} Nr. {RECORD_ID}
+
+Pacient: {PATIENT}     CNP: {CNP}
+Data nașterii: {DOB}
+Asigurat CNAS, card nr. {INSURANCE_ID}
+
+Rp.
+1. {MED} - 1 cp/zi, {NUM} zile
+2. {MED} - 1 cp seara
+
+Data prescrierii: {DATE3}
+Medic: {DOCTOR}
