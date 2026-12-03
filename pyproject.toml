@@ -54,6 +54,11 @@ ner = [
     "tokenizers>=0.19",
     "numpy>=1.26",
 ]
+# Benchmark dashboard (dashboard/, Phase 6)
+dashboard = [
+    "streamlit>=1.40",
+    "pandas>=2.2",
+]
 # Synthetic data generator + benchmark harness (ml/)
 bench = [
     "faker>=30",

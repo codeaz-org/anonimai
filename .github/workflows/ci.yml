@@ -19,7 +19,7 @@ jobs:
           cache: pip
 
       - name: Install
-        run: pip install -e ".[dev,bench,ner]"
+        run: pip install -e ".[dev,bench,ner,dashboard]"
 
       - name: Lint (ruff)
         run: python -m ruff check app tests tools scripts

@@ -295,3 +295,31 @@ curl -s localhost:8000/api/v1/restore -H "X-API-Key: dev-operator-key" \
   (counts only, no values).
 - The model sees the text before the placeholders are inserted; the new
   medical types use placeholders `[AGE_01]`, `[FAC_01]`, `[REC_01]`, `[INS_01]`.
+
+### Phase 6: the dashboard
+
+```bash
+pip install -e ".[dashboard]"
+make dashboard                     # http://localhost:8501
+make space HF_USER=<you>           # same app on a private Hugging Face Space
+```
+
+- **It only displays files.** Every number comes from `results/*.json`
+  (written by `make eval` and the training/export scripts). To change a
+  number, re-run the evaluation; never edit the JSON by hand.
+- **Banner**: yellow SYNTHETIC when the scores are on generated documents,
+  green GOLD only for hand-labelled ones. Synthetic scores say how well a
+  model learned our generator, not how it does on real records.
+- **Leaderboard** is sorted by recall: a missed name is a privacy leak, a
+  false alarm only costs a review. `leak rate` = share of documents where at
+  least one entity stayed readable. Recall per label shows where each system
+  is weak.
+- **Slices**: hard cases (no diacritics, OCR noise, inflected names, CNP split
+  by spaces or dots).
+- **Error browser**: every miss / boundary / wrong label / false alarm with its
+  surrounding text, filterable by system, kind and label.
+- **Live demo**: runs the API's `detect()` (rules + `models/ner` if present).
+  Type synthetic text only.
+- The Space is created **private** and the script refuses to upload if it is
+  public. It gets the code, the scores and the ONNX model, but no tokens and
+  no raw predictions.

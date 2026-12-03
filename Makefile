@@ -1,5 +1,5 @@
 # AnonimAI - developer & operator entrypoints
-.PHONY: up down logs ps test lint demo clean env data eval push-data fetch-results model kaggle-train kaggle-status kaggle-fetch
+.PHONY: up down logs ps test lint demo clean env data eval push-data fetch-results model kaggle-train kaggle-status kaggle-fetch dashboard space
 
 # Start the full stack (api + worker + db + redis). Copies .env on first run.
 up:
@@ -69,3 +69,10 @@ kaggle-status:
 	python -m ml.kaggle_job status
 kaggle-fetch:
 	python -m ml.kaggle_job fetch --hf-user $(HF_USER)
+
+# Benchmark dashboard (Phase 6): reads results/*.json. Needs pip install -e ".[dashboard]"
+dashboard:
+	streamlit run dashboard/app.py
+# Deploy it to a PRIVATE Hugging Face Space (needs HF_TOKEN; commit first, it ships HEAD)
+space:
+	python dashboard/space.py --hf-user $(HF_USER)

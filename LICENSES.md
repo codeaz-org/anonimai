@@ -38,6 +38,8 @@ Only licenses that allow commercial use. Checked against the Hugging Face API
 | tokenizers (API runtime) | Apache-2.0 | https://github.com/huggingface/tokenizers |
 | NumPy | BSD-3-Clause | https://github.com/numpy/numpy |
 | cryptography (vault) | Apache-2.0 / BSD-3-Clause | https://github.com/pyca/cryptography |
+| Streamlit (dashboard) | Apache-2.0 | https://github.com/streamlit/streamlit |
+| pandas (dashboard) | BSD-3-Clause | https://github.com/pandas-dev/pandas |
 | Label Studio (run locally, not a dependency) | Apache-2.0 | https://github.com/HumanSignal/label-studio |
 
 ## Considered and skipped
