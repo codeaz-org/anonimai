@@ -25,6 +25,8 @@ Only licenses that allow commercial use. Checked against the Hugging Face API
 | Item | License | Link |
 |---|---|---|
 | Faker | MIT | https://github.com/joke2k/faker |
+| Hugging Face Datasets | Apache-2.0 | https://github.com/huggingface/datasets |
+| huggingface_hub | Apache-2.0 | https://github.com/huggingface/huggingface_hub |
 | GLiNER | Apache-2.0 | https://github.com/urchade/GLiNER |
 | PyTorch | BSD-3-Clause | https://github.com/pytorch/pytorch |
 | Hugging Face Transformers | Apache-2.0 | https://github.com/huggingface/transformers |

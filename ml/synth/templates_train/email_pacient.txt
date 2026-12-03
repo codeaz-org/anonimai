@@ -1,0 +1,11 @@
+From: {EMAIL}
+To: Recepție
+Subject: [[Cerere rezultate|Reprogramare|Întrebare tratament]]
+
+[[Bună ziua|Stimată doamnă doctor|Bună seara]],
+
+Mă numesc {PATIENT}, CNP {CNP}, și am fost la dumneavoastră pe {DATE1} la Dr. {DOCTOR_LAST}. Aș dori să primesc rezultatele analizelor pe această adresă. Numărul meu de telefon este {PHONE}.
+
+[[Rambursarea o puteți face în contul {IBAN}.
+|]]Vă mulțumesc,
+{PATIENT_FIRST}

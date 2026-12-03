@@ -1,0 +1,11 @@
+{FACILITY}
+Compartiment imagistică - tel. {PHONE2}
+
+ECOGRAFIE [[ABDOMINALĂ|TIROIDIANĂ|CARDIACĂ|RENALĂ]]
+{PATIENT}, {AGE} ani        Data: {DATE2}        Nr. reg.: {RECORD_ID}
+
+Ficat cu dimensiuni normale, ecostructură omogenă. Colecist fără calculi. Rinichi cu diferențiere corticomedulară păstrată.
+Comparativ cu examinarea din {DATE1}, fără modificări.
+
+Concluzii: aspect ecografic în limite normale.
+Dr. {DOCTOR}

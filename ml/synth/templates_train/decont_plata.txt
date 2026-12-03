@@ -1,0 +1,13 @@
+{FACILITY}
+DECONT SERVICII MEDICALE  nr. {RECORD_ID}
+
+Beneficiar: {PATIENT}
+CNP: {CNP}
+Adresa de facturare: {ADDRESS}
+E-mail: {EMAIL}
+
+Servicii: consultație de specialitate, analize de laborator.
+Total de plată: {NUM}0 lei, scadent la {DATE3}.
+
+Plata se poate face prin transfer bancar în contul {IBAN} sau la casierie. Rambursările către <<pacient|pacientă>> se fac în contul {PATIENT_GD} indicat în cerere.
+Relații: {PHONE2}

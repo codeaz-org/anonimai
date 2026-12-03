@@ -1,0 +1,7 @@
+Externare - {PATIENT_LAST} {PATIENT_FIRST}, FO {RECORD_ID}
+
+Internat<<|ă>>: {DATE1}. Externat<<|ă>>: {DATE3}. Diagnostic: {DIAG}.
+Tratament la domiciliu: {MED}. Control la {FACILITY2}.
+Contact <<pacient|pacientă>>: {PHONE}, {ADDRESS}.
+Asigurat, card {INSURANCE_ID}. Plată servicii suplimentare în contul {IBAN}.
+Medic: {DOCTOR}

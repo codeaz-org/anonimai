@@ -1,0 +1,7 @@
+FIȘĂ DE ÎNGRIJIRI - {PATIENT}, salon {NUM}
+
+{DATE1}, 08:00 - TA 130/80, puls {NUM}0. As. {NURSE}
+{DATE1}, 14:00 - administrat {MED}. As. {NURSE}
+{DATE2}, 08:00 - pacient<<|a>> afebril<<|ă>>, fără acuze. Vizită Dr. {DOCTOR}.
+{DATE2}, 20:00 - am anunțat-o pe Dr. {DOCTOR2} despre glicemia de {NUM}0 mg/dL.
+{DATE3}, 10:00 - externat<<|ă>>. Aparținător anunțat la {PHONE}.

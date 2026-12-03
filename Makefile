@@ -1,5 +1,5 @@
 # AnonimAI - developer & operator entrypoints
-.PHONY: up down logs ps test lint demo clean env data eval
+.PHONY: up down logs ps test lint demo clean env data eval push-data
 
 # Start the full stack (api + worker + db + redis). Copies .env on first run.
 up:
@@ -35,9 +35,17 @@ clean:
 GOLD ?= data/synthetic/dev.jsonl
 SYSTEMS ?= rules ro_bert_ner cee_pii gliner_multi_pii
 
-# SYNTHETIC dev benchmark (dev/test templates only; fixed seed = reproducible)
+# SYNTHETIC data (fixed seeds = reproducible). Three disjoint template sets:
+# train -> fitting, val -> early stopping, dev -> the benchmark every system is scored on.
 data:
 	python -m ml.synth.generate --split dev --n 300 --seed 13 --out data/synthetic/dev.jsonl
+	python -m ml.synth.generate --split val --n 500 --seed 21 --out data/synthetic/val.jsonl
+	python -m ml.synth.generate --split train --n 8000 --seed 42 --out data/synthetic/train.jsonl
+	python -m ml.ronec --out data/synthetic/ronec.jsonl
+
+# Upload data/synthetic/ to a PRIVATE Hugging Face dataset repo (needs HF_TOKEN)
+push-data:
+	python -m ml.push_hf dataset --repo $(HF_DATASET) --folder data/synthetic
 
 # Run every baseline on $(GOLD) and write results/<dataset>__<system>.json
 eval:

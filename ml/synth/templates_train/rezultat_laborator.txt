@@ -1,0 +1,14 @@
+LABORATOR ANALIZE MEDICALE - {FACILITY}
+Cerere nr: {RECORD_ID}; Recoltat: {DATE2}; Eliberat: {DATE3}
+Pacient: {PATIENT}; CNP: {CNP}; Vârsta: {AGE} ani
+Medic solicitant: {DOCTOR2}
+
+Parametru; Valoare; UM; Referință
+VSH; {NUM}; mm/h; 2-20
+Fibrinogen; 3{NUM}0; mg/dL; 200-400
+Colesterol total; 2{NUM}; mg/dL; < 200
+Uree; {NUM}; mg/dL; 15-45
+Sodiu; 13{NUM}; mmol/L; 135-145
+
+Biolog: {NURSE}
+Informații: {PHONE2}

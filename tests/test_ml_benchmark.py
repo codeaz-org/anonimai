@@ -101,3 +101,30 @@ def test_labelstudio_export_roundtrip(tmp_path):
     assert len(docs) == 1
     assert docs[0]["id"] == "g1" and docs[0]["meta"]["tags"] == ["ocr_noise"]
     assert docs[0]["spans"] == [{"start": 21, "end": 34, "label": "CNP"}]
+
+
+def test_template_sets_are_disjoint():
+    from ml.synth.generate import TEMPLATE_DIRS
+
+    def lines(split):
+        return {ln.strip() for p in TEMPLATE_DIRS[split].glob("*.txt")
+                for ln in p.read_text(encoding="utf-8").splitlines() if len(ln.strip()) > 25}
+
+    train, val, test = lines("train"), lines("val"), lines("test")
+    assert train and val and test
+    assert not (train & test) and not (train & val) and not (val & test)
+
+
+def test_ronec_mapping_filters_non_personal_spans():
+    from ml.ronec import convert_row
+
+    names = ["O", "B-PERSON", "I-PERSON", "B-ORG", "I-ORG", "B-DATETIME", "I-DATETIME"]
+    tokens = ["El", "și", "Președintele", "Ion", "Iliescu", "au", "vizitat", "Spitalul",
+              "Municipal", "pe", "3", "martie", "2004", ",", "în", "vârstă", "de", "70",
+              "de", "ani", ",", "nu", "în", "2005", "."]
+    tags = [1, 0, 1, 2, 2, 0, 0, 3, 4, 0, 5, 6, 6, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 5, 0]
+    space = [True] * len(tokens)
+    doc = convert_row({"tokens": tokens, "ner_tags": tags, "space_after": space}, names)
+    got = [(doc["text"][s["start"]:s["end"]], s["label"]) for s in doc["spans"]]
+    assert got == [("Ion Iliescu", "PERSON_PATIENT"), ("Spitalul Municipal", "FACILITY"),
+                   ("3 martie 2004", "DATE"), ("70", "AGE")]

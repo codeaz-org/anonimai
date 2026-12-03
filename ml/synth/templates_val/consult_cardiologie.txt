@@ -1,0 +1,12 @@
+CABINET CARDIOLOGIE - {FACILITY}
+
+Data consultului: {DATE2}
+Pacient: {PATIENT} | Vârsta: {AGE} | CNP: {CNP}
+Trimis de: Dr. {DOCTOR2}
+
+Anamneză: palpitații și dispnee de efort de aproximativ {NUM} săptămâni. Cunoscut<<|ă>> cu {DIAG} din {DATE1}.
+EKG: ritm sinusal, AV {NUM}0/min.
+Recomandări: {MED}. Reevaluare la {NUM} luni. Rezultatele se trimit pe {EMAIL}.
+
+I-am explicat {PATIENT_GD} necesitatea monitorizării tensiunii.
+Dr. {DOCTOR}, tel. cabinet {PHONE2}

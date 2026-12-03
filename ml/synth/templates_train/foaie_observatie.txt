@@ -1,0 +1,16 @@
+FOAIE DE OBSERVAȚIE CLINICĂ GENERALĂ
+Unitatea sanitară: {FACILITY}
+Nr. FO: {RECORD_ID}
+
+Numele: {PATIENT_LAST}
+Prenumele: {PATIENT_FIRST}
+Cod numeric personal: {CNP}
+Data nașterii: {DOB}     Vârsta: {AGE}
+Sex: <<M|F>>
+Domiciliul: {ADDRESS}
+Telefon: {PHONE}
+Statut asigurat: [[asigurat|asigurat CNAS|coasigurat]], cod {INSURANCE_ID}
+
+Data internării: {DATE1}
+Diagnostic de trimitere: {DIAG}
+Medic curant: {DOCTOR}

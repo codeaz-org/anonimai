@@ -46,6 +46,8 @@ ml = [
 # Synthetic data generator + benchmark harness (ml/)
 bench = [
     "faker>=30",
+    "datasets>=2.19",
+    "huggingface_hub>=0.23",
 ]
 
 [tool.setuptools.packages.find]

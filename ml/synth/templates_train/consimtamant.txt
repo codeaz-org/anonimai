@@ -1,0 +1,9 @@
+FORMULAR DE CONSIMȚĂMÂNT INFORMAT
+
+Subsemnat<<ul|a>> {PATIENT}, domiciliat<<|ă>> în {ADDRESS}, posesor al CNP {CNP}, telefon {PHONE}, declar că am fost informat<<|ă>> de către Dr. {DOCTOR} asupra procedurii de [[endoscopie digestivă superioară|colonoscopie|coronarografie|intervenție chirurgicală]] ce urmează a fi efectuată la {FACILITY}.
+
+Am înțeles riscurile și beneficiile și îmi exprim acordul.
+
+Data: {DATE2}
+Semnătura pacientului: {PATIENT_LAST}
+Martor: {NURSE}

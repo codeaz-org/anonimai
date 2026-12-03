@@ -1,0 +1,8 @@
+EPICRIZĂ
+
+<<Bolnavul|Bolnava>> {PATIENT}, în vârstă de {AGE} de ani, cu domiciliul în {ADDRESS}, a fost <<internat|internată>> în secția noastră la data de {DATE1} pentru {DIAG}. Investigațiile efectuate au confirmat diagnosticul. Sub tratament cu {MED}, evoluția a fost lent favorabilă, motiv pentru care s-a decis externarea în data de {DATE3}.
+
+Familiei {PATIENT_LAST_GD} i s-au explicat regimul igieno-dietetic și semnele de alarmă. Am transmis {PATIENT_GD} recomandarea de a reveni la control peste {NUM} zile.
+
+Întocmit: {DOCTOR}, medic primar
+Văzut: {DOCTOR2}

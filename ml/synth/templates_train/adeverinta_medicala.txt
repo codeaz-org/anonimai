@@ -1,0 +1,9 @@
+ADEVERINȚĂ MEDICALĂ
+Nr. {RECORD_ID} din {DATE3}
+
+Se adeverește prin prezenta că <<domnul|doamna>> {PATIENT}, născut<<|ă>> la data de {DOB}, CNP {CNP}, domiciliat<<|ă>> în {ADDRESS}, este în evidența cabinetului nostru cu diagnosticul de {DIAG}.
+
+Prezenta se eliberează [[la cererea|pentru a-i servi]] {PATIENT_GD} [[la locul de muncă|la școală|la medicul specialist|pentru dosarul de pensionare]].
+
+{FACILITY}
+Medic: Dr. {DOCTOR}

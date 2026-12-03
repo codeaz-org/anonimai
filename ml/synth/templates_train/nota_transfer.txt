@@ -1,0 +1,10 @@
+NOTĂ DE TRANSFER
+De la: {FACILITY}
+La: {FACILITY2}
+
+Se transferă <<pacientul|pacienta>> {PATIENT} ({AGE} ani, CNP {CNP}), FO {RECORD_ID}, cu diagnosticul {DIAG}, pentru [[investigații de înaltă performanță|tratament de specialitate|lipsă de paturi ATI]].
+Tratament în curs: {MED}.
+Transportul se face cu ambulanța la data de {DATE3}.
+
+Medicul care solicită transferul: {DOCTOR}, tel. {PHONE2}
+Medicul care acceptă: {DOCTOR2}

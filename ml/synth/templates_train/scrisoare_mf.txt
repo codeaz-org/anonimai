@@ -1,0 +1,8 @@
+Stimate coleg,
+
+Vă trimitem informații despre <<pacientul|pacienta>> dumneavoastră, {PATIENT}, născut<<|ă>> pe {DOB}, care s-a prezentat la {FACILITY} pe {DATE2}.
+Am stabilit diagnosticul de {DIAG} și am inițiat tratament cu {MED}. Vă rugăm să urmăriți evoluția {PATIENT_GD} și să ne trimiteți [[pacientul|cazul]] înapoi dacă apar complicații.
+
+Colegial,
+{DOCTOR}
+Medic specialist, {FACILITY2}

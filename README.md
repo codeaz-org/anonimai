@@ -193,3 +193,33 @@ broken across lines or next to other numbers, bracketed phone prefixes, and
 fixed e-mails at the end of a sentence. Tests: `tests/test_validators_*.py`.
 Rules are exact but brittle: an OCR error inside a CNP breaks the checksum, so
 the rules (correctly) reject it. The trained model covers those cases.
+
+### Phase 3: synthetic training data
+
+**Why synthetic?** Real medical documents cannot be used. Instead the
+generator fills document templates with fake people, CNPs (valid checksums),
+IBANs, addresses, and so on. Because the code inserts every value itself, it
+knows each label's exact position: no hand labelling needed.
+
+- **Templates** are plain text in `ml/synth/templates_*/`, with slots like
+  `{PATIENT}`, `{CNP}`, `{PATIENT_GD}` (genitive/dative: "Mariei Pop",
+  "lui Andrei Pop"), `{PATIENT_LAST_GD}` ("Popescului"), random choices
+  `[[a|b]]` and gendered words `<<Pacientul|Pacienta>>`. Add a template by
+  dropping a new `.txt` file in the right folder.
+- **Three separate template sets**, so scores are honest:
+  `templates_train/` (16 layouts, used to fit the model), `templates_val/`
+  (3 layouts, used only to decide when to stop training) and
+  `templates_test/` (8 layouts, the benchmark). A test checks they share no lines.
+- **Variation**: 20% of documents lose their diacritics, 15% get OCR noise,
+  10% use old cedilla letters (ş ţ), 5% are all caps; CNPs are sometimes
+  split by spaces or line breaks.
+- **RONEC** (MIT, Romanian news NER) adds about 7,000 real sentences. Its
+  classes are broader than ours (it tags "el" and "copiii" as PERSON), so
+  `ml/ronec.py` keeps only proper names, medical facility names, full dates
+  and ages, and documents every rule at the top of the file.
+
+```bash
+make data                                   # train 8000, val 500, dev 300, ronec
+export HF_TOKEN=hf_...                      # write token, huggingface.co/settings/tokens
+make push-data HF_DATASET=<your-user>/anonimai-medical-ro   # creates a PRIVATE repo
+```

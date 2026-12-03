@@ -1,0 +1,8 @@
+DECLARAȚIE APARȚINĂTOR
+
+Subsemnatul, fiul {PATIENT_GD}, declar că am fost informat de medicul curant, Dr. {DOCTOR}, despre starea de sănătate a mamei/tatălui meu.
+Sunt de acord ca informațiile medicale să fie comunicate și medicului de familie al {PATIENT_GD}, Dr. {DOCTOR2}.
+Pot fi contactat la {PHONE} sau {EMAIL}.
+
+FO nr. {RECORD_ID}, {FACILITY}
+Data: {DATE3}

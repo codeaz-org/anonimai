@@ -1,0 +1,11 @@
+CERTIFICAT DE CONCEDIU MEDICAL   Seria CCMAM nr. {RECORD_ID}
+
+Asigurat: {PATIENT}
+CNP: {CNP}
+Card național de sănătate: {INSURANCE_ID}
+Adresa: {ADDRESS}
+
+Perioada: de la {DATE1} până la {DATE3}
+Cod indemnizație: 01   Cod diagnostic: {NUM}{NUM}
+Eliberat de: {FACILITY}
+Medic: {DOCTOR}, parafa {NUM}{NUM}{NUM}

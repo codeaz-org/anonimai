@@ -1,0 +1,4 @@
+INFORMARE PACIENȚI
+
+{FACILITY} vă informează că, începând cu luna viitoare, programările la [[ambulatoriu|laborator|imagistică]] se fac exclusiv telefonic, la {PHONE2}, de luni până vineri între orele 8 și 15.
+Vă rugăm să aveți asupra dumneavoastră actul de identitate și cardul de sănătate. Pacienții cu {DIAG} au prioritate.

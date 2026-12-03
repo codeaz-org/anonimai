@@ -1,0 +1,11 @@
+BULETIN DE EXAMEN HISTOPATOLOGIC Nr. {RECORD_ID}
+{FACILITY} - Serviciul de Anatomie Patologică
+
+Nume: {PATIENT}     Data nașterii: {DOB}
+Material primit la: {DATE1}     Rezultat eliberat la: {DATE3}
+Medic trimițător: {DOCTOR2}
+
+Descriere microscopică: fragmente tisulare cu arhitectură păstrată, fără elemente de malignitate.
+Diagnostic histopatologic: aspect benign.
+
+Medic anatomopatolog: {DOCTOR}

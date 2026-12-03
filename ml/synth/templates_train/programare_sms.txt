@@ -1,0 +1,1 @@
+[[Bună ziua|Salut|Stimate pacient]], {PATIENT_FIRST}! Programarea dvs. la Dr. {DOCTOR} a fost confirmată pentru {DATE2}, ora {NUM}:30, la {FACILITY}. Cod programare: {RECORD_ID}. Pentru anulare sunați la {PHONE2}.

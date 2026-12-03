@@ -4,9 +4,9 @@
 
 Templates are plain text files with slots such as ``{PATIENT}``, random choices
 ``[[varianta A|varianta B]]`` and patient-gendered words ``<<Pacientul|Pacienta>>``.
-Each split reads its own template folder
-(``templates_test/`` for dev/test, ``templates_train/`` for train), so the model
-never sees an evaluation layout during training.
+Each split reads its own template folder (``templates_train/`` for train,
+``templates_val/`` for early stopping, ``templates_test/`` for the dev/test
+benchmark), so the model is never fitted or selected on an evaluation layout.
 
 Everything produced here is SYNTHETIC. No real person is described.
 """
@@ -27,8 +27,9 @@ from ml.io import validate_doc, write_jsonl
 from ml.synth import noise
 
 HERE = Path(__file__).parent
-TEMPLATE_DIRS = {"train": HERE / "templates_train", "dev": HERE / "templates_test",
-                 "test": HERE / "templates_test"}
+# Three disjoint template sets: train (fit), val (early stopping), test (benchmark).
+TEMPLATE_DIRS = {"train": HERE / "templates_train", "val": HERE / "templates_val",
+                 "dev": HERE / "templates_test", "test": HERE / "templates_test"}
 
 SLOT = re.compile(r"\{([A-Z0-9_]+)\}")
 CHOICE = re.compile(r"\[\[(.*?)\]\]", re.S)
@@ -96,7 +97,7 @@ class Doc:
         street = re.sub(r"\s+", " ", fake.street_address())
         street = street.replace("Strada", rng.choice(["Strada", "Str.", "str."]))
         street = street.replace("Bulevardul", rng.choice(["Bulevardul", "Bd.", "B-dul"]))
-        self.address = street + rng.choice([f", {city}", f", {city}, jud. {fake.city()}",
+        self.address = street + rng.choice([f", {city}", f", {city}, jud. {fake.state()}",
                                             f", loc. {city}", ""])
         self.phones = [self._phone(), self._phone()]
         self.iban = make_iban(rng)
@@ -244,7 +245,8 @@ def fill(template: str, d: Doc) -> dict:
     return {"text": "".join(text), "spans": spans}
 
 
-def generate(split: str, n: int, seed: int, p_nodiac=0.2, p_ocr=0.15, p_cedilla=0.1) -> list:
+def generate(split: str, n: int, seed: int, p_nodiac=0.2, p_ocr=0.15, p_cedilla=0.1,
+             p_upper=0.05) -> list:
     rng = random.Random(seed)
     fake = Faker("ro_RO")
     fake.seed_instance(seed)
@@ -256,6 +258,8 @@ def generate(split: str, n: int, seed: int, p_nodiac=0.2, p_ocr=0.15, p_cedilla=
         tpl = templates[i % len(templates)]
         doc = fill(unicodedata.normalize("NFC", tpl.read_text(encoding="utf-8")), Doc(rng, fake))
         tags = []
+        if rng.random() < p_upper:  # all-caps forms
+            doc = noise.transform(doc, str.upper)
         if rng.random() < p_cedilla:
             doc = noise.to_cedilla(doc)
         if rng.random() < p_nodiac:
