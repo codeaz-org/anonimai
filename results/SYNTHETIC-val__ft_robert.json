@@ -1,0 +1,6171 @@
+{
+ "system": "ft_robert",
+ "dataset": "SYNTHETIC-val",
+ "synthetic": true,
+ "labels": [
+  "PERSON_PATIENT",
+  "PERSON_STAFF",
+  "CNP",
+  "DATE_OF_BIRTH",
+  "DATE",
+  "AGE",
+  "PHONE",
+  "EMAIL",
+  "ADDRESS",
+  "FACILITY",
+  "RECORD_ID",
+  "INSURANCE_ID",
+  "IBAN"
+ ],
+ "fine": {
+  "overall": {
+   "strict": {
+    "precision": 0.9199754400327467,
+    "recall": 0.8991798359671934,
+    "f1": 0.9094587759231159,
+    "n_gold": 4999,
+    "n_pred": 4886
+   },
+   "partial": {
+    "precision": 0.9893573475235367,
+    "recall": 1.0,
+    "f1": 0.9946502057613169,
+    "n_gold": 4999,
+    "n_pred": 4886
+   }
+  },
+  "per_label": {
+   "ADDRESS": {
+    "strict": {
+     "precision": 0.9485714285714286,
+     "recall": 1.0,
+     "f1": 0.9736070381231672,
+     "n_gold": 166,
+     "n_pred": 175
+    },
+    "partial": {
+     "precision": 0.9485714285714286,
+     "recall": 1.0,
+     "f1": 0.9736070381231672,
+     "n_gold": 166,
+     "n_pred": 175
+    }
+   },
+   "AGE": {
+    "strict": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "n_gold": 167,
+     "n_pred": 167
+    },
+    "partial": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "n_gold": 167,
+     "n_pred": 167
+    }
+   },
+   "CNP": {
+    "strict": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "n_gold": 167,
+     "n_pred": 167
+    },
+    "partial": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "n_gold": 167,
+     "n_pred": 167
+    }
+   },
+   "DATE": {
+    "strict": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "n_gold": 1000,
+     "n_pred": 1000
+    },
+    "partial": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "n_gold": 1000,
+     "n_pred": 1000
+    }
+   },
+   "DATE_OF_BIRTH": {
+    "strict": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "n_gold": 167,
+     "n_pred": 167
+    },
+    "partial": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "n_gold": 167,
+     "n_pred": 167
+    }
+   },
+   "EMAIL": {
+    "strict": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "n_gold": 167,
+     "n_pred": 167
+    },
+    "partial": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "n_gold": 167,
+     "n_pred": 167
+    }
+   },
+   "FACILITY": {
+    "strict": {
+     "precision": 0.6805293005671077,
+     "recall": 0.72,
+     "f1": 0.6997084548104956,
+     "n_gold": 500,
+     "n_pred": 529
+    },
+    "partial": {
+     "precision": 0.945179584120983,
+     "recall": 1.0,
+     "f1": 0.9718172983479105,
+     "n_gold": 500,
+     "n_pred": 529
+    }
+   },
+   "IBAN": {
+    "strict": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "n_gold": 166,
+     "n_pred": 166
+    },
+    "partial": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "n_gold": 166,
+     "n_pred": 166
+    }
+   },
+   "INSURANCE_ID": {
+    "strict": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "n_gold": 166,
+     "n_pred": 166
+    },
+    "partial": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "n_gold": 166,
+     "n_pred": 166
+    }
+   },
+   "PERSON_PATIENT": {
+    "strict": {
+     "precision": 0.7492537313432835,
+     "recall": 0.602641056422569,
+     "f1": 0.6679973386560212,
+     "n_gold": 833,
+     "n_pred": 670
+    },
+    "partial": {
+     "precision": 0.9970149253731343,
+     "recall": 1.0,
+     "f1": 0.9985052316890882,
+     "n_gold": 833,
+     "n_pred": 670
+    }
+   },
+   "PERSON_STAFF": {
+    "strict": {
+     "precision": 0.9501779359430605,
+     "recall": 0.960431654676259,
+     "f1": 0.9552772808586761,
+     "n_gold": 834,
+     "n_pred": 843
+    },
+    "partial": {
+     "precision": 0.9893238434163701,
+     "recall": 1.0,
+     "f1": 0.9946332737030411,
+     "n_gold": 834,
+     "n_pred": 843
+    }
+   },
+   "PHONE": {
+    "strict": {
+     "precision": 0.9940298507462687,
+     "recall": 1.0,
+     "f1": 0.997005988023952,
+     "n_gold": 333,
+     "n_pred": 335
+    },
+    "partial": {
+     "precision": 0.9940298507462687,
+     "recall": 1.0,
+     "f1": 0.997005988023952,
+     "n_gold": 333,
+     "n_pred": 335
+    }
+   },
+   "RECORD_ID": {
+    "strict": {
+     "precision": 0.9970059880239521,
+     "recall": 1.0,
+     "f1": 0.9985007496251874,
+     "n_gold": 333,
+     "n_pred": 334
+    },
+    "partial": {
+     "precision": 0.9970059880239521,
+     "recall": 1.0,
+     "f1": 0.9985007496251874,
+     "n_gold": 333,
+     "n_pred": 334
+    }
+   }
+  }
+ },
+ "coarse": {
+  "overall": {
+   "strict": {
+    "precision": 0.9199754400327467,
+    "recall": 0.8991798359671934,
+    "f1": 0.9094587759231159,
+    "n_gold": 4999,
+    "n_pred": 4886
+   },
+   "partial": {
+    "precision": 0.9893573475235367,
+    "recall": 1.0,
+    "f1": 0.9946502057613169,
+    "n_gold": 4999,
+    "n_pred": 4886
+   }
+  },
+  "per_label": {
+   "ADDRESS": {
+    "strict": {
+     "precision": 0.9485714285714286,
+     "recall": 1.0,
+     "f1": 0.9736070381231672,
+     "n_gold": 166,
+     "n_pred": 175
+    },
+    "partial": {
+     "precision": 0.9485714285714286,
+     "recall": 1.0,
+     "f1": 0.9736070381231672,
+     "n_gold": 166,
+     "n_pred": 175
+    }
+   },
+   "AGE": {
+    "strict": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "n_gold": 167,
+     "n_pred": 167
+    },
+    "partial": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "n_gold": 167,
+     "n_pred": 167
+    }
+   },
+   "CNP": {
+    "strict": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "n_gold": 167,
+     "n_pred": 167
+    },
+    "partial": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "n_gold": 167,
+     "n_pred": 167
+    }
+   },
+   "DATE": {
+    "strict": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "n_gold": 1167,
+     "n_pred": 1167
+    },
+    "partial": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "n_gold": 1167,
+     "n_pred": 1167
+    }
+   },
+   "EMAIL": {
+    "strict": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "n_gold": 167,
+     "n_pred": 167
+    },
+    "partial": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "n_gold": 167,
+     "n_pred": 167
+    }
+   },
+   "FACILITY": {
+    "strict": {
+     "precision": 0.6805293005671077,
+     "recall": 0.72,
+     "f1": 0.6997084548104956,
+     "n_gold": 500,
+     "n_pred": 529
+    },
+    "partial": {
+     "precision": 0.945179584120983,
+     "recall": 1.0,
+     "f1": 0.9718172983479105,
+     "n_gold": 500,
+     "n_pred": 529
+    }
+   },
+   "IBAN": {
+    "strict": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "n_gold": 166,
+     "n_pred": 166
+    },
+    "partial": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "n_gold": 166,
+     "n_pred": 166
+    }
+   },
+   "INSURANCE_ID": {
+    "strict": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "n_gold": 166,
+     "n_pred": 166
+    },
+    "partial": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "n_gold": 166,
+     "n_pred": 166
+    }
+   },
+   "PERSON": {
+    "strict": {
+     "precision": 0.8612029081295439,
+     "recall": 0.7816436712657469,
+     "f1": 0.8194968553459119,
+     "n_gold": 1667,
+     "n_pred": 1513
+    },
+    "partial": {
+     "precision": 0.992729676140119,
+     "recall": 1.0,
+     "f1": 0.996351575456053,
+     "n_gold": 1667,
+     "n_pred": 1513
+    }
+   },
+   "PHONE": {
+    "strict": {
+     "precision": 0.9940298507462687,
+     "recall": 1.0,
+     "f1": 0.997005988023952,
+     "n_gold": 333,
+     "n_pred": 335
+    },
+    "partial": {
+     "precision": 0.9940298507462687,
+     "recall": 1.0,
+     "f1": 0.997005988023952,
+     "n_gold": 333,
+     "n_pred": 335
+    }
+   },
+   "RECORD_ID": {
+    "strict": {
+     "precision": 0.9970059880239521,
+     "recall": 1.0,
+     "f1": 0.9985007496251874,
+     "n_gold": 333,
+     "n_pred": 334
+    },
+    "partial": {
+     "precision": 0.9970059880239521,
+     "recall": 1.0,
+     "f1": 0.9985007496251874,
+     "n_gold": 333,
+     "n_pred": 334
+    }
+   }
+  }
+ },
+ "leak_rate": 0.006,
+ "n_docs": 500,
+ "n_leaked_docs": 3,
+ "slices": {
+  "no_diacritics": {
+   "n_docs": 104,
+   "fine": {
+    "strict": {
+     "precision": 0.9151873767258383,
+     "recall": 0.8931665062560153,
+     "f1": 0.9040428641013151,
+     "n_gold": 1039,
+     "n_pred": 1014
+    },
+    "partial": {
+     "precision": 0.9842209072978304,
+     "recall": 1.0,
+     "f1": 0.992047713717694,
+     "n_gold": 1039,
+     "n_pred": 1014
+    }
+   },
+   "coarse": {
+    "strict": {
+     "precision": 0.9151873767258383,
+     "recall": 0.8931665062560153,
+     "f1": 0.9040428641013151,
+     "n_gold": 1039,
+     "n_pred": 1014
+    },
+    "partial": {
+     "precision": 0.9842209072978304,
+     "recall": 1.0,
+     "f1": 0.992047713717694,
+     "n_gold": 1039,
+     "n_pred": 1014
+    }
+   },
+   "leak_rate": 0.0,
+   "n_leaked_docs": 0
+  },
+  "ocr_noise": {
+   "n_docs": 71,
+   "fine": {
+    "strict": {
+     "precision": 0.9176300578034682,
+     "recall": 0.9071428571428571,
+     "f1": 0.9123563218390804,
+     "n_gold": 700,
+     "n_pred": 692
+    },
+    "partial": {
+     "precision": 0.9869942196531792,
+     "recall": 1.0,
+     "f1": 0.9934545454545454,
+     "n_gold": 700,
+     "n_pred": 692
+    }
+   },
+   "coarse": {
+    "strict": {
+     "precision": 0.9176300578034682,
+     "recall": 0.9071428571428571,
+     "f1": 0.9123563218390804,
+     "n_gold": 700,
+     "n_pred": 692
+    },
+    "partial": {
+     "precision": 0.9869942196531792,
+     "recall": 1.0,
+     "f1": 0.9934545454545454,
+     "n_gold": 700,
+     "n_pred": 692
+    }
+   },
+   "leak_rate": 0.028169014084507043,
+   "n_leaked_docs": 2
+  },
+  "inflected": {
+   "n_docs": 167,
+   "fine": {
+    "strict": {
+     "precision": 0.9788388497015735,
+     "recall": 0.9820359281437125,
+     "f1": 0.9804347826086957,
+     "n_gold": 1837,
+     "n_pred": 1843
+    },
+    "partial": {
+     "precision": 0.9967444384156267,
+     "recall": 1.0,
+     "f1": 0.9983695652173913,
+     "n_gold": 1837,
+     "n_pred": 1843
+    }
+   },
+   "coarse": {
+    "strict": {
+     "precision": 0.9788388497015735,
+     "recall": 0.9820359281437125,
+     "f1": 0.9804347826086957,
+     "n_gold": 1837,
+     "n_pred": 1843
+    },
+    "partial": {
+     "precision": 0.9967444384156267,
+     "recall": 1.0,
+     "f1": 0.9983695652173913,
+     "n_gold": 1837,
+     "n_pred": 1843
+    }
+   },
+   "leak_rate": 0.0,
+   "n_leaked_docs": 0,
+   "tagged_spans": {
+    "n_spans": 167,
+    "coarse_strict_recall": 1.0,
+    "coarse_partial_recall": 1.0,
+    "span_leak_rate": 0.0
+   }
+  },
+  "cnp_split": {
+   "n_docs": 39,
+   "fine": {
+    "strict": {
+     "precision": 0.986013986013986,
+     "recall": 0.986013986013986,
+     "f1": 0.986013986013986,
+     "n_gold": 429,
+     "n_pred": 429
+    },
+    "partial": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "n_gold": 429,
+     "n_pred": 429
+    }
+   },
+   "coarse": {
+    "strict": {
+     "precision": 0.986013986013986,
+     "recall": 0.986013986013986,
+     "f1": 0.986013986013986,
+     "n_gold": 429,
+     "n_pred": 429
+    },
+    "partial": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "n_gold": 429,
+     "n_pred": 429
+    }
+   },
+   "leak_rate": 0.0,
+   "n_leaked_docs": 0,
+   "tagged_spans": {
+    "n_spans": 39,
+    "coarse_strict_recall": 1.0,
+    "coarse_partial_recall": 1.0,
+    "span_leak_rate": 0.0
+   }
+  }
+ },
+ "errors": [
+  {
+   "doc_id": "val-00000",
+   "kind": "boundary",
+   "gold_label": "FACILITY",
+   "pred_label": "FACILITY",
+   "leaked": false,
+   "left": "TIN DE EXAMEN HISTOPATOLOGIC Nr. 940673\n",
+   "span": "Clinica Medicală Pușcașu",
+   "right": " - Serviciul de Anatomie Patologică\n\nNum"
+  },
+  {
+   "doc_id": "val-00002",
+   "kind": "boundary",
+   "gold_label": "PERSON_PATIENT",
+   "pred_label": "PERSON_PATIENT",
+   "leaked": false,
+   "left": "Externare - ",
+   "span": "Barbu",
+   "right": " George, FO 68391/2024\n\nInternat: 06.10."
+  },
+  {
+   "doc_id": "val-00002",
+   "kind": "boundary",
+   "gold_label": "PERSON_PATIENT",
+   "pred_label": "PERSON_PATIENT",
+   "leaked": false,
+   "left": "Externare - Barbu ",
+   "span": "George",
+   "right": ", FO 68391/2024\n\nInternat: 06.10.2024. E"
+  },
+  {
+   "doc_id": "val-00003",
+   "kind": "boundary",
+   "gold_label": "FACILITY",
+   "pred_label": "FACILITY",
+   "leaked": false,
+   "left": "XAMEN HISTOPATOLOGIC Nr. FO-2025-888569\n",
+   "span": "Centrul Medical Tabacu Med",
+   "right": " - Serviciul de Anatomie Patologica\n\nNum"
+  },
+  {
+   "doc_id": "val-00004",
+   "kind": "boundary",
+   "gold_label": "PERSON_STAFF",
+   "pred_label": "PERSON_STAFF",
+   "leaked": false,
+   "left": " 43 | CNP: 2791206373998\nTrimis de: Dr. ",
+   "span": "Dobre Cătălin",
+   "right": "\n\nAnamneză: palpitații și dispnee de efo"
+  },
+  {
+   "doc_id": "val-00005",
+   "kind": "boundary",
+   "gold_label": "PERSON_PATIENT",
+   "pred_label": "PERSON_PATIENT",
+   "leaked": false,
+   "left": "Externare - ",
+   "span": "Ionescu",
+   "right": " Anda, FO 327572\n\nInternată: 06.02.2026."
+  },
+  {
+   "doc_id": "val-00005",
+   "kind": "boundary",
+   "gold_label": "PERSON_PATIENT",
+   "pred_label": "PERSON_PATIENT",
+   "leaked": false,
+   "left": "Externare - Ionescu ",
+   "span": "Anda",
+   "right": ", FO 327572\n\nInternată: 06.02.2026. Exte"
+  },
+  {
+   "doc_id": "val-00006",
+   "kind": "boundary",
+   "gold_label": "FACILITY",
+   "pred_label": "FACILITY",
+   "leaked": false,
+   "left": "TIN DE XAEN HISTOPATOLOGIC Nr. P1182469\n",
+   "span": "Spitalul Municipal Dumbravenl",
+   "right": " - Serviciul de Anatomie Patologică\n\nNum"
+  },
+  {
+   "doc_id": "val-00008",
+   "kind": "boundary",
+   "gold_label": "PERSON_PATIENT",
+   "pred_label": "PERSON_PATIENT",
+   "leaked": false,
+   "left": "Externare - ",
+   "span": "Dinu",
+   "right": " Luciana, FO P7698931\n\nInternată: 18 feb"
+  },
+  {
+   "doc_id": "val-00008",
+   "kind": "boundary",
+   "gold_label": "PERSON_PATIENT",
+   "pred_label": "PERSON_PATIENT",
+   "leaked": false,
+   "left": "Externare - Dinu ",
+   "span": "Luciana",
+   "right": ", FO P7698931\n\nInternată: 18 februarie 2"
+  },
+  {
+   "doc_id": "val-00009",
+   "kind": "boundary",
+   "gold_label": "FACILITY",
+   "pred_label": "FACILITY",
+   "leaked": false,
+   "left": " DE EXAMEN HISTOPTOLOGIC Nr. 24918/2024\n",
+   "span": "Spitalul Clinic Județean de Urgentă ototi",
+   "right": " - Se rviciul de Anatomie Patologică\n\nNu"
+  },
+  {
+   "doc_id": "val-00011",
+   "kind": "boundary",
+   "gold_label": "PERSON_PATIENT",
+   "pred_label": "PERSON_PATIENT",
+   "leaked": false,
+   "left": "Externare - ",
+   "span": "Barbu",
+   "right": " Aurora, FO 98047/2023\n\nInternată: 3 oct"
+  },
+  {
+   "doc_id": "val-00011",
+   "kind": "boundary",
+   "gold_label": "PERSON_PATIENT",
+   "pred_label": "PERSON_PATIENT",
+   "leaked": false,
+   "left": "Externare - Barbu ",
+   "span": "Aurora",
+   "right": ", FO 98047/2023\n\nInternată: 3 octombrie "
+  },
+  {
+   "doc_id": "val-00012",
+   "kind": "boundary",
+   "gold_label": "FACILITY",
+   "pred_label": "FACILITY",
+   "leaked": false,
+   "left": "N DE EXAMEN HISTOPATOLOGIC Nr. P2510133\n",
+   "span": "Policlinica Cristuru Secuiesc",
+   "right": " - Serviciul de Anatomie Patologică\n\nNum"
+  },
+  {
+   "doc_id": "val-00014",
+   "kind": "boundary",
+   "gold_label": "PERSON_PATIENT",
+   "pred_label": "PERSON_PATIENT",
+   "leaked": false,
+   "left": "Externare - ",
+   "span": "Pop",
+   "right": " Voichița, FO 82615/2025\n\nInternată: 20."
+  },
+  {
+   "doc_id": "val-00014",
+   "kind": "boundary",
+   "gold_label": "PERSON_PATIENT",
+   "pred_label": "PERSON_PATIENT",
+   "leaked": false,
+   "left": "Externare - Pop ",
+   "span": "Voichița",
+   "right": ", FO 82615/2025\n\nInternată: 20.05.2025. "
+  },
+  {
+   "doc_id": "val-00015",
+   "kind": "boundary",
+   "gold_label": "FACILITY",
+   "pred_label": "FACILITY",
+   "leaked": false,
+   "left": "DE EXAMEN HISTOPATOLOGIC Nr. 73856/2026\n",
+   "span": "Spitalul de Boli Infecțioase Floresti",
+   "right": " - Serviciul de Anatomie Patologică\n\nNum"
+  },
+  {
+   "doc_id": "val-00017",
+   "kind": "boundary",
+   "gold_label": "PERSON_PATIENT",
+   "pred_label": "PERSON_PATIENT",
+   "leaked": false,
+   "left": "Externare - ",
+   "span": "Dobre",
+   "right": " Mihai, FO 69493/2023\n\nInternat: 02.11.2"
+  },
+  {
+   "doc_id": "val-00017",
+   "kind": "boundary",
+   "gold_label": "PERSON_PATIENT",
+   "pred_label": "PERSON_PATIENT",
+   "leaked": false,
+   "left": "Externare - Dobre ",
+   "span": "Mihai",
+   "right": ", FO 69493/2023\n\nInternat: 02.11.2023. E"
+  },
+  {
+   "doc_id": "val-00018",
+   "kind": "boundary",
+   "gold_label": "FACILITY",
+   "pred_label": "FACILITY",
+   "leaked": false,
+   "left": "N DE EXAMEN HISTOPATOLOGIC Nr. P5336880\n",
+   "span": "Spitalul Orășenesc Alba Iulia",
+   "right": " - Serviciul de Anatomie Patologică\n\nNum"
+  },
+  {
+   "doc_id": "val-00020",
+   "kind": "boundary",
+   "gold_label": "PERSON_PATIENT",
+   "pred_label": "PERSON_PATIENT",
+   "leaked": false,
+   "left": "Externare - ",
+   "span": "Ioniță",
+   "right": " Beatrice, FO P4815020\n\nInternată: 29.10"
+  },
+  {
+   "doc_id": "val-00020",
+   "kind": "boundary",
+   "gold_label": "PERSON_PATIENT",
+   "pred_label": "PERSON_PATIENT",
+   "leaked": false,
+   "left": "Externare - Ioniță ",
+   "span": "Beatrice",
+   "right": ", FO P4815020\n\nInternată: 29.10.2024. Ex"
+  },
+  {
+   "doc_id": "val-00021",
+   "kind": "boundary",
+   "gold_label": "FACILITY",
+   "pred_label": "FACILITY",
+   "leaked": false,
+   "left": "IN DE EXAMEN HISTOPATOLOGIC Nr. P535793 ",
+   "span": "Laboratorul Puscau Lab",
+   "right": " - Serviciul de Anatomie Patologca\n\nurne"
+  },
+  {
+   "doc_id": "val-00022",
+   "kind": "boundary",
+   "gold_label": "PERSON_STAFF",
+   "pred_label": "PERSON_STAFF",
+   "leaked": false,
+   "left": " 37 | CNP: 1890216231051\nTrimis de: Dr. ",
+   "span": "Albu Dariana",
+   "right": "\n\nAnamneză: palpitații și dispnee de efo"
+  },
+  {
+   "doc_id": "val-00023",
+   "kind": "boundary",
+   "gold_label": "PERSON_PATIENT",
+   "pred_label": "PERSON_PATIENT",
+   "leaked": false,
+   "left": "Externare - ",
+   "span": "Stoica",
+   "right": " Floare, FO 930501\n\nInternata: 21.03.202"
+  },
+  {
+   "doc_id": "val-00023",
+   "kind": "boundary",
+   "gold_label": "PERSON_PATIENT",
+   "pred_label": "PERSON_PATIENT",
+   "leaked": false,
+   "left": "Externare - Stoica ",
+   "span": "Floare",
+   "right": ", FO 930501\n\nInternata: 21.03.2023. Exte"
+  },
+  {
+   "doc_id": "val-00024",
+   "kind": "boundary",
+   "gold_label": "FACILITY",
+   "pred_label": "FACILITY",
+   "leaked": false,
+   "left": "DE EXAMEN HISTOPATOLOGIC Nr. 37706/2024\n",
+   "span": "Policlinica Otopeni",
+   "right": " - Serviciul de Anatomie Patologică\n\nNum"
+  },
+  {
+   "doc_id": "val-00026",
+   "kind": "boundary",
+   "gold_label": "PERSON_PATIENT",
+   "pred_label": "PERSON_PATIENT",
+   "leaked": false,
+   "left": "Externare - ",
+   "span": "Ene",
+   "right": " Pompiliu, FO 35837/2025\n\nInternat: 16.0"
+  },
+  {
+   "doc_id": "val-00026",
+   "kind": "boundary",
+   "gold_label": "PERSON_PATIENT",
+   "pred_label": "PERSON_PATIENT",
+   "leaked": false,
+   "left": "Externare - Ene ",
+   "span": "Pompiliu",
+   "right": ", FO 35837/2025\n\nInternat: 16.03.2025. E"
+  },
+  {
+   "doc_id": "val-00027",
+   "kind": "spurious",
+   "gold_label": null,
+   "pred_label": "FACILITY",
+   "leaked": false,
+   "left": "italul Clinic Județean de Urgență Dej - ",
+   "span": "Serviciul de Anatomie Patologică",
+   "right": "\n\nNume: Florian Stancu     Data nașterii"
+  },
+  {
+   "doc_id": "val-00029",
+   "kind": "boundary",
+   "gold_label": "PERSON_PATIENT",
+   "pred_label": "PERSON_PATIENT",
+   "leaked": false,
+   "left": "Externare - ",
+   "span": "Toma",
+   "right": " Angel, FO 619837\n\nInternat: 2025-07-29."
+  },
+  {
+   "doc_id": "val-00029",
+   "kind": "boundary",
+   "gold_label": "PERSON_PATIENT",
+   "pred_label": "PERSON_PATIENT",
+   "leaked": false,
+   "left": "Externare - Toma ",
+   "span": "Angel",
+   "right": ", FO 619837\n\nInternat: 2025-07-29. Exter"
+  },
+  {
+   "doc_id": "val-00030",
+   "kind": "spurious",
+   "gold_label": null,
+   "pred_label": "FACILITY",
+   "leaked": false,
+   "left": "632608\nSpitalul Municipal Targu Neamt - ",
+   "span": "Serviciul de Anatomie Patologică",
+   "right": "\n\nNume: Daniel Ioniță     Data nașterii:"
+  },
+  {
+   "doc_id": "val-00032",
+   "kind": "boundary",
+   "gold_label": "PERSON_PATIENT",
+   "pred_label": "PERSON_PATIENT",
+   "leaked": false,
+   "left": "Externare - ",
+   "span": "Stancu",
+   "right": " Geta, FO P5556671\n\nInternată: 11.03.202"
+  },
+  {
+   "doc_id": "val-00032",
+   "kind": "boundary",
+   "gold_label": "PERSON_PATIENT",
+   "pred_label": "PERSON_PATIENT",
+   "leaked": false,
+   "left": "Externare - Stancu ",
+   "span": "Geta",
+   "right": ", FO P5556671\n\nInternată: 11.03.2023. Ex"
+  },
+  {
+   "doc_id": "val-00033",
+   "kind": "boundary",
+   "gold_label": "FACILITY",
+   "pred_label": "FACILITY",
+   "leaked": false,
+   "left": "ETIN DE EXAMEN HISTOPATOLOGIC Nr. 66169\n",
+   "span": "Spitalul de Boli Infectioase Husi",
+   "right": " - Serviciul de Anatomie Patologica\n\nNum"
+  },
+  {
+   "doc_id": "val-00035",
+   "kind": "boundary",
+   "gold_label": "PERSON_PATIENT",
+   "pred_label": "PERSON_PATIENT",
+   "leaked": false,
+   "left": "Externare - ",
+   "span": "Toma",
+   "right": " Manuela, FO P7967385\n\nInternată: 2025-0"
+  },
+  {
+   "doc_id": "val-00035",
+   "kind": "boundary",
+   "gold_label": "PERSON_PATIENT",
+   "pred_label": "PERSON_PATIENT",
+   "leaked": false,
+   "left": "Externare - Toma ",
+   "span": "Manuela",
+   "right": ", FO P7967385\n\nInternată: 2025-04-07. Ex"
+  },
+  {
+   "doc_id": "val-00036",
+   "kind": "boundary",
+   "gold_label": "FACILITY",
+   "pred_label": "FACILITY",
+   "leaked": false,
+   "left": "N DE EXAMEN HISTOPATOLOGIC Nr. P5236132\n",
+   "span": "Laboratorul Dobre Lab",
+   "right": " - Serviciul de Anatomie Patologică\n\nNum"
+  },
+  {
+   "doc_id": "val-00038",
+   "kind": "boundary",
+   "gold_label": "PERSON_PATIENT",
+   "pred_label": "PERSON_PATIENT",
+   "leaked": false,
+   "left": "Externare - ",
+   "span": "Dochioiu",
+   "right": " Valeria, FO FO-2023-307060\n\nInternată: "
+  },
+  {
+   "doc_id": "val-00038",
+   "kind": "boundary",
+   "gold_label": "PERSON_PATIENT",
+   "pred_label": "PERSON_PATIENT",
+   "leaked": false,
+   "left": "Externare - Dochioiu ",
+   "span": "Valeria",
+   "right": ", FO FO-2023-307060\n\nInternată: 29 decem"
+  },
+  {
+   "doc_id": "val-00039",
+   "kind": "boundary",
+   "gold_label": "FACILITY",
+   "pred_label": "FACILITY",
+   "leaked": false,
+   "left": "XAMEN HISTOPATOLOGIC Nr. FO-2023-460854\n",
+   "span": "Laboratorul Tomescu Lab",
+   "right": " - Serviciul de Anatomie Patologică\n\nNum"
+  },
+  {
+   "doc_id": "val-00041",
+   "kind": "boundary",
+   "gold_label": "PERSON_PATIENT",
+   "pred_label": "PERSON_PATIENT",
+   "leaked": false,
+   "left": "Externare - ",
+   "span": "Suciu",
+   "right": " Bucur, FO 881542\n\nInternat: 11/10/2025."
+  },
+  {
+   "doc_id": "val-00041",
+   "kind": "boundary",
+   "gold_label": "PERSON_PATIENT",
+   "pred_label": "PERSON_PATIENT",
+   "leaked": false,
+   "left": "Externare - Suciu ",
+   "span": "Bucur",
+   "right": ", FO 881542\n\nInternat: 11/10/2025. Exter"
+  },
+  {
+   "doc_id": "val-00042",
+   "kind": "boundary",
+   "gold_label": "FACILITY",
+   "pred_label": "FACILITY",
+   "leaked": false,
+   "left": "TIN DE EXAMEN HISTOPATOLOGIC Nr. 895379\n",
+   "span": "Policlinica Jilava",
+   "right": " - Serviciul de Anatomie Patologică\n\nNum"
+  },
+  {
+   "doc_id": "val-00043",
+   "kind": "boundary",
+   "gold_label": "PERSON_STAFF",
+   "pred_label": "PERSON_STAFF",
+   "leaked": false,
+   "left": " 28 | CNP: 2940628111635\nTrimis de: Dr. ",
+   "span": "STOICA Marilena",
+   "right": "\n\nAnamneza: palpitatii si dispnee de efo"
+  },
+  {
+   "doc_id": "val-00044",
+   "kind": "boundary",
+   "gold_label": "PERSON_PATIENT",
+   "pred_label": "PERSON_PATIENT",
+   "leaked": false,
+   "left": "Externare - ",
+   "span": "Oprea",
+   "right": " Safta, FO 47484/2024\n\nInternată: 25.01."
+  },
+  {
+   "doc_id": "val-00044",
+   "kind": "boundary",
+   "gold_label": "PERSON_PATIENT",
+   "pred_label": "PERSON_PATIENT",
+   "leaked": false,
+   "left": "Externare - Oprea ",
+   "span": "Safta",
+   "right": ", FO 47484/2024\n\nInternată: 25.01.2024. "
+  },
+  {
+   "doc_id": "val-00045",
+   "kind": "spurious",
+   "gold_label": null,
+   "pred_label": "FACILITY",
+   "leaked": false,
+   "left": "\nSpitalul de Boli Infecțioase Radauti - ",
+   "span": "Serviciul de Anatomie Patologică",
+   "right": "\n\nNume: Victor Nistor     Data nașterii:"
+  },
+  {
+   "doc_id": "val-00047",
+   "kind": "boundary",
+   "gold_label": "PERSON_PATIENT",
+   "pred_label": "PERSON_PATIENT",
+   "leaked": false,
+   "left": "Externare - ",
+   "span": "Manole",
+   "right": " Emanuil, FO 51207/2023\n\nInternat: 18 se"
+  },
+  {
+   "doc_id": "val-00047",
+   "kind": "boundary",
+   "gold_label": "PERSON_PATIENT",
+   "pred_label": "PERSON_PATIENT",
+   "leaked": false,
+   "left": "Externare - Manole ",
+   "span": "Emanuil",
+   "right": ", FO 51207/2023\n\nInternat: 18 septembrie"
+  },
+  {
+   "doc_id": "val-00048",
+   "kind": "boundary",
+   "gold_label": "FACILITY",
+   "pred_label": "FACILITY",
+   "leaked": false,
+   "left": "TIN DE EXAMEN HISTOPATOLOGIC Nr. 481077\n",
+   "span": "Spitalul Orășenesc Fundulea",
+   "right": " - Serviciul de Anatomie Patologică\n\nNum"
+  },
+  {
+   "doc_id": "val-00050",
+   "kind": "boundary",
+   "gold_label": "PERSON_PATIENT",
+   "pred_label": "PERSON_PATIENT",
+   "leaked": false,
+   "left": "Externar e - ",
+   "span": "Popescu",
+   "right": " Alina, FO 67029/2023\n Internată: 21.04."
+  },
+  {
+   "doc_id": "val-00050",
+   "kind": "boundary",
+   "gold_label": "PERSON_PATIENT",
+   "pred_label": "PERSON_PATIENT",
+   "leaked": false,
+   "left": "Externar e - Popescu ",
+   "span": "Alina",
+   "right": ", FO 67029/2023\n Internată: 21.04.2023. "
+  },
+  {
+   "doc_id": "val-00051",
+   "kind": "boundary",
+   "gold_label": "FACILITY",
+   "pred_label": "FACILITY",
+   "leaked": false,
+   "left": "N DE EXAMEN HISTOPATOLOGIC Nr. P1924994\n",
+   "span": "Cabinetul Medical Individual Dr. Toma",
+   "right": " - Serviciul de Anatomie Patologică\n\nNum"
+  },
+  {
+   "doc_id": "val-00053",
+   "kind": "boundary",
+   "gold_label": "PERSON_PATIENT",
+   "pred_label": "PERSON_PATIENT",
+   "leaked": false,
+   "left": "Externare - ",
+   "span": "Mocanu",
+   "right": " Floarea, FO FO-2023-568284\n\nInternată: "
+  },
+  {
+   "doc_id": "val-00053",
+   "kind": "boundary",
+   "gold_label": "PERSON_PATIENT",
+   "pred_label": "PERSON_PATIENT",
+   "leaked": false,
+   "left": "Externare - Mocanu ",
+   "span": "Floarea",
+   "right": ", FO FO-2023-568284\n\nInternată: 30/07/20"
+  },
+  {
+   "doc_id": "val-00054",
+   "kind": "boundary",
+   "gold_label": "FACILITY",
+   "pred_label": "FACILITY",
+   "leaked": false,
+   "left": "TIN DE EXAMEN HISTOPATOLOGIC Nr. 744101\n",
+   "span": "Spitalul Clinic Județean de Urgență Marasesti",
+   "right": " - Serviciul de Anatomie Patologică\n\nNum"
+  },
+  {
+   "doc_id": "val-00056",
+   "kind": "boundary",
+   "gold_label": "PERSON_PATIENT",
+   "pred_label": "PERSON_PATIENT",
+   "leaked": false,
+   "left": "Externare - ",
+   "span": "Tabacu",
+   "right": " Dumitrana, FO P3659826\n\nInternată: 19.1"
+  },
+  {
+   "doc_id": "val-00056",
+   "kind": "boundary",
+   "gold_label": "PERSON_PATIENT",
+   "pred_label": "PERSON_PATIENT",
+   "leaked": false,
+   "left": "Externare - Tabacu ",
+   "span": "Dumitrana",
+   "right": ", FO P3659826\n\nInternată: 19.10.2024. Ex"
+  },
+  {
+   "doc_id": "val-00057",
+   "kind": "boundary",
+   "gold_label": "FACILITY",
+   "pred_label": "FACILITY",
+   "leaked": false,
+   "left": "N DE EXAMEN HISTOPATOLOGIC Nr. P0576085\n",
+   "span": "Institutul de Cardiologie Tarnaveni",
+   "right": " - Serviciul de Anatomie Patologică\n\nNum"
+  },
+  {
+   "doc_id": "val-00059",
+   "kind": "boundary",
+   "gold_label": "PERSON_PATIENT",
+   "pred_label": "PERSON_PATIENT",
+   "leaked": false,
+   "left": "Externare - ",
+   "span": "Diaconescu",
+   "right": " Teodor, FO FO-2024-355883\n\nInternat: 20"
+  },
+  {
+   "doc_id": "val-00059",
+   "kind": "boundary",
+   "gold_label": "PERSON_PATIENT",
+   "pred_label": "PERSON_PATIENT",
+   "leaked": false,
+   "left": "Externare - Diaconescu ",
+   "span": "Teodor",
+   "right": ", FO FO-2024-355883\n\nInternat: 2024-06-3"
+  },
+  {
+   "doc_id": "val-00060",
+   "kind": "spurious",
+   "gold_label": null,
+   "pred_label": "FACILITY",
+   "leaked": false,
+   "left": "oli Infecțioase Valea Mare (Negresti) - ",
+   "span": "Serviciul de Anatomie Patologică",
+   "right": "\n\nNume: Marina Toma     Data nașterii: 1"
+  },
+  {
+   "doc_id": "val-00062",
+   "kind": "boundary",
+   "gold_label": "PERSON_PATIENT",
+   "pred_label": "PERSON_PATIENT",
+   "leaked": false,
+   "left": "Externare - ",
+   "span": "Oprea",
+   "right": " Roberta, FO FO-2026-041379\n\nInternata: "
+  },
+  {
+   "doc_id": "val-00062",
+   "kind": "boundary",
+   "gold_label": "PERSON_PATIENT",
+   "pred_label": "PERSON_PATIENT",
+   "leaked": false,
+   "left": "Externare - Oprea ",
+   "span": "Roberta",
+   "right": ", FO FO-2026-041379\n\nInternata: 2026-01-"
+  },
+  {
+   "doc_id": "val-00063",
+   "kind": "boundary",
+   "gold_label": "FACILITY",
+   "pred_label": "FACILITY",
+   "leaked": false,
+   "left": "XAMEN HISTOPATOLOGIC Nr. FO-2025-978287\n",
+   "span": "Spitalul Orășenesc Baicoi",
+   "right": " - Serviciul de Anatomie Patologică\n\nNum"
+  },
+  {
+   "doc_id": "val-00065",
+   "kind": "boundary",
+   "gold_label": "PERSON_PATIENT",
+   "pred_label": "PERSON_PATIENT",
+   "leaked": false,
+   "left": "Externare - ",
+   "span": "Voinea",
+   "right": " Emilian, FO 75910/2025\n\nInternat: 2025-"
+  },
+  {
+   "doc_id": "val-00065",
+   "kind": "boundary",
+   "gold_label": "PERSON_PATIENT",
+   "pred_label": "PERSON_PATIENT",
+   "leaked": false,
+   "left": "Externare - Voinea ",
+   "span": "Emilian",
+   "right": ", FO 75910/2025\n\nInternat: 2025-10-05. E"
+  },
+  {
+   "doc_id": "val-00066",
+   "kind": "boundary",
+   "gold_label": "FACILITY",
+   "pred_label": "FACILITY",
+   "leaked": false,
+   "left": "XAMEN HISTOPATOLOGIC Nr. FO-2026-207630\n",
+   "span": "Centrul Medical Ioniță Med",
+   "right": " - Serviciul de Anatomie Patologică\n\nNum"
+  },
+  {
+   "doc_id": "val-00067",
+   "kind": "boundary",
+   "gold_label": "PERSON_STAFF",
+   "pred_label": "PERSON_STAFF",
+   "leaked": false,
+   "left": " 31 | CNP: 2920225088969\nTrimis de: Dr. ",
+   "span": "R. Tudor",
+   "right": "\n\nAnamneză: palpitații și dispnee de efo"
+  },
+  {
+   "doc_id": "val-00068",
+   "kind": "boundary",
+   "gold_label": "PERSON_PATIENT",
+   "pred_label": "PERSON_PATIENT",
+   "leaked": false,
+   "left": "Externare - ",
+   "span": "Tudor",
+   "right": " Ladislau, FO 606519\n\nInternat: 16.09.20"
+  },
+  {
+   "doc_id": "val-00068",
+   "kind": "boundary",
+   "gold_label": "PERSON_PATIENT",
+   "pred_label": "PERSON_PATIENT",
+   "leaked": false,
+   "left": "Externare - Tudor ",
+   "span": "Ladislau",
+   "right": ", FO 606519\n\nInternat: 16.09.2024. Exter"
+  },
+  {
+   "doc_id": "val-00069",
+   "kind": "boundary",
+   "gold_label": "FACILITY",
+   "pred_label": "FACILITY",
+   "leaked": false,
+   "left": "EXAMEN HISTOPATOLOGC Nr. FO-2026-691964\n",
+   "span": "Spitalul Clinic Județean de Ugență Sfantu Gheorhe",
+   "right": " - Serviciul e Anatomie Patologică\n\nNume"
+  },
+  {
+   "doc_id": "val-00071",
+   "kind": "boundary",
+   "gold_label": "PERSON_PATIENT",
+   "pred_label": "PERSON_PATIENT",
+   "leaked": false,
+   "left": "Externare - ",
+   "span": "Aanei",
+   "right": " Doriana, FO FO-2024-999122\n\nInternată: "
+  },
+  {
+   "doc_id": "val-00071",
+   "kind": "boundary",
+   "gold_label": "PERSON_PATIENT",
+   "pred_label": "PERSON_PATIENT",
+   "leaked": false,
+   "left": "Externare - Aanei ",
+   "span": "Doriana",
+   "right": ", FO FO-2024-999122\n\nInternată: 19.04.20"
+  },
+  {
+   "doc_id": "val-00072",
+   "kind": "boundary",
+   "gold_label": "FACILITY",
+   "pred_label": "FACILITY",
+   "leaked": false,
+   "left": "XAMEN HISTOPATOLOGIC Nr. FO-2023-817745\n",
+   "span": "Institutul de Cardiologie Prejmer",
+   "right": " - Serviciul de Anatomie Patologică\n\nNum"
+  },
+  {
+   "doc_id": "val-00074",
+   "kind": "boundary",
+   "gold_label": "PERSON_PATIENT",
+   "pred_label": "PERSON_PATIENT",
+   "leaked": false,
+   "left": "Externare - ",
+   "span": "Nemeș",
+   "right": " Albertina, FO 461039\n\nInternată: 20.08."
+  },
+  {
+   "doc_id": "val-00074",
+   "kind": "boundary",
+   "gold_label": "PERSON_PATIENT",
+   "pred_label": "PERSON_PATIENT",
+   "leaked": false,
+   "left": "Externare - Nemeș ",
+   "span": "Albertina",
+   "right": ", FO 461039\n\nInternată: 20.08.2023. Exte"
+  },
+  {
+   "doc_id": "val-00075",
+   "kind": "boundary",
+   "gold_label": "FACILITY",
+   "pred_label": "FACILITY",
+   "leaked": false,
+   "left": "TIN DE EXAMEN HISTOPATOLOGIC Nr. 849185\n",
+   "span": "Spitalul Clinic Județean de Urgență Cernavoda",
+   "right": " - Serviciul de Anatomie Patologică\n\nNum"
+  },
+  {
+   "doc_id": "val-00077",
+   "kind": "boundary",
+   "gold_label": "PERSON_PATIENT",
+   "pred_label": "PERSON_PATIENT",
+   "leaked": false,
+   "left": "Externare - ",
+   "span": "Ardelean",
+   "right": " Bănel, FO 565692\n\nInternat: 11.07.2024."
+  },
+  {
+   "doc_id": "val-00077",
+   "kind": "boundary",
+   "gold_label": "PERSON_PATIENT",
+   "pred_label": "PERSON_PATIENT",
+   "leaked": false,
+   "left": "Externare - Ardelean ",
+   "span": "Bănel",
+   "right": ", FO 565692\n\nInternat: 11.07.2024. Exter"
+  },
+  {
+   "doc_id": "val-00078",
+   "kind": "boundary",
+   "gold_label": "FACILITY",
+   "pred_label": "FACILITY",
+   "leaked": false,
+   "left": "DE EXAMEN HISTOPATOLOGIC Nr. 44643/2023\n",
+   "span": "Spitalul Orășenesc Moreni",
+   "right": " - Serviciul de Anatomie Patologică\n\nNum"
+  },
+  {
+   "doc_id": "val-00080",
+   "kind": "boundary",
+   "gold_label": "PERSON_PATIENT",
+   "pred_label": "PERSON_PATIENT",
+   "leaked": false,
+   "left": "Externare - ",
+   "span": "Dinu",
+   "right": " Romanița, FO FO-2025-597719\n\nInternată:"
+  },
+  {
+   "doc_id": "val-00080",
+   "kind": "boundary",
+   "gold_label": "PERSON_PATIENT",
+   "pred_label": "PERSON_PATIENT",
+   "leaked": false,
+   "left": "Externare - Dinu ",
+   "span": "Romanița",
+   "right": ", FO FO-2025-597719\n\nInternată: 7 octomb"
+  },
+  {
+   "doc_id": "val-00081",
+   "kind": "boundary",
+   "gold_label": "FACILITY",
+   "pred_label": "FACILITY",
+   "leaked": false,
+   "left": "N DE EXAMEN HISTOPATOLOGIC Nr. P5302065\n",
+   "span": "Spitalul Orasenesc Gherla",
+   "right": " - Serviciul de Anatomie Patologica\n\nNum"
+  },
+  {
+   "doc_id": "val-00083",
+   "kind": "boundary",
+   "gold_label": "PERSON_PATIENT",
+   "pred_label": "PERSON_PATIENT",
+   "leaked": false,
+   "left": "Externare - ",
+   "span": "Ene",
+   "right": " Simona, FO FO-2026-758777\n\nInternata: 1"
+  },
+  {
+   "doc_id": "val-00083",
+   "kind": "boundary",
+   "gold_label": "PERSON_PATIENT",
+   "pred_label": "PERSON_PATIENT",
+   "leaked": false,
+   "left": "Externare - Ene ",
+   "span": "Simona",
+   "right": ", FO FO-2026-758777\n\nInternata: 14.07.20"
+  },
+  {
+   "doc_id": "val-00084",
+   "kind": "boundary",
+   "gold_label": "FACILITY",
+   "pred_label": "FACILITY",
+   "leaked": false,
+   "left": "TIN DE EXAMEN HISTOPATOLOGIC Nr. 418575\n",
+   "span": "Clinica Medicală Oprea",
+   "right": " - Serviciul de Anatomie Patologică\n\nNum"
+  },
+  {
+   "doc_id": "val-00086",
+   "kind": "boundary",
+   "gold_label": "PERSON_PATIENT",
+   "pred_label": "PERSON_PATIENT",
+   "leaked": false,
+   "left": "Externare - ",
+   "span": "Dobre",
+   "right": " Paula, FO 30590/2025\n\nInternată: 25/06/"
+  },
+  {
+   "doc_id": "val-00086",
+   "kind": "boundary",
+   "gold_label": "PERSON_PATIENT",
+   "pred_label": "PERSON_PATIENT",
+   "leaked": false,
+   "left": "Externare - Dobre ",
+   "span": "Paula",
+   "right": ", FO 30590/2025\n\nInternată: 25/06/2025. "
+  },
+  {
+   "doc_id": "val-00087",
+   "kind": "spurious",
+   "gold_label": null,
+   "pred_label": "PERSON_STAFF",
+   "leaked": false,
+   "left": "MALIGNITATE.\nDIAGNOSTIC HISTOPATOLOGIC: ",
+   "span": "ASPECT BENIGN",
+   "right": ".\n\nMEDIC ANATOMOPATOLOG: EVA FLOREA\n"
+  },
+  {
+   "doc_id": "val-00089",
+   "kind": "boundary",
+   "gold_label": "PERSON_PATIENT",
+   "pred_label": "PERSON_PATIENT",
+   "leaked": false,
+   "left": "Externare - ",
+   "span": "Dinu",
+   "right": " Niculina, FO 30896/2024\n\nInternată: 19."
+  },
+  {
+   "doc_id": "val-00089",
+   "kind": "boundary",
+   "gold_label": "PERSON_PATIENT",
+   "pred_label": "PERSON_PATIENT",
+   "leaked": false,
+   "left": "Externare - Dinu ",
+   "span": "Niculina",
+   "right": ", FO 30896/2024\n\nInternată: 19.02.2024. "
+  },
+  {
+   "doc_id": "val-00090",
+   "kind": "boundary",
+   "gold_label": "FACILITY",
+   "pred_label": "FACILITY",
+   "leaked": false,
+   "left": "DE EXAMEN HISTOPATOLOGIC Nr. 26544/2024\n",
+   "span": "Laboratorul Dochioiu Lab",
+   "right": " - Serviciul de Anatomie Patologica\n\nNum"
+  },
+  {
+   "doc_id": "val-00092",
+   "kind": "boundary",
+   "gold_label": "PERSON_PATIENT",
+   "pred_label": "PERSON_PATIENT",
+   "leaked": true,
+   "left": "EXTERNARE - ENE ",
+   "span": "NORBERT",
+   "right": ", FO 967127\n\nINTERNAT: 20/07/2023. EXTER"
+  },
+  {
+   "doc_id": "val-00093",
+   "kind": "spurious",
+   "gold_label": null,
+   "pred_label": "FACILITY",
+   "leaked": false,
+   "left": " Judetean de Urgenta Sinaia - Serviciul ",
+   "span": "de Anatomie Patologica",
+   "right": "\n\nNume: L. Toma     Data nasterii: 2007-"
+  },
+  {
+   "doc_id": "val-00095",
+   "kind": "boundary",
+   "gold_label": "PERSON_PATIENT",
+   "pred_label": "PERSON_PATIENT",
+   "leaked": false,
+   "left": "EXTERNARE - ",
+   "span": "DIACONU",
+   "right": " EVELINA, FO 383314\n\nINTERNATĂ: 2026-07-"
+  },
+  {
+   "doc_id": "val-00095",
+   "kind": "boundary",
+   "gold_label": "PERSON_PATIENT",
+   "pred_label": "PERSON_PATIENT",
+   "leaked": false,
+   "left": "EXTERNARE - DIACONU ",
+   "span": "EVELINA",
+   "right": ", FO 383314\n\nINTERNATĂ: 2026-07-09. EXTE"
+  },
+  {
+   "doc_id": "val-00095",
+   "kind": "spurious",
+   "gold_label": null,
+   "pred_label": "PERSON_STAFF",
+   "leaked": false,
+   "left": "XTERNATĂ: 7 AUGUST 2026. DIAGNOSTIC: LOM",
+   "span": "BOSC",
+   "right": "IATICĂ STÂNGĂ.\nTRATAMENT LA DOMICILIU: O"
+  },
+  {
+   "doc_id": "val-00096",
+   "kind": "boundary",
+   "gold_label": "FACILITY",
+   "pred_label": "FACILITY",
+   "leaked": false,
+   "left": "LEIN DE EAME HI5OPAOLOGIC Nr. 5617/2023\n",
+   "span": "Lab0ratorul Gheorghiu Lab",
+   "right": " - Servicivl de Anotomie Patologică\n Num"
+  },
+  {
+   "doc_id": "val-00098",
+   "kind": "boundary",
+   "gold_label": "PERSON_PATIENT",
+   "pred_label": "PERSON_PATIENT",
+   "leaked": false,
+   "left": "Externare - ",
+   "span": "Albu",
+   "right": " Dafina, FO 64608/2025\n\nInternată: 2025-"
+  },
+  {
+   "doc_id": "val-00098",
+   "kind": "boundary",
+   "gold_label": "PERSON_PATIENT",
+   "pred_label": "PERSON_PATIENT",
+   "leaked": false,
+   "left": "Externare - Albu ",
+   "span": "Dafina",
+   "right": ", FO 64608/2025\n\nInternată: 2025-09-29. "
+  },
+  {
+   "doc_id": "val-00099",
+   "kind": "spurious",
+   "gold_label": null,
+   "pred_label": "FACILITY",
+   "leaked": false,
+   "left": "5784\nInstitutul de Cardiologie Vaslui - ",
+   "span": "Serviciul de Anatomie Patologica",
+   "right": "\n\nNume: R. Ababei     Data nasterii: 24."
+  },
+  {
+   "doc_id": "val-00100",
+   "kind": "boundary",
+   "gold_label": "PERSON_STAFF",
+   "pred_label": "PERSON_STAFF",
+   "leaked": false,
+   "left": "69 | CNP: 253050609\n7505\nTrimis de: Dr. ",
+   "span": "Zina Aanei",
+   "right": "\n\nAnamneza: palpitatii si dispnee de efo"
+  },
+  {
+   "doc_id": "val-00101",
+   "kind": "boundary",
+   "gold_label": "PERSON_PATIENT",
+   "pred_label": "PERSON_PATIENT",
+   "leaked": false,
+   "left": "Externare - ",
+   "span": "Dinu",
+   "right": " Cosmina, FO 366679\n\nInternată: 07.10.20"
+  },
+  {
+   "doc_id": "val-00101",
+   "kind": "boundary",
+   "gold_label": "PERSON_PATIENT",
+   "pred_label": "PERSON_PATIENT",
+   "leaked": false,
+   "left": "Externare - Dinu ",
+   "span": "Cosmina",
+   "right": ", FO 366679\n\nInternată: 07.10.2024. Exte"
+  },
+  {
+   "doc_id": "val-00102",
+   "kind": "boundary",
+   "gold_label": "FACILITY",
+   "pred_label": "FACILITY",
+   "leaked": false,
+   "left": "TIN DE EXAMEN HISTOPATOLOGIC Nr. 398262\n",
+   "span": "Laboratorul Pop Lab",
+   "right": " - Serviciul de Anatomie Patologica\n\nNum"
+  },
+  {
+   "doc_id": "val-00104",
+   "kind": "boundary",
+   "gold_label": "PERSON_PATIENT",
+   "pred_label": "PERSON_PATIENT",
+   "leaked": false,
+   "left": "Externare - ",
+   "span": "Dumitrescu",
+   "right": " Leontina, FO 64890\n\nInternată: 01/06/20"
+  },
+  {
+   "doc_id": "val-00104",
+   "kind": "boundary",
+   "gold_label": "PERSON_PATIENT",
+   "pred_label": "PERSON_PATIENT",
+   "leaked": false,
+   "left": "Externare - Dumitrescu ",
+   "span": "Leontina",
+   "right": ", FO 64890\n\nInternată: 01/06/2023. Exter"
+  },
+  {
+   "doc_id": "val-00105",
+   "kind": "boundary",
+   "gold_label": "FACILITY",
+   "pred_label": "FACILITY",
+   "leaked": false,
+   "left": "N DE EXAMEN HISTOPATOLOGIC Nr. P3159192\n",
+   "span": "Institutul de Cardiologie Ploiesti",
+   "right": " - Serviciul de Anatomie Patologică\n\nNum"
+  },
+  {
+   "doc_id": "val-00107",
+   "kind": "boundary",
+   "gold_label": "PERSON_PATIENT",
+   "pred_label": "PERSON_PATIENT",
+   "leaked": false,
+   "left": "Externare - ",
+   "span": "Pușcașu",
+   "right": " Lascăr, FO 402446\n\nInternat: 14/05/2023"
+  },
+  {
+   "doc_id": "val-00107",
+   "kind": "boundary",
+   "gold_label": "PERSON_PATIENT",
+   "pred_label": "PERSON_PATIENT",
+   "leaked": false,
+   "left": "Externare - Pușcașu ",
+   "span": "Lascăr",
+   "right": ", FO 402446\n\nInternat: 14/05/2023. Exter"
+  },
+  {
+   "doc_id": "val-00108",
+   "kind": "boundary",
+   "gold_label": "FACILITY",
+   "pred_label": "FACILITY",
+   "leaked": false,
+   "left": "DE EXAMEN HISTOPATOLOGIC Nr. 43817/2023\n",
+   "span": "Laboratorul Tudor Lab",
+   "right": " - Serviciul de Anatomie Patologica\n\nNum"
+  },
+  {
+   "doc_id": "val-00110",
+   "kind": "boundary",
+   "gold_label": "PERSON_PATIENT",
+   "pred_label": "PERSON_PATIENT",
+   "leaked": false,
+   "left": "Externare - ",
+   "span": "Dima",
+   "right": " Cătălina, FO 129546\n\nInternată: 26 ianu"
+  },
+  {
+   "doc_id": "val-00110",
+   "kind": "boundary",
+   "gold_label": "PERSON_PATIENT",
+   "pred_label": "PERSON_PATIENT",
+   "leaked": false,
+   "left": "Externare - Dima ",
+   "span": "Cătălina",
+   "right": ", FO 129546\n\nInternată: 26 ianuarie 2025"
+  },
+  {
+   "doc_id": "val-00111",
+   "kind": "boundary",
+   "gold_label": "FACILITY",
+   "pred_label": "FACILITY",
+   "leaked": false,
+   "left": "TIN DE EXAMEN HISTOPATOLOGIC Nr. 195216\n",
+   "span": "Clinica Medicală Ene",
+   "right": " - Serviciul de Anatomie Patologică\n\nNum"
+  },
+  {
+   "doc_id": "val-00113",
+   "kind": "boundary",
+   "gold_label": "PERSON_PATIENT",
+   "pred_label": "PERSON_PATIENT",
+   "leaked": false,
+   "left": "Externare - ",
+   "span": "Mazilescu",
+   "right": " Zeno, FO 732484\n\nInternat: 02.02.2026. "
+  },
+  {
+   "doc_id": "val-00113",
+   "kind": "boundary",
+   "gold_label": "PERSON_PATIENT",
+   "pred_label": "PERSON_PATIENT",
+   "leaked": false,
+   "left": "Externare - Mazilescu ",
+   "span": "Zeno",
+   "right": ", FO 732484\n\nInternat: 02.02.2026. Exter"
+  },
+  {
+   "doc_id": "val-00114",
+   "kind": "boundary",
+   "gold_label": "FACILITY",
+   "pred_label": "FACILITY",
+   "leaked": false,
+   "left": "XAMEN HISTOPATOLOGIC Nr. FO-2024-496167\n",
+   "span": "Cabinetul Medical Individual Dr. Preda",
+   "right": " - Servieiul de Anatomie Patologică\n\nNum"
+  },
+  {
+   "doc_id": "val-00116",
+   "kind": "boundary",
+   "gold_label": "PERSON_PATIENT",
+   "pred_label": "PERSON_PATIENT",
+   "leaked": false,
+   "left": "Externare - ",
+   "span": "Albu",
+   "right": " Romeo, FO 16786/2025\n\nInternat: 17.04.2"
+  },
+  {
+   "doc_id": "val-00116",
+   "kind": "boundary",
+   "gold_label": "PERSON_PATIENT",
+   "pred_label": "PERSON_PATIENT",
+   "leaked": false,
+   "left": "Externare - Albu ",
+   "span": "Romeo",
+   "right": ", FO 16786/2025\n\nInternat: 17.04.2025. E"
+  },
+  {
+   "doc_id": "val-00117",
+   "kind": "boundary",
+   "gold_label": "FACILITY",
+   "pred_label": "FACILITY",
+   "leaked": false,
+   "left": "XAMEN HISTOPATOLOGIC Nr. FO-2024-086088\n",
+   "span": "Spitalul de Boli Infecțioase Rasnov",
+   "right": " - Serviciul de Anatomie Patologică\n\nNum"
+  },
+  {
+   "doc_id": "val-00119",
+   "kind": "boundary",
+   "gold_label": "PERSON_PATIENT",
+   "pred_label": "PERSON_PATIENT",
+   "leaked": false,
+   "left": "Externare - ",
+   "span": "Nemeș",
+   "right": " Rareș, FO P9891421\n\nInternat: 17 martie"
+  },
+  {
+   "doc_id": "val-00119",
+   "kind": "boundary",
+   "gold_label": "PERSON_PATIENT",
+   "pred_label": "PERSON_PATIENT",
+   "leaked": false,
+   "left": "Externare - Nemeș ",
+   "span": "Rareș",
+   "right": ", FO P9891421\n\nInternat: 17 martie 2026."
+  },
+  {
+   "doc_id": "val-00120",
+   "kind": "boundary",
+   "gold_label": "FACILITY",
+   "pred_label": "FACILITY",
+   "leaked": false,
+   "left": "XAMEN HISTOPATOLOGIC Nr. FO-2025-353477 ",
+   "span": "Centrul Medical Ionescu Med",
+   "right": " - Serviciul de Anatomie Patologica\n\nNum"
+  },
+  {
+   "doc_id": "val-00122",
+   "kind": "boundary",
+   "gold_label": "PERSON_PATIENT",
+   "pred_label": "PERSON_PATIENT",
+   "leaked": false,
+   "left": "Externare - ",
+   "span": "Tudor",
+   "right": " David, FO FO-2026-048492\n\nInternat: 9 m"
+  },
+  {
+   "doc_id": "val-00122",
+   "kind": "boundary",
+   "gold_label": "PERSON_PATIENT",
+   "pred_label": "PERSON_PATIENT",
+   "leaked": false,
+   "left": "Externare - Tudor ",
+   "span": "David",
+   "right": ", FO FO-2026-048492\n\nInternat: 9 mai 202"
+  },
+  {
+   "doc_id": "val-00123",
+   "kind": "boundary",
+   "gold_label": "FACILITY",
+   "pred_label": "FACILITY",
+   "leaked": false,
+   "left": "N DE EXAMEN HISTOPATOLOGIC Nr. P9293306\n",
+   "span": "Policlinica Straja",
+   "right": " - Serviciul de Anatomie Patologică\n\nNum"
+  },
+  {
+   "doc_id": "val-00124",
+   "kind": "boundary",
+   "gold_label": "PERSON_STAFF",
+   "pred_label": "PERSON_STAFF",
+   "leaked": false,
+   "left": " 13 | CNP: 6101216016751\nTrimis de: Dr. ",
+   "span": "Ecaterina Toma",
+   "right": "\n\nAnamneză: palpitații și dispnee de efo"
+  },
+  {
+   "doc_id": "val-00125",
+   "kind": "boundary",
+   "gold_label": "PERSON_PATIENT",
+   "pred_label": "PERSON_PATIENT",
+   "leaked": false,
+   "left": "Externare - ",
+   "span": "Diaconescu",
+   "right": " Eric, FO 26263/2026\n\nInternat: 12.09.20"
+  },
+  {
+   "doc_id": "val-00125",
+   "kind": "boundary",
+   "gold_label": "PERSON_PATIENT",
+   "pred_label": "PERSON_PATIENT",
+   "leaked": false,
+   "left": "Externare - Diaconescu ",
+   "span": "Eric",
+   "right": ", FO 26263/2026\n\nInternat: 12.09.2026. E"
+  },
+  {
+   "doc_id": "val-00126",
+   "kind": "boundary",
+   "gold_label": "FACILITY",
+   "pred_label": "FACILITY",
+   "leaked": false,
+   "left": "N DE EXAMEN HISTOPATOLOGIC Nr. P6055215\n",
+   "span": "Spitalul Municipal Sabaoani",
+   "right": " - Serviciul de Anatomie Patologică\n\nNum"
+  },
+  {
+   "doc_id": "val-00128",
+   "kind": "boundary",
+   "gold_label": "PERSON_PATIENT",
+   "pred_label": "PERSON_PATIENT",
+   "leaked": false,
+   "left": "Externare - ",
+   "span": "Ardelean",
+   "right": " Ghiță, FO P2738706\n\nInternat: 12 iunie "
+  },
+  {
+   "doc_id": "val-00128",
+   "kind": "boundary",
+   "gold_label": "PERSON_PATIENT",
+   "pred_label": "PERSON_PATIENT",
+   "leaked": false,
+   "left": "Externare - Ardelean ",
+   "span": "Ghiță",
+   "right": ", FO P2738706\n\nInternat: 12 iunie 2024. "
+  },
+  {
+   "doc_id": "val-00129",
+   "kind": "spurious",
+   "gold_label": null,
+   "pred_label": "FACILITY",
+   "leaked": false,
+   "left": "e Urgență Sighetu Marmatiei - Serviciul ",
+   "span": "de Anatomie Patologică",
+   "right": "\n\nNume: Nistor Stanca     Data nașterii:"
+  },
+  {
+   "doc_id": "val-00131",
+   "kind": "boundary",
+   "gold_label": "PERSON_PATIENT",
+   "pred_label": "PERSON_PATIENT",
+   "leaked": false,
+   "left": "Externare - ",
+   "span": "Nemeș",
+   "right": " Roxana, FO 39650/2023\n\nInternată: 13.12"
+  },
+  {
+   "doc_id": "val-00131",
+   "kind": "boundary",
+   "gold_label": "PERSON_PATIENT",
+   "pred_label": "PERSON_PATIENT",
+   "leaked": false,
+   "left": "Externare - Nemeș ",
+   "span": "Roxana",
+   "right": ", FO 39650/2023\n\nInternată: 13.12.2022. "
+  },
+  {
+   "doc_id": "val-00132",
+   "kind": "spurious",
+   "gold_label": null,
+   "pred_label": "FACILITY",
+   "leaked": false,
+   "left": "alul Clinic Judetean de Urgenta Siret - ",
+   "span": "Serviciul de Anatomie Patologica",
+   "right": "\n\nNume: Tudorita Aanei     Data nasterii"
+  },
+  {
+   "doc_id": "val-00134",
+   "kind": "boundary",
+   "gold_label": "PERSON_PATIENT",
+   "pred_label": "PERSON_PATIENT",
+   "leaked": false,
+   "left": "Externare - ",
+   "span": "Popescu",
+   "right": " Antonela, FO 641018\n\nInternată: 11.02.2"
+  },
+  {
+   "doc_id": "val-00134",
+   "kind": "boundary",
+   "gold_label": "PERSON_PATIENT",
+   "pred_label": "PERSON_PATIENT",
+   "leaked": false,
+   "left": "Externare - Popescu ",
+   "span": "Antonela",
+   "right": ", FO 641018\n\nInternată: 11.02.2026. Exte"
+  },
+  {
+   "doc_id": "val-00135",
+   "kind": "spurious",
+   "gold_label": null,
+   "pred_label": "FACILITY",
+   "leaked": false,
+   "left": "titutul de Cardiologie Miercurea-Ciuc - ",
+   "span": "Serviciul de Anatomie Patologică",
+   "right": "\n\nNume: Popa Didina     Data nașterii: 1"
+  },
+  {
+   "doc_id": "val-00136",
+   "kind": "boundary",
+   "gold_label": "PERSON_STAFF",
+   "pred_label": "PERSON_STAFF",
+   "leaked": false,
+   "left": " 48 | CNP: 2770408100576\nTrimis de: Dr. ",
+   "span": "MARIN Isabela",
+   "right": "\n\nAnamneză: palpitații și dispnee de efo"
+  },
+  {
+   "doc_id": "val-00137",
+   "kind": "boundary",
+   "gold_label": "PERSON_PATIENT",
+   "pred_label": "PERSON_PATIENT",
+   "leaked": false,
+   "left": "Externare - ",
+   "span": "Cristea",
+   "right": " Eufrosina, FO 48501/2023\n\nInternată: 04"
+  },
+  {
+   "doc_id": "val-00137",
+   "kind": "boundary",
+   "gold_label": "PERSON_PATIENT",
+   "pred_label": "PERSON_PATIENT",
+   "leaked": false,
+   "left": "Externare - Cristea ",
+   "span": "Eufrosina",
+   "right": ", FO 48501/2023\n\nInternată: 04.11.2023. "
+  },
+  {
+   "doc_id": "val-00138",
+   "kind": "boundary",
+   "gold_label": "FACILITY",
+   "pred_label": "FACILITY",
+   "leaked": false,
+   "left": "DE EXAMEN HISTOPATOLOGIC Nr. 34663/2026\n",
+   "span": "Clinica Medicală Gheorghiu",
+   "right": " - Serviciul de Anatomie Patologică\n\nNum"
+  },
+  {
+   "doc_id": "val-00140",
+   "kind": "boundary",
+   "gold_label": "PERSON_PATIENT",
+   "pred_label": "PERSON_PATIENT",
+   "leaked": false,
+   "left": "Externare - ",
+   "span": "Ene",
+   "right": " Claudiu, FO FO-2023-557371\n\nInternat: 0"
+  },
+  {
+   "doc_id": "val-00140",
+   "kind": "boundary",
+   "gold_label": "PERSON_PATIENT",
+   "pred_label": "PERSON_PATIENT",
+   "leaked": false,
+   "left": "Externare - Ene ",
+   "span": "Claudiu",
+   "right": ", FO FO-2023-557371\n\nInternat: 02/04/202"
+  },
+  {
+   "doc_id": "val-00141",
+   "kind": "boundary",
+   "gold_label": "FACILITY",
+   "pred_label": "FACILITY",
+   "leaked": false,
+   "left": "TIN DE EXAMEN HISTOPATOLOGIC Nr. 146553\n",
+   "span": "Spitalul de Boli Infecțioase Sovata",
+   "right": " - Serviciul de Anatomie Patologică\n\nNum"
+  },
+  {
+   "doc_id": "val-00143",
+   "kind": "boundary",
+   "gold_label": "PERSON_PATIENT",
+   "pred_label": "PERSON_PATIENT",
+   "leaked": false,
+   "left": "EXTERNARE - ",
+   "span": "TUDOR",
+   "right": " DANIELA, FO 287954\n\nINTERNATA: 17.07.20"
+  },
+  {
+   "doc_id": "val-00143",
+   "kind": "boundary",
+   "gold_label": "PERSON_PATIENT",
+   "pred_label": "PERSON_PATIENT",
+   "leaked": false,
+   "left": "EXTERNARE - TUDOR ",
+   "span": "DANIELA",
+   "right": ", FO 287954\n\nINTERNATA: 17.07.2024. EXTE"
+  },
+  {
+   "doc_id": "val-00143",
+   "kind": "spurious",
+   "gold_label": null,
+   "pred_label": "ADDRESS",
+   "leaked": false,
+   "left": "SCOVA.\nCONTACT PACIENTA: +40 214 789 266",
+   "span": ",",
+   "right": " ALEEA DUMITRESCU, LOC. ARBORE.\nASIGURAT"
+  },
+  {
+   "doc_id": "val-00144",
+   "kind": "spurious",
+   "gold_label": null,
+   "pred_label": "FACILITY",
+   "leaked": false,
+   "left": "ul Clinic Judetean de Urgenta Fagaras - ",
+   "span": "Serviciul de Anatomie Patologica",
+   "right": "\n\nNume: Irina Nemes     Data nasterii: 2"
+  },
+  {
+   "doc_id": "val-00145",
+   "kind": "boundary",
+   "gold_label": "PERSON_STAFF",
+   "pred_label": "PERSON_STAFF",
+   "leaked": false,
+   "left": "5 | CNP: 2980 8270 34953\nTrimis de: Dr. ",
+   "span": "Ioan Popescu",
+   "right": "\n\nAnamneză: palpitații și dispnee de efo"
+  },
+  {
+   "doc_id": "val-00146",
+   "kind": "boundary",
+   "gold_label": "PERSON_PATIENT",
+   "pred_label": "PERSON_PATIENT",
+   "leaked": false,
+   "left": "EXTERNARE - ",
+   "span": "STAN",
+   "right": " CRISTOBAL, FO P9566383\n\nINTERNAT: 18.01"
+  },
+  {
+   "doc_id": "val-00146",
+   "kind": "boundary",
+   "gold_label": "PERSON_PATIENT",
+   "pred_label": "PERSON_PATIENT",
+   "leaked": false,
+   "left": "EXTERNARE - STAN ",
+   "span": "CRISTOBAL",
+   "right": ", FO P9566383\n\nINTERNAT: 18.01.2026. EXT"
+  },
+  {
+   "doc_id": "val-00146",
+   "kind": "spurious",
+   "gold_label": null,
+   "pred_label": "ADDRESS",
+   "leaked": false,
+   "left": " POPA MED.\nCONTACT PACIENT: 0715 633 031",
+   "span": ",",
+   "right": " SOSEAUA DINU NR. 63 BL. 52 SC. 94 AP. 1"
+  },
+  {
+   "doc_id": "val-00147",
+   "kind": "boundary",
+   "gold_label": "FACILITY",
+   "pred_label": "FACILITY",
+   "leaked": false,
+   "left": "N DE EXAMEN HISTOPATOLOGIC Nr. P3430255\n",
+   "span": "Spitalul de Boli Infecțioase Sacele",
+   "right": " - Serviciul de Anatomie Patologică\n\nNum"
+  },
+  {
+   "doc_id": "val-00149",
+   "kind": "boundary",
+   "gold_label": "PERSON_PATIENT",
+   "pred_label": "PERSON_PATIENT",
+   "leaked": false,
+   "left": "Externare - ",
+   "span": "Ardelean",
+   "right": " Ion, FO 784510\n\nInternat: 2025-04-21. E"
+  },
+  {
+   "doc_id": "val-00149",
+   "kind": "boundary",
+   "gold_label": "PERSON_PATIENT",
+   "pred_label": "PERSON_PATIENT",
+   "leaked": false,
+   "left": "Externare - Ardelean ",
+   "span": "Ion",
+   "right": ", FO 784510\n\nInternat: 2025-04-21. Exter"
+  },
+  {
+   "doc_id": "val-00150",
+   "kind": "spurious",
+   "gold_label": null,
+   "pred_label": "FACILITY",
+   "leaked": false,
+   "left": "udetean de Urgenta Odobesti - Serviciul ",
+   "span": "de Anatomie Patologica",
+   "right": "\n\nNume: Ionescu Luciana     Data nasteri"
+  },
+  {
+   "doc_id": "val-00151",
+   "kind": "spurious",
+   "gold_label": null,
+   "pred_label": "PHONE",
+   "leaked": false,
+   "left": "IZĂRII TESIUNI.\nDR. ROBERT OPREA, TL. AB",
+   "span": "INET",
+   "right": " (0711) 970 903\n"
+  },
+  {
+   "doc_id": "val-00152",
+   "kind": "boundary",
+   "gold_label": "PERSON_PATIENT",
+   "pred_label": "PERSON_PATIENT",
+   "leaked": false,
+   "left": "Externare - ",
+   "span": "Mocanu",
+   "right": " Claudiu, FO 152682\n\nInternat: 14 septem"
+  },
+  {
+   "doc_id": "val-00152",
+   "kind": "boundary",
+   "gold_label": "PERSON_PATIENT",
+   "pred_label": "PERSON_PATIENT",
+   "leaked": false,
+   "left": "Externare - Mocanu ",
+   "span": "Claudiu",
+   "right": ", FO 152682\n\nInternat: 14 septembrie 202"
+  },
+  {
+   "doc_id": "val-00153",
+   "kind": "spurious",
+   "gold_label": null,
+   "pred_label": "FACILITY",
+   "leaked": false,
+   "left": "/2024\nPoliclinica Valea Mare (Babeni) - ",
+   "span": "Serviciul de Anatomie Patologică",
+   "right": "\n\nNume: TOMESCU Voichița     Data nașter"
+  },
+  {
+   "doc_id": "val-00155",
+   "kind": "boundary",
+   "gold_label": "PERSON_PATIENT",
+   "pred_label": "PERSON_PATIENT",
+   "leaked": false,
+   "left": "Externare - ",
+   "span": "Ardelean",
+   "right": " Renata, FO 767607\n\nInternată: 2023-04-1"
+  },
+  {
+   "doc_id": "val-00155",
+   "kind": "boundary",
+   "gold_label": "PERSON_PATIENT",
+   "pred_label": "PERSON_PATIENT",
+   "leaked": false,
+   "left": "Externare - Ardelean ",
+   "span": "Renata",
+   "right": ", FO 767607\n\nInternată: 2023-04-17. Exte"
+  },
+  {
+   "doc_id": "val-00156",
+   "kind": "spurious",
+   "gold_label": null,
+   "pred_label": "FACILITY",
+   "leaked": false,
+   "left": "l de Cariologie Eforie Nord - Serviciul ",
+   "span": "de Anatomie Pot",
+   "right": "ologică\n\nNume: Diaconescu Paraschiva    "
+  },
+  {
+   "doc_id": "val-00158",
+   "kind": "boundary",
+   "gold_label": "PERSON_PATIENT",
+   "pred_label": "PERSON_PATIENT",
+   "leaked": false,
+   "left": "Externare - ",
+   "span": "Ionescu",
+   "right": " Dafina, FO 794211\n\nInternată: 2025-08-1"
+  },
+  {
+   "doc_id": "val-00158",
+   "kind": "boundary",
+   "gold_label": "PERSON_PATIENT",
+   "pred_label": "PERSON_PATIENT",
+   "leaked": false,
+   "left": "Externare - Ionescu ",
+   "span": "Dafina",
+   "right": ", FO 794211\n\nInternată: 2025-08-17. Exte"
+  },
+  {
+   "doc_id": "val-00159",
+   "kind": "boundary",
+   "gold_label": "FACILITY",
+   "pred_label": "FACILITY",
+   "leaked": false,
+   "left": "TIN DE EXAMEN HISTOPATOLOGIC Nr. 715758\n",
+   "span": "Policlinica Siret",
+   "right": " - Serviciul de Anatomie Patologică\n\nNum"
+  },
+  {
+   "doc_id": "val-00161",
+   "kind": "boundary",
+   "gold_label": "PERSON_PATIENT",
+   "pred_label": "PERSON_PATIENT",
+   "leaked": false,
+   "left": "Externare - ",
+   "span": "Gheorghiu",
+   "right": " Eduard, FO 9600/2023\n\nInternat: 16.05.2"
+  },
+  {
+   "doc_id": "val-00161",
+   "kind": "boundary",
+   "gold_label": "PERSON_PATIENT",
+   "pred_label": "PERSON_PATIENT",
+   "leaked": false,
+   "left": "Externare - Gheorghiu ",
+   "span": "Eduard",
+   "right": ", FO 9600/2023\n\nInternat: 16.05.2023. Ex"
+  },
+  {
+   "doc_id": "val-00162",
+   "kind": "boundary",
+   "gold_label": "FACILITY",
+   "pred_label": "FACILITY",
+   "leaked": false,
+   "left": "DE EXAMEN HISTOPATOLOGIC Nr. 64018/2025\n",
+   "span": "Spitalul Municipal Nadlac",
+   "right": " - Serviciul de Anatomie Patologică\n\nNum"
+  },
+  {
+   "doc_id": "val-00164",
+   "kind": "boundary",
+   "gold_label": "PERSON_PATIENT",
+   "pred_label": "PERSON_PATIENT",
+   "leaked": false,
+   "left": "Externare - ",
+   "span": "Stanescu",
+   "right": " Isabela, FO FO-2026-500721\n\nInternata: "
+  },
+  {
+   "doc_id": "val-00164",
+   "kind": "boundary",
+   "gold_label": "PERSON_PATIENT",
+   "pred_label": "PERSON_PATIENT",
+   "leaked": false,
+   "left": "Externare - Stanescu ",
+   "span": "Isabela",
+   "right": ", FO FO-2026-500721\n\nInternata: 2 octomb"
+  },
+  {
+   "doc_id": "val-00165",
+   "kind": "spurious",
+   "gold_label": null,
+   "pred_label": "FACILITY",
+   "leaked": false,
+   "left": "l Clinic Județean de Urgență Mangalia - ",
+   "span": "Serviciul de Anatomie Patologică",
+   "right": "\n\nNume: MANOLE Letiția     Data nașterii"
+  },
+  {
+   "doc_id": "val-00167",
+   "kind": "boundary",
+   "gold_label": "PERSON_PATIENT",
+   "pred_label": "PERSON_PATIENT",
+   "leaked": false,
+   "left": "Eternare - ",
+   "span": "Ababei",
+   "right": " Caius, FO P0388159\n\nInternat : 2024-12-"
+  },
+  {
+   "doc_id": "val-00167",
+   "kind": "boundary",
+   "gold_label": "PERSON_PATIENT",
+   "pred_label": "PERSON_PATIENT",
+   "leaked": false,
+   "left": "Eternare - Ababei ",
+   "span": "Caius",
+   "right": ", FO P0388159\n\nInternat : 2024-12-01. Ex"
+  },
+  {
+   "doc_id": "val-00168",
+   "kind": "boundary",
+   "gold_label": "FACILITY",
+   "pred_label": "FACILITY",
+   "leaked": false,
+   "left": "XAMEN HISTOPATOLOGIC Nr. FO-2025-839008\n",
+   "span": "Cabinetul Medical Individual Dr. Gheorghiu",
+   "right": " - Serviciul de Anatomie Patologica\n\nNum"
+  },
+  {
+   "doc_id": "val-00170",
+   "kind": "boundary",
+   "gold_label": "PERSON_PATIENT",
+   "pred_label": "PERSON_PATIENT",
+   "leaked": false,
+   "left": "Extcrnare - ",
+   "span": "Albu",
+   "right": " iprian, FO 94038/2023\n\nInternat: 9 noic"
+  },
+  {
+   "doc_id": "val-00170",
+   "kind": "boundary",
+   "gold_label": "PERSON_PATIENT",
+   "pred_label": "PERSON_PATIENT",
+   "leaked": false,
+   "left": "Extcrnare - Albu ",
+   "span": "iprian",
+   "right": ", FO 94038/2023\n\nInternat: 9 noicmbrie 2"
+  },
+  {
+   "doc_id": "val-00171",
+   "kind": "boundary",
+   "gold_label": "FACILITY",
+   "pred_label": "FACILITY",
+   "leaked": false,
+   "left": " XAMEN HISTOPATOLOGIC N. FO-2024-863719\n",
+   "span": "Spitalul Orasenesc Pecica",
+   "right": " - Serviciul de Anatomie Patol0gica\n\nNum"
+  },
+  {
+   "doc_id": "val-00173",
+   "kind": "boundary",
+   "gold_label": "PERSON_PATIENT",
+   "pred_label": "PERSON_PATIENT",
+   "leaked": false,
+   "left": "Externare - ",
+   "span": "Nemeş",
+   "right": " Noemi, FO P0420012\n\nInternată: 05/01/20"
+  },
+  {
+   "doc_id": "val-00173",
+   "kind": "boundary",
+   "gold_label": "PERSON_PATIENT",
+   "pred_label": "PERSON_PATIENT",
+   "leaked": false,
+   "left": "Externare - Nemeş ",
+   "span": "Noemi",
+   "right": ", FO P0420012\n\nInternată: 05/01/2023. Ex"
+  },
+  {
+   "doc_id": "val-00174",
+   "kind": "boundary",
+   "gold_label": "FACILITY",
+   "pred_label": "FACILITY",
+   "leaked": false,
+   "left": "DE EXAMEN HISTOPATOLOGIC Nr. 97879/2025\n",
+   "span": "Institutul de Cardiologie Covasna",
+   "right": " - Serviciul de Anatomie Patologica\n\nNum"
+  },
+  {
+   "doc_id": "val-00175",
+   "kind": "boundary",
+   "gold_label": "PERSON_STAFF",
+   "pred_label": "PERSON_STAFF",
+   "leaked": false,
+   "left": " 70 | CNP: 1521215358555\nTrimis de: Dr. ",
+   "span": "NEMES Ica",
+   "right": "\n\nAnamneza: palpitatii si dispnee de efo"
+  },
+  {
+   "doc_id": "val-00176",
+   "kind": "boundary",
+   "gold_label": "PERSON_PATIENT",
+   "pred_label": "PERSON_PATIENT",
+   "leaked": false,
+   "left": "Externare - ",
+   "span": "Dumitrescu",
+   "right": " Sinică, FO P1526701\n\nInternat: 25.06.20"
+  },
+  {
+   "doc_id": "val-00176",
+   "kind": "boundary",
+   "gold_label": "PERSON_PATIENT",
+   "pred_label": "PERSON_PATIENT",
+   "leaked": false,
+   "left": "Externare - Dumitrescu ",
+   "span": "Sinică",
+   "right": ", FO P1526701\n\nInternat: 25.06.2024. Ext"
+  },
+  {
+   "doc_id": "val-00177",
+   "kind": "boundary",
+   "gold_label": "FACILITY",
+   "pred_label": "FACILITY",
+   "leaked": false,
+   "left": "XAMEN HISTOPATOLOGIC Nr. FO-2026-043699\n",
+   "span": "Spitalul Clinic Județean de Urgență Vladimirescu",
+   "right": " - Serviciul de Anatomie Patologică\n\nNum"
+  },
+  {
+   "doc_id": "val-00179",
+   "kind": "boundary",
+   "gold_label": "PERSON_PATIENT",
+   "pred_label": "PERSON_PATIENT",
+   "leaked": false,
+   "left": "Externare - ",
+   "span": "Voinea",
+   "right": " Ariadna, FO P6021984\n\nInternată: 2025-1"
+  },
+  {
+   "doc_id": "val-00179",
+   "kind": "boundary",
+   "gold_label": "PERSON_PATIENT",
+   "pred_label": "PERSON_PATIENT",
+   "leaked": false,
+   "left": "Externare - Voinea ",
+   "span": "Ariadna",
+   "right": ", FO P6021984\n\nInternată: 2025-12-15. Ex"
+  },
+  {
+   "doc_id": "val-00180",
+   "kind": "spurious",
+   "gold_label": null,
+   "pred_label": "FACILITY",
+   "leaked": false,
+   "left": " Boll Infecțioase Hunedoara - Serviciul ",
+   "span": "de Anatomie Patologică",
+   "right": "\n\nNumc: Florica Cistea     Data nașterii"
+  },
+  {
+   "doc_id": "val-00182",
+   "kind": "boundary",
+   "gold_label": "PERSON_PATIENT",
+   "pred_label": "PERSON_PATIENT",
+   "leaked": false,
+   "left": "Externare - ",
+   "span": "Nemeș",
+   "right": " Teodor, FO 47946/2024\n\nInternat: 11.02."
+  },
+  {
+   "doc_id": "val-00182",
+   "kind": "boundary",
+   "gold_label": "PERSON_PATIENT",
+   "pred_label": "PERSON_PATIENT",
+   "leaked": false,
+   "left": "Externare - Nemeș ",
+   "span": "Teodor",
+   "right": ", FO 47946/2024\n\nInternat: 11.02.2024. E"
+  },
+  {
+   "doc_id": "val-00183",
+   "kind": "boundary",
+   "gold_label": "FACILITY",
+   "pred_label": "FACILITY",
+   "leaked": false,
+   "left": "TIN DE EXAMEN HISTOPATOLOGIC Nr. 375444\n",
+   "span": "Laboratorul Stoica Lab",
+   "right": " - Serviciul de Anatomie Patologică\n\nNum"
+  },
+  {
+   "doc_id": "val-00185",
+   "kind": "boundary",
+   "gold_label": "PERSON_PATIENT",
+   "pred_label": "PERSON_PATIENT",
+   "leaked": false,
+   "left": "Externare - ",
+   "span": "Tudor",
+   "right": " Mugurel, FO P9764187\n\nInternat: 20 ianu"
+  },
+  {
+   "doc_id": "val-00185",
+   "kind": "boundary",
+   "gold_label": "PERSON_PATIENT",
+   "pred_label": "PERSON_PATIENT",
+   "leaked": false,
+   "left": "Externare - Tudor ",
+   "span": "Mugurel",
+   "right": ", FO P9764187\n\nInternat: 20 ianuarie 202"
+  },
+  {
+   "doc_id": "val-00186",
+   "kind": "boundary",
+   "gold_label": "FACILITY",
+   "pred_label": "FACILITY",
+   "leaked": false,
+   "left": "XAMEN HISTOPATOLOGIC Nr. FO-2026-748374\n",
+   "span": "Cabinetul Medical Individual Dr. Cristea",
+   "right": " - Serviciul de Anatomie Patologică\n\nNum"
+  },
+  {
+   "doc_id": "val-00188",
+   "kind": "boundary",
+   "gold_label": "PERSON_PATIENT",
+   "pred_label": "PERSON_PATIENT",
+   "leaked": false,
+   "left": "Externare - ",
+   "span": "Dobre",
+   "right": " Nicolae, FO 179045\n\nInternat: 24.06.202"
+  },
+  {
+   "doc_id": "val-00188",
+   "kind": "boundary",
+   "gold_label": "PERSON_PATIENT",
+   "pred_label": "PERSON_PATIENT",
+   "leaked": false,
+   "left": "Externare - Dobre ",
+   "span": "Nicolae",
+   "right": ", FO 179045\n\nInternat: 24.06.2026. Exter"
+  },
+  {
+   "doc_id": "val-00189",
+   "kind": "spurious",
+   "gold_label": null,
+   "pred_label": "FACILITY",
+   "leaked": false,
+   "left": "0\nSpitalul de Boli Infectioase Braila - ",
+   "span": "Serviciul de Anatomie Patologica",
+   "right": "\n\nNume: Iuliana Stanescu     Data naster"
+  },
+  {
+   "doc_id": "val-00190",
+   "kind": "boundary",
+   "gold_label": "PERSON_STAFF",
+   "pred_label": "PERSON_STAFF",
+   "leaked": false,
+   "left": " 81 | CNP: 2440520383211\nTrimis de: Dr. ",
+   "span": "Avram Diaconu",
+   "right": "\n\nAnamneză: palpitații și dispnee de efo"
+  },
+  {
+   "doc_id": "val-00191",
+   "kind": "boundary",
+   "gold_label": "PERSON_PATIENT",
+   "pred_label": "PERSON_PATIENT",
+   "leaked": false,
+   "left": "Externare - ",
+   "span": "Voinea",
+   "right": " Visarion, FO 135807\n\nInternat: 28 ianua"
+  },
+  {
+   "doc_id": "val-00191",
+   "kind": "boundary",
+   "gold_label": "PERSON_PATIENT",
+   "pred_label": "PERSON_PATIENT",
+   "leaked": false,
+   "left": "Externare - Voinea ",
+   "span": "Visarion",
+   "right": ", FO 135807\n\nInternat: 28 ianuarie 2023."
+  },
+  {
+   "doc_id": "val-00192",
+   "kind": "boundary",
+   "gold_label": "FACILITY",
+   "pred_label": "FACILITY",
+   "leaked": false,
+   "left": "TIN DE EXAMEN HISTOPATOLOGIC Nr. 948413\n",
+   "span": "Centrul Medical Toma Med",
+   "right": " - Serviciul de Anatomie Patologică\n\nNum"
+  },
+  {
+   "doc_id": "val-00193",
+   "kind": "boundary",
+   "gold_label": "PERSON_STAFF",
+   "pred_label": "PERSON_STAFF",
+   "leaked": false,
+   "left": " 87 | CNP: 2390303047075\nTrimis de: Dr. ",
+   "span": "Theodor Ababei",
+   "right": "\n\nAnamneză: palpitații și dispnee de efo"
+  },
+  {
+   "doc_id": "val-00194",
+   "kind": "boundary",
+   "gold_label": "PERSON_PATIENT",
+   "pred_label": "PERSON_PATIENT",
+   "leaked": false,
+   "left": "Externare - ",
+   "span": "Ababei",
+   "right": " Norbert, FO 46220/2026\n\nInternat: 24.12"
+  },
+  {
+   "doc_id": "val-00194",
+   "kind": "boundary",
+   "gold_label": "PERSON_PATIENT",
+   "pred_label": "PERSON_PATIENT",
+   "leaked": false,
+   "left": "Externare - Ababei ",
+   "span": "Norbert",
+   "right": ", FO 46220/2026\n\nInternat: 24.12.2025. E"
+  },
+  {
+   "doc_id": "val-00195",
+   "kind": "boundary",
+   "gold_label": "FACILITY",
+   "pred_label": "FACILITY",
+   "leaked": false,
+   "left": "TIN DE EXAMEN HISTOPATOLOGIC Nr. 490036\n",
+   "span": "Laboratorul Dochioiu Lab",
+   "right": " - Serviciul de Anatomie Patologică\n\nNum"
+  },
+  {
+   "doc_id": "val-00197",
+   "kind": "boundary",
+   "gold_label": "PERSON_PATIENT",
+   "pred_label": "PERSON_PATIENT",
+   "leaked": false,
+   "left": "Exernare - ",
+   "span": "Eftimie",
+   "right": " Albertina, FO P2287093\n\nriternată: 05.1"
+  },
+  {
+   "doc_id": "val-00197",
+   "kind": "boundary",
+   "gold_label": "PERSON_PATIENT",
+   "pred_label": "PERSON_PATIENT",
+   "leaked": false,
+   "left": "Exernare - Eftimie ",
+   "span": "Albertina",
+   "right": ", FO P2287093\n\nriternată: 05.11.2024. Ex"
+  },
+  {
+   "doc_id": "val-00198",
+   "kind": "boundary",
+   "gold_label": "FACILITY",
+   "pred_label": "FACILITY",
+   "leaked": false,
+   "left": "XAMEN HISTOPATOLOGIC Nr. FO-2026-756235\n",
+   "span": "Cabinetul Medical Individual Dr. Florea",
+   "right": " - Serviciul de Anatomie Patologică\n\nNum"
+  },
+  {
+   "doc_id": "val-00200",
+   "kind": "boundary",
+   "gold_label": "PERSON_PATIENT",
+   "pred_label": "PERSON_PATIENT",
+   "leaked": false,
+   "left": "Externare - ",
+   "span": "Cristea",
+   "right": " Vlaicu, FO 56899/2025\n\nInternat: 28 ian"
+  },
+  {
+   "doc_id": "val-00200",
+   "kind": "boundary",
+   "gold_label": "PERSON_PATIENT",
+   "pred_label": "PERSON_PATIENT",
+   "leaked": false,
+   "left": "Externare - Cristea ",
+   "span": "Vlaicu",
+   "right": ", FO 56899/2025\n\nInternat: 28 ianuarie 2"
+  },
+  {
+   "doc_id": "val-00201",
+   "kind": "boundary",
+   "gold_label": "FACILITY",
+   "pred_label": "FACILITY",
+   "leaked": false,
+   "left": "TIN DE EXAMEN HISTOPATOLOGIC Nr. 756602\n",
+   "span": "Spitalul Municipal Pascani",
+   "right": " - Serviciul de Anatomie Patologică\n\nNum"
+  },
+  {
+   "doc_id": "val-00203",
+   "kind": "boundary",
+   "gold_label": "PERSON_PATIENT",
+   "pred_label": "PERSON_PATIENT",
+   "leaked": false,
+   "left": "Externare - ",
+   "span": "Tabacu",
+   "right": " Mitica, FO FO-2024-992326\n\nInternat: 28"
+  },
+  {
+   "doc_id": "val-00203",
+   "kind": "boundary",
+   "gold_label": "PERSON_PATIENT",
+   "pred_label": "PERSON_PATIENT",
+   "leaked": false,
+   "left": "Externare - Tabacu ",
+   "span": "Mitica",
+   "right": ", FO FO-2024-992326\n\nInternat: 28/02/202"
+  },
+  {
+   "doc_id": "val-00204",
+   "kind": "boundary",
+   "gold_label": "FACILITY",
+   "pred_label": "FACILITY",
+   "leaked": false,
+   "left": "TIN DE EXAMEN HISTOPATOLOGIC Nr. 254776\n",
+   "span": "Policlinica Campulung",
+   "right": " - Serviciul de Anatomie Patologică\n\nNum"
+  },
+  {
+   "doc_id": "val-00206",
+   "kind": "boundary",
+   "gold_label": "PERSON_PATIENT",
+   "pred_label": "PERSON_PATIENT",
+   "leaked": false,
+   "left": "Externare - ",
+   "span": "Popa",
+   "right": " Julia, FO 78429/2024\n\nInternată: 18/04/"
+  },
+  {
+   "doc_id": "val-00206",
+   "kind": "boundary",
+   "gold_label": "PERSON_PATIENT",
+   "pred_label": "PERSON_PATIENT",
+   "leaked": false,
+   "left": "Externare - Popa ",
+   "span": "Julia",
+   "right": ", FO 78429/2024\n\nInternată: 18/04/2024. "
+  },
+  {
+   "doc_id": "val-00207",
+   "kind": "boundary",
+   "gold_label": "FACILITY",
+   "pred_label": "FACILITY",
+   "leaked": false,
+   "left": "DE EXAMEN HISTOPATOLOGIC Nr. 96007/2025\n",
+   "span": "Spitalul de Boli Infecțioase Cudalbi",
+   "right": " - Serviciul de Anatomie Patologică\n\nNum"
+  },
+  {
+   "doc_id": "val-00209",
+   "kind": "boundary",
+   "gold_label": "PERSON_PATIENT",
+   "pred_label": "PERSON_PATIENT",
+   "leaked": false,
+   "left": "Externare - ",
+   "span": "Manole",
+   "right": " Liliana, FO FO-2026-538681\n\nInternata: "
+  },
+  {
+   "doc_id": "val-00209",
+   "kind": "boundary",
+   "gold_label": "PERSON_PATIENT",
+   "pred_label": "PERSON_PATIENT",
+   "leaked": false,
+   "left": "Externare - Manole ",
+   "span": "Liliana",
+   "right": ", FO FO-2026-538681\n\nInternata: 24.04.20"
+  },
+  {
+   "doc_id": "val-00210",
+   "kind": "boundary",
+   "gold_label": "FACILITY",
+   "pred_label": "FACILITY",
+   "leaked": true,
+   "left": "DE EXAMEN HISTOATOLOGIC NR. FO-0-647633\n",
+   "span": "LAB ORATORUL TOMESCU LAB",
+   "right": " - SERVICIUL DE ANATOI PATOLOGICĂ\n\nNUME:"
+  },
+  {
+   "doc_id": "val-00210",
+   "kind": "spurious",
+   "gold_label": null,
+   "pred_label": "PERSON_STAFF",
+   "leaked": false,
+   "left": "E MALIGNITATE.\nDAGNOSTIC ISTOPATOLOGIC: ",
+   "span": "ASPECT BENIGN",
+   "right": ".\n\nMEDIC ANTOM0PATOLOG: M. GHEORGHIU\n"
+  },
+  {
+   "doc_id": "val-00212",
+   "kind": "boundary",
+   "gold_label": "PERSON_PATIENT",
+   "pred_label": "PERSON_PATIENT",
+   "leaked": false,
+   "left": "Externare - ",
+   "span": "Toma",
+   "right": " Sabina, FO 14856/2024\n\nInternată: 2024-"
+  },
+  {
+   "doc_id": "val-00212",
+   "kind": "boundary",
+   "gold_label": "PERSON_PATIENT",
+   "pred_label": "PERSON_PATIENT",
+   "leaked": false,
+   "left": "Externare - Toma ",
+   "span": "Sabina",
+   "right": ", FO 14856/2024\n\nInternată: 2024-12-04. "
+  },
+  {
+   "doc_id": "val-00213",
+   "kind": "boundary",
+   "gold_label": "FACILITY",
+   "pred_label": "FACILITY",
+   "leaked": false,
+   "left": "DE EXAMEN HISTOPATOLOGIC Nr. 23216/2024\n",
+   "span": "Spitalul Municipal Tecuci",
+   "right": " - Serviciul de Anatomie Patologică\n\nNum"
+  },
+  {
+   "doc_id": "val-00215",
+   "kind": "boundary",
+   "gold_label": "PERSON_PATIENT",
+   "pred_label": "PERSON_PATIENT",
+   "leaked": false,
+   "left": "Externare - ",
+   "span": "Gheorghiu",
+   "right": " Sava, FO 24496/2024\n\nInternat: 04.04.20"
+  },
+  {
+   "doc_id": "val-00215",
+   "kind": "boundary",
+   "gold_label": "PERSON_PATIENT",
+   "pred_label": "PERSON_PATIENT",
+   "leaked": false,
+   "left": "Externare - Gheorghiu ",
+   "span": "Sava",
+   "right": ", FO 24496/2024\n\nInternat: 04.04.2024. E"
+  },
+  {
+   "doc_id": "val-00216",
+   "kind": "boundary",
+   "gold_label": "FACILITY",
+   "pred_label": "FACILITY",
+   "leaked": false,
+   "left": "IN DE EXAMEN HISTOPATOLOGIC Nr. P640059\n",
+   "span": "nsitutul de Cardiologie Piatra-Neamt",
+   "right": " - Servicivl de Ariatomie Patologică\n\nNu"
+  },
+  {
+   "doc_id": "val-00217",
+   "kind": "boundary",
+   "gold_label": "PERSON_STAFF",
+   "pred_label": "PERSON_STAFF",
+   "leaked": false,
+   "left": " 18 | CNP: 5040904144584\nTrimis de: Dr. ",
+   "span": "Stoica Elisabeta",
+   "right": "\n\nAnamneză: palpitaţii şi dispnee de efo"
+  },
+  {
+   "doc_id": "val-00218",
+   "kind": "boundary",
+   "gold_label": "PERSON_PATIENT",
+   "pred_label": "PERSON_PATIENT",
+   "leaked": false,
+   "left": "Externare - ",
+   "span": "Georgescu",
+   "right": " Marcela, FO P8583560\n\nInternată: 2025-0"
+  },
+  {
+   "doc_id": "val-00218",
+   "kind": "boundary",
+   "gold_label": "PERSON_PATIENT",
+   "pred_label": "PERSON_PATIENT",
+   "leaked": false,
+   "left": "Externare - Georgescu ",
+   "span": "Marcela",
+   "right": ", FO P8583560\n\nInternată: 2025-01-28. Ex"
+  },
+  {
+   "doc_id": "val-00219",
+   "kind": "boundary",
+   "gold_label": "FACILITY",
+   "pred_label": "FACILITY",
+   "leaked": false,
+   "left": "N DE EXAMEN HISTOPATOLOGIC Nr. P0058759\n",
+   "span": "Institutul de Cardiologie Lipova",
+   "right": " - Serviciul de Anatomie Patologică\n\nNum"
+  },
+  {
+   "doc_id": "val-00220",
+   "kind": "boundary",
+   "gold_label": "PERSON_STAFF",
+   "pred_label": "PERSON_STAFF",
+   "leaked": false,
+   "left": "a: 1 | CNP: 184090419855\nTrimis de: Dr. ",
+   "span": "Gheorghiu Daniela",
+   "right": "\n\nAnamneză: alpitații și dispnee de efor"
+  },
+  {
+   "doc_id": "val-00221",
+   "kind": "boundary",
+   "gold_label": "PERSON_PATIENT",
+   "pred_label": "PERSON_PATIENT",
+   "leaked": false,
+   "left": "EXTERNARE - ",
+   "span": "MARIN",
+   "right": " LETITIA, FO 50579/2026\n\nINTERNATA: 24 F"
+  },
+  {
+   "doc_id": "val-00221",
+   "kind": "boundary",
+   "gold_label": "PERSON_PATIENT",
+   "pred_label": "PERSON_PATIENT",
+   "leaked": false,
+   "left": "EXTERNARE - MARIN ",
+   "span": "LETITIA",
+   "right": ", FO 50579/2026\n\nINTERNATA: 24 FEBRUARIE"
+  },
+  {
+   "doc_id": "val-00221",
+   "kind": "spurious",
+   "gold_label": null,
+   "pred_label": "ADDRESS",
+   "leaked": false,
+   "left": "CA BEIUS.\nCONTACT PACIENTA: 0754 999 933",
+   "span": ",",
+   "right": " STRADA EFTIMIE.\nASIGURAT, CARD 80642563"
+  },
+  {
+   "doc_id": "val-00222",
+   "kind": "boundary",
+   "gold_label": "FACILITY",
+   "pred_label": "FACILITY",
+   "leaked": false,
+   "left": "ETIN DE EXAMEN HISTOPATOLOGIC Nr. 87713\n",
+   "span": "Clinica Medicala Tudor",
+   "right": " - Serviciul de Anatomie Patologica\n\nNum"
+  },
+  {
+   "doc_id": "val-00224",
+   "kind": "boundary",
+   "gold_label": "PERSON_PATIENT",
+   "pred_label": "PERSON_PATIENT",
+   "leaked": false,
+   "left": "Externare - ",
+   "span": "Niță",
+   "right": " Silvian, FO 387221\n\nInternat: 25 aprili"
+  },
+  {
+   "doc_id": "val-00224",
+   "kind": "boundary",
+   "gold_label": "PERSON_PATIENT",
+   "pred_label": "PERSON_PATIENT",
+   "leaked": false,
+   "left": "Externare - Niță ",
+   "span": "Silvian",
+   "right": ", FO 387221\n\nInternat: 25 aprilie 2023. "
+  },
+  {
+   "doc_id": "val-00224",
+   "kind": "spurious",
+   "gold_label": null,
+   "pred_label": "ADDRESS",
+   "leaked": false,
+   "left": "ristea.\nContact pacient: +40 751 054 364",
+   "span": ",",
+   "right": " B-dul Barbu.\nAsigurat, card 80642282300"
+  },
+  {
+   "doc_id": "val-00225",
+   "kind": "spurious",
+   "gold_label": null,
+   "pred_label": "FACILITY",
+   "leaked": false,
+   "left": "-2025-125285\nSpitalul Munieipal Carei - ",
+   "span": "Serviciul e Anatomie Pat",
+   "right": "ologică\n\nNume: Eleonora Popa     Data na"
+  },
+  {
+   "doc_id": "val-00227",
+   "kind": "boundary",
+   "gold_label": "PERSON_PATIENT",
+   "pred_label": "PERSON_PATIENT",
+   "leaked": false,
+   "left": "Externare - ",
+   "span": "Stoica",
+   "right": " Iris, FO P0591925\n\nInternată: 30/11/202"
+  },
+  {
+   "doc_id": "val-00227",
+   "kind": "boundary",
+   "gold_label": "PERSON_PATIENT",
+   "pred_label": "PERSON_PATIENT",
+   "leaked": false,
+   "left": "Externare - Stoica ",
+   "span": "Iris",
+   "right": ", FO P0591925\n\nInternată: 30/11/2023. Ex"
+  },
+  {
+   "doc_id": "val-00228",
+   "kind": "boundary",
+   "gold_label": "FACILITY",
+   "pred_label": "FACILITY",
+   "leaked": false,
+   "left": "TIN DE EXAMEN HISTOPATOLOGIC Nr. 495918\n",
+   "span": "Centrul Medical Stan Med",
+   "right": " - Serviciul de Anatomie Patologică\n\nNum"
+  },
+  {
+   "doc_id": "val-00229",
+   "kind": "boundary",
+   "gold_label": "PERSON_STAFF",
+   "pred_label": "PERSON_STAFF",
+   "leaked": false,
+   "left": " 28 | CNP: 1970921242902\nTrimis de: Dr. ",
+   "span": "PREDA Sandu",
+   "right": "\n\nAnamneză: palpitații și dispnee de efo"
+  },
+  {
+   "doc_id": "val-00230",
+   "kind": "boundary",
+   "gold_label": "PERSON_PATIENT",
+   "pred_label": "PERSON_PATIENT",
+   "leaked": false,
+   "left": "Externare - ",
+   "span": "Georgescu",
+   "right": " Rafila, FO P8463239\n\nInternată: 09.06.2"
+  },
+  {
+   "doc_id": "val-00230",
+   "kind": "boundary",
+   "gold_label": "PERSON_PATIENT",
+   "pred_label": "PERSON_PATIENT",
+   "leaked": false,
+   "left": "Externare - Georgescu ",
+   "span": "Rafila",
+   "right": ", FO P8463239\n\nInternată: 09.06.2023. Ex"
+  },
+  {
+   "doc_id": "val-00231",
+   "kind": "boundary",
+   "gold_label": "FACILITY",
+   "pred_label": "FACILITY",
+   "leaked": false,
+   "left": "N DE EXAMEN HISTOPATOLOGIC Nr. P0127854\n",
+   "span": "Cabinetul Medical Individual Dr. Ionescu",
+   "right": " - Serviciul de Anatomie Patologică\n\nNum"
+  },
+  {
+   "doc_id": "val-00232",
+   "kind": "boundary",
+   "gold_label": "PERSON_STAFF",
+   "pred_label": "PERSON_STAFF",
+   "leaked": false,
+   "left": " 26 | CNP: 1990428165833\nTrimis de: Dr. ",
+   "span": "Marin Horia",
+   "right": "\n\nAnamneză: palpitații și dispnee de efo"
+  },
+  {
+   "doc_id": "val-00233",
+   "kind": "boundary",
+   "gold_label": "PERSON_PATIENT",
+   "pred_label": "PERSON_PATIENT",
+   "leaked": false,
+   "left": "Externare - ",
+   "span": "Dinu",
+   "right": " Aurora, FO P5050366\n\nInternată: 2026-01"
+  },
+  {
+   "doc_id": "val-00233",
+   "kind": "boundary",
+   "gold_label": "PERSON_PATIENT",
+   "pred_label": "PERSON_PATIENT",
+   "leaked": false,
+   "left": "Externare - Dinu ",
+   "span": "Aurora",
+   "right": ", FO P5050366\n\nInternată: 2026-01-22. Ex"
+  },
+  {
+   "doc_id": "val-00234",
+   "kind": "boundary",
+   "gold_label": "FACILITY",
+   "pred_label": "FACILITY",
+   "leaked": false,
+   "left": "TIN DE EXAMEN HISTOPATOLOGIC Nr. 831993\n",
+   "span": "Laboratorul Stănescu Lab",
+   "right": " - Serviciul de Anatomie Patologică\n\nNum"
+  },
+  {
+   "doc_id": "val-00235",
+   "kind": "spurious",
+   "gold_label": null,
+   "pred_label": "PHONE",
+   "leaked": false,
+   "left": "i tensiunii.\nDr. Georgescu Leonar, tel. ",
+   "span": "cabinct",
+   "right": " (0717) 766 030\n"
+  },
+  {
+   "doc_id": "val-00236",
+   "kind": "boundary",
+   "gold_label": "PERSON_PATIENT",
+   "pred_label": "PERSON_PATIENT",
+   "leaked": false,
+   "left": "Externare - ",
+   "span": "Dima",
+   "right": " Carolina, FO 873220\n\nInternată: 2026-07"
+  },
+  {
+   "doc_id": "val-00236",
+   "kind": "boundary",
+   "gold_label": "PERSON_PATIENT",
+   "pred_label": "PERSON_PATIENT",
+   "leaked": false,
+   "left": "Externare - Dima ",
+   "span": "Carolina",
+   "right": ", FO 873220\n\nInternată: 2026-07-24. Exte"
+  },
+  {
+   "doc_id": "val-00237",
+   "kind": "boundary",
+   "gold_label": "FACILITY",
+   "pred_label": "FACILITY",
+   "leaked": false,
+   "left": "TIN DE EXAMEN HISTOPATOLOGIC Nr. 475453\n",
+   "span": "Institutul de Cardiologie Avrig",
+   "right": " - Serviciul de Anatomie Patologică\n\nNum"
+  },
+  {
+   "doc_id": "val-00239",
+   "kind": "boundary",
+   "gold_label": "PERSON_PATIENT",
+   "pred_label": "PERSON_PATIENT",
+   "leaked": false,
+   "left": "Externare - ",
+   "span": "Tomescu",
+   "right": " Daiana, FO FO-2023-489911\n\nInternată: 2"
+  },
+  {
+   "doc_id": "val-00239",
+   "kind": "boundary",
+   "gold_label": "PERSON_PATIENT",
+   "pred_label": "PERSON_PATIENT",
+   "leaked": false,
+   "left": "Externare - Tomescu ",
+   "span": "Daiana",
+   "right": ", FO FO-2023-489911\n\nInternată: 2023-07-"
+  },
+  {
+   "doc_id": "val-00240",
+   "kind": "boundary",
+   "gold_label": "FACILITY",
+   "pred_label": "FACILITY",
+   "leaked": false,
+   "left": "DE EXAMEN HISTOPATOLOGIC Nr. 88254/2025\n",
+   "span": "Spitalul Municipal Targoviste",
+   "right": " - Serviciul de Anatomie Patologică\n\nNum"
+  },
+  {
+   "doc_id": "val-00241",
+   "kind": "boundary",
+   "gold_label": "PERSON_STAFF",
+   "pred_label": "PERSON_STAFF",
+   "leaked": false,
+   "left": "26 | CNP: 299102602\n9063\nTRIMIS DE: DR. ",
+   "span": "MIRONA GHEORGHIU",
+   "right": "\n\nANAMNEZĂ: PALPITAȚII ȘI DISPNEE DE EFO"
+  },
+  {
+   "doc_id": "val-00242",
+   "kind": "boundary",
+   "gold_label": "PERSON_PATIENT",
+   "pred_label": "PERSON_PATIENT",
+   "leaked": false,
+   "left": "Externare - ",
+   "span": "Gheorghiu",
+   "right": " Flavia, FO P2963308\n\nInternata: 26/03/2"
+  },
+  {
+   "doc_id": "val-00242",
+   "kind": "boundary",
+   "gold_label": "PERSON_PATIENT",
+   "pred_label": "PERSON_PATIENT",
+   "leaked": false,
+   "left": "Externare - Gheorghiu ",
+   "span": "Flavia",
+   "right": ", FO P2963308\n\nInternata: 26/03/2024. Ex"
+  },
+  {
+   "doc_id": "val-00243",
+   "kind": "boundary",
+   "gold_label": "FACILITY",
+   "pred_label": "FACILITY",
+   "leaked": true,
+   "left": "TIN D EAMN ISTOPATOLOGIC Nr. 31673/2023\n",
+   "span": "Ca binetul edical Indivldual Dr. Niță",
+   "right": " - Sericiul de Anatomie Patologică\n\nNume"
+  },
+  {
+   "doc_id": "val-00244",
+   "kind": "boundary",
+   "gold_label": "PERSON_STAFF",
+   "pred_label": "PERSON_STAFF",
+   "leaked": false,
+   "left": " 89 | CNP: 2340510405226\nTrimis de: Dr. ",
+   "span": "Dinu Raul",
+   "right": "\n\nAnamneză: palpitații și dispnee de efo"
+  },
+  {
+   "doc_id": "val-00245",
+   "kind": "boundary",
+   "gold_label": "PERSON_PATIENT",
+   "pred_label": "PERSON_PATIENT",
+   "leaked": false,
+   "left": "Externare - ",
+   "span": "Ioniță",
+   "right": " Rafael, FO FO-2024-559901\n\nInternat: 17"
+  },
+  {
+   "doc_id": "val-00245",
+   "kind": "boundary",
+   "gold_label": "PERSON_PATIENT",
+   "pred_label": "PERSON_PATIENT",
+   "leaked": false,
+   "left": "Externare - Ioniță ",
+   "span": "Rafael",
+   "right": ", FO FO-2024-559901\n\nInternat: 17 decemb"
+  },
+  {
+   "doc_id": "val-00246",
+   "kind": "boundary",
+   "gold_label": "FACILITY",
+   "pred_label": "FACILITY",
+   "leaked": false,
+   "left": "DE EXAMEN HISTOPATOLOGIC Nr. 15324/2025\n",
+   "span": "Cabinetul Medical Individual Dr. Ioniță",
+   "right": " - Serviciul de Anatomie Patologică\n\nNum"
+  },
+  {
+   "doc_id": "val-00248",
+   "kind": "boundary",
+   "gold_label": "PERSON_PATIENT",
+   "pred_label": "PERSON_PATIENT",
+   "leaked": false,
+   "left": "Externare - ",
+   "span": "Suciu",
+   "right": " Maximilian, FO 9910/2026\n\nInternat: 21/"
+  },
+  {
+   "doc_id": "val-00248",
+   "kind": "boundary",
+   "gold_label": "PERSON_PATIENT",
+   "pred_label": "PERSON_PATIENT",
+   "leaked": false,
+   "left": "Externare - Suciu ",
+   "span": "Maximilian",
+   "right": ", FO 9910/2026\n\nInternat: 21/01/2026. Ex"
+  },
+  {
+   "doc_id": "val-00249",
+   "kind": "boundary",
+   "gold_label": "FACILITY",
+   "pred_label": "FACILITY",
+   "leaked": false,
+   "left": "N DE EXAMEN HISTOPATOLOGIC Nr. P7955098\n",
+   "span": "Spitalul Clinic Judetean de Urgenta Nadlac",
+   "right": " - Serviciul de Anatomie Patologica\n\nNum"
+  },
+  {
+   "doc_id": "val-00249",
+   "kind": "spurious",
+   "gold_label": null,
+   "pred_label": "FACILITY",
+   "leaked": false,
+   "left": "lul Clinic Judetean de Urgenta Nadlac - ",
+   "span": "Serviciul de Anatomie Patologica",
+   "right": "\n\nNume: Catinca Dochioiu     Data naster"
+  },
+  {
+   "doc_id": "val-00251",
+   "kind": "boundary",
+   "gold_label": "PERSON_PATIENT",
+   "pred_label": "PERSON_PATIENT",
+   "leaked": false,
+   "left": "Externare - ",
+   "span": "Ionescu",
+   "right": " Ieremia, FO 8397/2024\n\nInternat: 02.10."
+  },
+  {
+   "doc_id": "val-00251",
+   "kind": "boundary",
+   "gold_label": "PERSON_PATIENT",
+   "pred_label": "PERSON_PATIENT",
+   "leaked": false,
+   "left": "Externare - Ionescu ",
+   "span": "Ieremia",
+   "right": ", FO 8397/2024\n\nInternat: 02.10.2024. Ex"
+  },
+  {
+   "doc_id": "val-00252",
+   "kind": "boundary",
+   "gold_label": "FACILITY",
+   "pred_label": "FACILITY",
+   "leaked": false,
+   "left": "N DE EXAMEN HISTOPATOLOGIC Nr. P8894290\n",
+   "span": "Spitalul Municipal Corund",
+   "right": " - Serviciul de Anatomie Patologică\n\nNum"
+  },
+  {
+   "doc_id": "val-00254",
+   "kind": "boundary",
+   "gold_label": "PERSON_PATIENT",
+   "pred_label": "PERSON_PATIENT",
+   "leaked": false,
+   "left": "Eternare - ",
+   "span": "Florea",
+   "right": " Daeiana, FO FO-2024-015519\n\nInternată: "
+  },
+  {
+   "doc_id": "val-00254",
+   "kind": "boundary",
+   "gold_label": "PERSON_PATIENT",
+   "pred_label": "PERSON_PATIENT",
+   "leaked": false,
+   "left": "Eternare - Florea ",
+   "span": "Daeiana",
+   "right": ", FO FO-2024-015519\n\nInternată: 30 septe"
+  },
+  {
+   "doc_id": "val-00255",
+   "kind": "spurious",
+   "gold_label": null,
+   "pred_label": "FACILITY",
+   "leaked": false,
+   "left": "an de Urgență Campia Turzii - Serviciul ",
+   "span": "de Anatomie Patologică",
+   "right": "\n\nNume: Lascăr Nistor     Data nașterii:"
+  },
+  {
+   "doc_id": "val-00256",
+   "kind": "boundary",
+   "gold_label": "PERSON_STAFF",
+   "pred_label": "PERSON_STAFF",
+   "leaked": false,
+   "left": " 60 | CNP: 2650621135831\nTrimis de: Dr. ",
+   "span": "NIŢĂ Caius",
+   "right": "\n\nAnamneză: palpitaţii şi dispnee de efo"
+  },
+  {
+   "doc_id": "val-00257",
+   "kind": "boundary",
+   "gold_label": "PERSON_PATIENT",
+   "pred_label": "PERSON_PATIENT",
+   "leaked": false,
+   "left": "Externare - ",
+   "span": "Gheorghiu",
+   "right": " ulia, FO P2328122\n\nnternată: 3.03.2025."
+  },
+  {
+   "doc_id": "val-00257",
+   "kind": "boundary",
+   "gold_label": "PERSON_PATIENT",
+   "pred_label": "PERSON_PATIENT",
+   "leaked": false,
+   "left": "Externare - Gheorghiu ",
+   "span": "ulia",
+   "right": ", FO P2328122\n\nnternată: 3.03.2025. Exte"
+  },
+  {
+   "doc_id": "val-00258",
+   "kind": "boundary",
+   "gold_label": "FACILITY",
+   "pred_label": "FACILITY",
+   "leaked": false,
+   "left": "XAMEN HISTOPATOLOGIC Nr. FO-2023-242947\n",
+   "span": "Spitalul de Boli Infecțioase Popesti-Leordeni",
+   "right": " - Serviciul de Anatomie Patologică\n\nNum"
+  },
+  {
+   "doc_id": "val-00260",
+   "kind": "boundary",
+   "gold_label": "PERSON_PATIENT",
+   "pred_label": "PERSON_PATIENT",
+   "leaked": false,
+   "left": "Externare - ",
+   "span": "Popescu",
+   "right": " Bebe, FO 488564\n\nInternat: 19/02/2023. "
+  },
+  {
+   "doc_id": "val-00260",
+   "kind": "boundary",
+   "gold_label": "PERSON_PATIENT",
+   "pred_label": "PERSON_PATIENT",
+   "leaked": false,
+   "left": "Externare - Popescu ",
+   "span": "Bebe",
+   "right": ", FO 488564\n\nInternat: 19/02/2023. Exter"
+  },
+  {
+   "doc_id": "val-00261",
+   "kind": "boundary",
+   "gold_label": "FACILITY",
+   "pred_label": "FACILITY",
+   "leaked": false,
+   "left": "DE EXAMEN HISTOPATOLOGIC Nr. 82978/2024\n",
+   "span": "Centrul Medical Popa Med",
+   "right": " - Serviciul de Anatomie Patologică\n\nNum"
+  },
+  {
+   "doc_id": "val-00263",
+   "kind": "boundary",
+   "gold_label": "PERSON_PATIENT",
+   "pred_label": "PERSON_PATIENT",
+   "leaked": false,
+   "left": "Externare - ",
+   "span": "Nistor",
+   "right": " Olimpian, FO 14171\n\nInternat: 15.05.202"
+  },
+  {
+   "doc_id": "val-00263",
+   "kind": "boundary",
+   "gold_label": "PERSON_PATIENT",
+   "pred_label": "PERSON_PATIENT",
+   "leaked": false,
+   "left": "Externare - Nistor ",
+   "span": "Olimpian",
+   "right": ", FO 14171\n\nInternat: 15.05.2024. Extern"
+  },
+  {
+   "doc_id": "val-00264",
+   "kind": "spurious",
+   "gold_label": null,
+   "pred_label": "FACILITY",
+   "leaked": false,
+   "left": "\nSpitalul de Boli Infecțioase Radauti - ",
+   "span": "Serviciul de Anatomie Patologică",
+   "right": "\n\nNume: Mitică Ioniță     Data nașterii:"
+  },
+  {
+   "doc_id": "val-00266",
+   "kind": "boundary",
+   "gold_label": "PERSON_PATIENT",
+   "pred_label": "PERSON_PATIENT",
+   "leaked": false,
+   "left": "Externare - ",
+   "span": "Preda",
+   "right": " Bogdana, FO FO-2026-373235\n\nInternata: "
+  },
+  {
+   "doc_id": "val-00266",
+   "kind": "boundary",
+   "gold_label": "PERSON_PATIENT",
+   "pred_label": "PERSON_PATIENT",
+   "leaked": false,
+   "left": "Externare - Preda ",
+   "span": "Bogdana",
+   "right": ", FO FO-2026-373235\n\nInternata: 04.01.20"
+  },
+  {
+   "doc_id": "val-00267",
+   "kind": "boundary",
+   "gold_label": "FACILITY",
+   "pred_label": "FACILITY",
+   "leaked": false,
+   "left": "N DE EXAMEN HISTOPATOLOGIC Nr. P4073506\n",
+   "span": "Clinica Medicală Nistor",
+   "right": " - Serviciul de Anatomie Patologică\n\nNum"
+  },
+  {
+   "doc_id": "val-00269",
+   "kind": "boundary",
+   "gold_label": "PERSON_PATIENT",
+   "pred_label": "PERSON_PATIENT",
+   "leaked": false,
+   "left": "Externare - ",
+   "span": "Mocanu",
+   "right": " Cleopatra, FO 586274\n\nInternată: 2025-0"
+  },
+  {
+   "doc_id": "val-00269",
+   "kind": "boundary",
+   "gold_label": "PERSON_PATIENT",
+   "pred_label": "PERSON_PATIENT",
+   "leaked": false,
+   "left": "Externare - Mocanu ",
+   "span": "Cleopatra",
+   "right": ", FO 586274\n\nInternată: 2025-08-20. Exte"
+  },
+  {
+   "doc_id": "val-00270",
+   "kind": "boundary",
+   "gold_label": "FACILITY",
+   "pred_label": "FACILITY",
+   "leaked": false,
+   "left": "ETIN DE EXAMN HISTOPATOOGIC N. P6851863\n",
+   "span": "Sptalul Clinic Judeţean de Urgenţă Moldova Veche",
+   "right": " - Serviciul de Anatomie Patologică\n\nNum"
+  },
+  {
+   "doc_id": "val-00272",
+   "kind": "boundary",
+   "gold_label": "PERSON_PATIENT",
+   "pred_label": "PERSON_PATIENT",
+   "leaked": false,
+   "left": "Externare - ",
+   "span": "Diaconescu",
+   "right": " Iridenta, FO 60304/2024\n\nIntenată: 1 fe"
+  },
+  {
+   "doc_id": "val-00272",
+   "kind": "boundary",
+   "gold_label": "PERSON_PATIENT",
+   "pred_label": "PERSON_PATIENT",
+   "leaked": false,
+   "left": "Externare - Diaconescu ",
+   "span": "Iridenta",
+   "right": ", FO 60304/2024\n\nIntenată: 1 februaie 20"
+  },
+  {
+   "doc_id": "val-00273",
+   "kind": "boundary",
+   "gold_label": "FACILITY",
+   "pred_label": "FACILITY",
+   "leaked": false,
+   "left": "EXAMEN HISTOPATOLOGIC Nr. FO-2026-99161\n",
+   "span": "Spitalul Orasenesc Constonta",
+   "right": " - Serviciul de Anatomie atologica\n\nNvme"
+  },
+  {
+   "doc_id": "val-00275",
+   "kind": "boundary",
+   "gold_label": "PERSON_PATIENT",
+   "pred_label": "PERSON_PATIENT",
+   "leaked": false,
+   "left": "Externare - ",
+   "span": "Mocanu",
+   "right": " Nelu, FO FO-2025-702358\n\nInternat: 29/0"
+  },
+  {
+   "doc_id": "val-00275",
+   "kind": "boundary",
+   "gold_label": "PERSON_PATIENT",
+   "pred_label": "PERSON_PATIENT",
+   "leaked": false,
+   "left": "Externare - Mocanu ",
+   "span": "Nelu",
+   "right": ", FO FO-2025-702358\n\nInternat: 29/04/202"
+  },
+  {
+   "doc_id": "val-00276",
+   "kind": "boundary",
+   "gold_label": "FACILITY",
+   "pred_label": "FACILITY",
+   "leaked": false,
+   "left": "XAMEN HISTOPATOLOGIC Nr. FO-2024-173666\n",
+   "span": "Spitalul Clinic Județean de Urgență Sebes",
+   "right": " - Serviciul de Anatomie Patologică\n\nNum"
+  },
+  {
+   "doc_id": "val-00277",
+   "kind": "boundary",
+   "gold_label": "PERSON_STAFF",
+   "pred_label": "PERSON_STAFF",
+   "leaked": false,
+   "left": " 86 | CNP: 2371114323814\nTrimis de: Dr. ",
+   "span": "D. Nistor",
+   "right": "\n\nAnamneză: palpitații și dispnee de efo"
+  },
+  {
+   "doc_id": "val-00278",
+   "kind": "boundary",
+   "gold_label": "PERSON_PATIENT",
+   "pred_label": "PERSON_PATIENT",
+   "leaked": false,
+   "left": "Externare - ",
+   "span": "Oprea",
+   "right": " Ciprian, FO 52145/2024\n\nInternat: 19 se"
+  },
+  {
+   "doc_id": "val-00278",
+   "kind": "boundary",
+   "gold_label": "PERSON_PATIENT",
+   "pred_label": "PERSON_PATIENT",
+   "leaked": false,
+   "left": "Externare - Oprea ",
+   "span": "Ciprian",
+   "right": ", FO 52145/2024\n\nInternat: 19 septembrie"
+  },
+  {
+   "doc_id": "val-00279",
+   "kind": "boundary",
+   "gold_label": "FACILITY",
+   "pred_label": "FACILITY",
+   "leaked": false,
+   "left": "N DE EXAMEN HISTOPATOLOGIC Nr. P3730054\n",
+   "span": "Institutul de Cardiologie Buzau",
+   "right": " - Serviciul de Anatomie Patologica\n\nNum"
+  },
+  {
+   "doc_id": "val-00281",
+   "kind": "boundary",
+   "gold_label": "PERSON_PATIENT",
+   "pred_label": "PERSON_PATIENT",
+   "leaked": false,
+   "left": "Externare - ",
+   "span": "Ene",
+   "right": " Sava, FO 89350/2025\n\nInternat: 2025-05-"
+  },
+  {
+   "doc_id": "val-00281",
+   "kind": "boundary",
+   "gold_label": "PERSON_PATIENT",
+   "pred_label": "PERSON_PATIENT",
+   "leaked": false,
+   "left": "Externare - Ene ",
+   "span": "Sava",
+   "right": ", FO 89350/2025\n\nInternat: 2025-05-08. E"
+  },
+  {
+   "doc_id": "val-00282",
+   "kind": "boundary",
+   "gold_label": "FACILITY",
+   "pred_label": "FACILITY",
+   "leaked": false,
+   "left": "TIN DE EXAMEN HISTOPATOLOGIC Nr. 270179\n",
+   "span": "Centrul Medical Dobre Med",
+   "right": " - Serviciul de Anatomie Patologică\n\nNum"
+  },
+  {
+   "doc_id": "val-00283",
+   "kind": "boundary",
+   "gold_label": "PERSON_STAFF",
+   "pred_label": "PERSON_STAFF",
+   "leaked": false,
+   "left": " 72 | CNP: 1521124169263\nTRIMIS DE: DR. ",
+   "span": "CONSTANTINA AANEI",
+   "right": "\n\nANAMNEZĂ: PALPITAȚII ȘI DISPNEE DE EFO"
+  },
+  {
+   "doc_id": "val-00284",
+   "kind": "boundary",
+   "gold_label": "PERSON_PATIENT",
+   "pred_label": "PERSON_PATIENT",
+   "leaked": false,
+   "left": "Externare - ",
+   "span": "Pușcașu",
+   "right": " Alexandru, FO P4953162\n\nInternat: 21/04"
+  },
+  {
+   "doc_id": "val-00284",
+   "kind": "boundary",
+   "gold_label": "PERSON_PATIENT",
+   "pred_label": "PERSON_PATIENT",
+   "leaked": false,
+   "left": "Externare - Pușcașu ",
+   "span": "Alexandru",
+   "right": ", FO P4953162\n\nInternat: 21/04/2026. Ext"
+  },
+  {
+   "doc_id": "val-00285",
+   "kind": "boundary",
+   "gold_label": "FACILITY",
+   "pred_label": "FACILITY",
+   "leaked": false,
+   "left": "ETIN DE EXAMEN HISTOPATOLOGIC Nr. 52408\n",
+   "span": "Centrul Medical Toma Med",
+   "right": " - Serviciul de Anatomie Patologică\n\nNum"
+  },
+  {
+   "doc_id": "val-00287",
+   "kind": "boundary",
+   "gold_label": "PERSON_PATIENT",
+   "pred_label": "PERSON_PATIENT",
+   "leaked": false,
+   "left": "Externare - ",
+   "span": "Popescu",
+   "right": " Octav, FO FO-2023-648817\n\nInternat: 202"
+  },
+  {
+   "doc_id": "val-00287",
+   "kind": "boundary",
+   "gold_label": "PERSON_PATIENT",
+   "pred_label": "PERSON_PATIENT",
+   "leaked": false,
+   "left": "Externare - Popescu ",
+   "span": "Octav",
+   "right": ", FO FO-2023-648817\n\nInternat: 2023-03-0"
+  },
+  {
+   "doc_id": "val-00288",
+   "kind": "spurious",
+   "gold_label": null,
+   "pred_label": "FACILITY",
+   "leaked": false,
+   "left": "l Valea Caselor (Dragasani) - Serviciul ",
+   "span": "de Anatomie Patologica",
+   "right": "\n\nNume: Dana Toma     Data nasterii: 24/"
+  },
+  {
+   "doc_id": "val-00290",
+   "kind": "boundary",
+   "gold_label": "PERSON_PATIENT",
+   "pred_label": "PERSON_PATIENT",
+   "leaked": false,
+   "left": "Externare - ",
+   "span": "Stan",
+   "right": " Angela, FO 69307/2023\n\nInternata: 21/11"
+  },
+  {
+   "doc_id": "val-00290",
+   "kind": "boundary",
+   "gold_label": "PERSON_PATIENT",
+   "pred_label": "PERSON_PATIENT",
+   "leaked": false,
+   "left": "Externare - Stan ",
+   "span": "Angela",
+   "right": ", FO 69307/2023\n\nInternata: 21/11/2023. "
+  },
+  {
+   "doc_id": "val-00291",
+   "kind": "boundary",
+   "gold_label": "FACILITY",
+   "pred_label": "FACILITY",
+   "leaked": false,
+   "left": "XAMEN HISTOPATOLOGIC Nr. FO-2023-014345\n",
+   "span": "Spitalul Orășenesc Babeni",
+   "right": " - Serviciul de Anatomie Patologică\n\nNum"
+  },
+  {
+   "doc_id": "val-00292",
+   "kind": "boundary",
+   "gold_label": "PERSON_STAFF",
+   "pred_label": "PERSON_STAFF",
+   "leaked": false,
+   "left": "4 | CNP : 1700915157221\nT rimis de: Dr. ",
+   "span": "CRISTEA Steliana",
+   "right": "\n\nAnam neză: palpitații și dispnee de ef"
+  },
+  {
+   "doc_id": "val-00293",
+   "kind": "boundary",
+   "gold_label": "PERSON_PATIENT",
+   "pred_label": "PERSON_PATIENT",
+   "leaked": false,
+   "left": "Exernare - ",
+   "span": "Albu",
+   "right": " Fioria, FO FO-2024-780306\n\nInternata: 1"
+  },
+  {
+   "doc_id": "val-00293",
+   "kind": "boundary",
+   "gold_label": "PERSON_PATIENT",
+   "pred_label": "PERSON_PATIENT",
+   "leaked": false,
+   "left": "Exernare - Albu ",
+   "span": "Fioria",
+   "right": ", FO FO-2024-780306\n\nInternata: 17/04/2O"
+  },
+  {
+   "doc_id": "val-00294",
+   "kind": "boundary",
+   "gold_label": "FACILITY",
+   "pred_label": "FACILITY",
+   "leaked": false,
+   "left": "TIN DE EXAMEN HISTOPATOLOGIC Nr. 791573\n",
+   "span": "Centrul Medical Aanei Med",
+   "right": " - Serviciul de Anatomie Patologică\n\nNum"
+  },
+  {
+   "doc_id": "val-00295",
+   "kind": "boundary",
+   "gold_label": "PERSON_STAFF",
+   "pred_label": "PERSON_STAFF",
+   "leaked": false,
+   "left": ": 17 | CNP: 505120104784 Trimis de: Dr. ",
+   "span": "Bebe Pop",
+   "right": "\n\nAnamne ză: palpltații și dlspnee de ef"
+  },
+  {
+   "doc_id": "val-00296",
+   "kind": "boundary",
+   "gold_label": "PERSON_PATIENT",
+   "pred_label": "PERSON_PATIENT",
+   "leaked": false,
+   "left": "Externarc - ",
+   "span": "lorea",
+   "right": " Claudia, FO P9760007\n\nInternata: 02/02/"
+  },
+  {
+   "doc_id": "val-00296",
+   "kind": "boundary",
+   "gold_label": "PERSON_PATIENT",
+   "pred_label": "PERSON_PATIENT",
+   "leaked": false,
+   "left": "Externarc - lorea ",
+   "span": "Claudia",
+   "right": ", FO P9760007\n\nInternata: 02/02/2024. Ex"
+  },
+  {
+   "doc_id": "val-00297",
+   "kind": "boundary",
+   "gold_label": "FACILITY",
+   "pred_label": "FACILITY",
+   "leaked": false,
+   "left": "TIN DE EXAMEN HISTOPATOLOGIC Nr. 194648\n",
+   "span": "Cabinetul Medical Individual Dr. Barbu",
+   "right": " - Serviciul de Anatomie Patologică\n\nNum"
+  },
+  {
+   "doc_id": "val-00299",
+   "kind": "boundary",
+   "gold_label": "PERSON_PATIENT",
+   "pred_label": "PERSON_PATIENT",
+   "leaked": false,
+   "left": "Externare - ",
+   "span": "Marin",
+   "right": " Sandu, FO 8808/2026\n\nInternat: 07/08/20"
+  },
+  {
+   "doc_id": "val-00299",
+   "kind": "boundary",
+   "gold_label": "PERSON_PATIENT",
+   "pred_label": "PERSON_PATIENT",
+   "leaked": false,
+   "left": "Externare - Marin ",
+   "span": "Sandu",
+   "right": ", FO 8808/2026\n\nInternat: 07/08/2026. Ex"
+  },
+  {
+   "doc_id": "val-00300",
+   "kind": "boundary",
+   "gold_label": "FACILITY",
+   "pred_label": "FACILITY",
+   "leaked": false,
+   "left": "DE EXAMEN HISTOPATOLOGIC Nr. 22695/2025\n",
+   "span": "Spitalul Orășenesc Slobozia",
+   "right": " - Serviciul de Anatomie Patologică\n\nNum"
+  },
+  {
+   "doc_id": "val-00302",
+   "kind": "boundary",
+   "gold_label": "PERSON_PATIENT",
+   "pred_label": "PERSON_PATIENT",
+   "leaked": false,
+   "left": "Externare - ",
+   "span": "Niță",
+   "right": " Voicu, FO 732505\n\nInternat: 25 decembri"
+  },
+  {
+   "doc_id": "val-00302",
+   "kind": "boundary",
+   "gold_label": "PERSON_PATIENT",
+   "pred_label": "PERSON_PATIENT",
+   "leaked": false,
+   "left": "Externare - Niță ",
+   "span": "Voicu",
+   "right": ", FO 732505\n\nInternat: 25 decembrie 2023"
+  },
+  {
+   "doc_id": "val-00303",
+   "kind": "boundary",
+   "gold_label": "FACILITY",
+   "pred_label": "FACILITY",
+   "leaked": false,
+   "left": "N DE EXAMEN HISTOPATOLOGIC Nr. P4806351\n",
+   "span": "Institutul de Cardiologie Fundeni",
+   "right": " - Serviciul de Anatomie Patologică\n\nNum"
+  },
+  {
+   "doc_id": "val-00305",
+   "kind": "boundary",
+   "gold_label": "PERSON_PATIENT",
+   "pred_label": "PERSON_PATIENT",
+   "leaked": false,
+   "left": "Externare - ",
+   "span": "Dinu",
+   "right": " Alis, FO 40744/2023\n\nInternată: 23.11.2"
+  },
+  {
+   "doc_id": "val-00305",
+   "kind": "boundary",
+   "gold_label": "PERSON_PATIENT",
+   "pred_label": "PERSON_PATIENT",
+   "leaked": false,
+   "left": "Externare - Dinu ",
+   "span": "Alis",
+   "right": ", FO 40744/2023\n\nInternată: 23.11.2023. "
+  },
+  {
+   "doc_id": "val-00306",
+   "kind": "boundary",
+   "gold_label": "FACILITY",
+   "pred_label": "FACILITY",
+   "leaked": false,
+   "left": "XAMEN HISTOPATOLOGIC Nr. FO-2026-727141\n",
+   "span": "Clinica Medicală Voinea",
+   "right": " - Serviciul de Anatomie Patologică\n\nNum"
+  },
+  {
+   "doc_id": "val-00308",
+   "kind": "boundary",
+   "gold_label": "PERSON_PATIENT",
+   "pred_label": "PERSON_PATIENT",
+   "leaked": false,
+   "left": "Externare - ",
+   "span": "Popescu",
+   "right": " Damian, FO FO-2023-537685\n\nInternat: 20"
+  },
+  {
+   "doc_id": "val-00308",
+   "kind": "boundary",
+   "gold_label": "PERSON_PATIENT",
+   "pred_label": "PERSON_PATIENT",
+   "leaked": false,
+   "left": "Externare - Popescu ",
+   "span": "Damian",
+   "right": ", FO FO-2023-537685\n\nInternat: 2023-01-0"
+  },
+  {
+   "doc_id": "val-00309",
+   "kind": "boundary",
+   "gold_label": "FACILITY",
+   "pred_label": "FACILITY",
+   "leaked": false,
+   "left": "XAMEN HISTOPATOLOGIC Nr. FO-2023-474307\n",
+   "span": "Policlinica Dej",
+   "right": " - Serviciul de Anatomie Patologică\n\nNum"
+  },
+  {
+   "doc_id": "val-00311",
+   "kind": "boundary",
+   "gold_label": "PERSON_PATIENT",
+   "pred_label": "PERSON_PATIENT",
+   "leaked": false,
+   "left": "xternare - ",
+   "span": "Stan",
+   "right": " Ilarion, FO 593277\n\nInternat: 15.07.026"
+  },
+  {
+   "doc_id": "val-00311",
+   "kind": "boundary",
+   "gold_label": "PERSON_PATIENT",
+   "pred_label": "PERSON_PATIENT",
+   "leaked": false,
+   "left": "xternare - Stan ",
+   "span": "Ilarion",
+   "right": ", FO 593277\n\nInternat: 15.07.026. Exerna"
+  },
+  {
+   "doc_id": "val-00312",
+   "kind": "boundary",
+   "gold_label": "FACILITY",
+   "pred_label": "FACILITY",
+   "leaked": false,
+   "left": "N DE EXAMEN HISTOPATOLOGIC Nr. P9367627\n",
+   "span": "Spitalul Clinic Județean de Urgență Borcea",
+   "right": " - Serviciul de Anatomie Patologică\n\nNum"
+  },
+  {
+   "doc_id": "val-00314",
+   "kind": "boundary",
+   "gold_label": "PERSON_PATIENT",
+   "pred_label": "PERSON_PATIENT",
+   "leaked": false,
+   "left": "Externare - ",
+   "span": "Tudor",
+   "right": " Ludovic, FO P4123746\n\nInternat: 06.08.2"
+  },
+  {
+   "doc_id": "val-00314",
+   "kind": "boundary",
+   "gold_label": "PERSON_PATIENT",
+   "pred_label": "PERSON_PATIENT",
+   "leaked": false,
+   "left": "Externare - Tudor ",
+   "span": "Ludovic",
+   "right": ", FO P4123746\n\nInternat: 06.08.2025. Ext"
+  },
+  {
+   "doc_id": "val-00315",
+   "kind": "boundary",
+   "gold_label": "FACILITY",
+   "pred_label": "FACILITY",
+   "leaked": false,
+   "left": "TIN DE EXAMEN HISTOPATOLOGIC Nr. 665775\n",
+   "span": "Centrul Medical Nemeş Med",
+   "right": " - Serviciul de Anatomie Patologică\n\nNum"
+  },
+  {
+   "doc_id": "val-00317",
+   "kind": "boundary",
+   "gold_label": "PERSON_PATIENT",
+   "pred_label": "PERSON_PATIENT",
+   "leaked": false,
+   "left": "Externare - ",
+   "span": "Tabacu",
+   "right": " Valentina, FO FO-2023-088122\n\nInternată"
+  },
+  {
+   "doc_id": "val-00317",
+   "kind": "boundary",
+   "gold_label": "PERSON_PATIENT",
+   "pred_label": "PERSON_PATIENT",
+   "leaked": false,
+   "left": "Externare - Tabacu ",
+   "span": "Valentina",
+   "right": ", FO FO-2023-088122\n\nInternată: 2023-10-"
+  },
+  {
+   "doc_id": "val-00318",
+   "kind": "boundary",
+   "gold_label": "FACILITY",
+   "pred_label": "FACILITY",
+   "leaked": false,
+   "left": "XAMEN HISTOPATOLOGIC Nr. FO-2024-796718\n",
+   "span": "Policlinica Adjud",
+   "right": " - Serviciul de Anatomie Patologică\n\nNum"
+  },
+  {
+   "doc_id": "val-00320",
+   "kind": "boundary",
+   "gold_label": "PERSON_PATIENT",
+   "pred_label": "PERSON_PATIENT",
+   "leaked": false,
+   "left": "Externare - ",
+   "span": "Dinu",
+   "right": " Ruxandra, FO 86479/2026\n\nInternată: 13 "
+  },
+  {
+   "doc_id": "val-00320",
+   "kind": "boundary",
+   "gold_label": "PERSON_PATIENT",
+   "pred_label": "PERSON_PATIENT",
+   "leaked": false,
+   "left": "Externare - Dinu ",
+   "span": "Ruxandra",
+   "right": ", FO 86479/2026\n\nInternată: 13 ianuarie "
+  },
+  {
+   "doc_id": "val-00321",
+   "kind": "boundary",
+   "gold_label": "FACILITY",
+   "pred_label": "FACILITY",
+   "leaked": false,
+   "left": "EXAMEN HSTOPATOLOGIC Nr. FO-2025-619598\n",
+   "span": "Spitalul Municipal Negresti",
+   "right": " - 5erviciu1 de Anatomie Patologică \nNvr"
+  },
+  {
+   "doc_id": "val-00322",
+   "kind": "boundary",
+   "gold_label": "PERSON_STAFF",
+   "pred_label": "PERSON_STAFF",
+   "leaked": false,
+   "left": " 36 | CNP: 1890707042450\nTrimis de: Dr. ",
+   "span": "Lili Ababei",
+   "right": "\n\nAnamneză: palpitații și dispnee de efo"
+  },
+  {
+   "doc_id": "val-00323",
+   "kind": "boundary",
+   "gold_label": "PERSON_PATIENT",
+   "pred_label": "PERSON_PATIENT",
+   "leaked": false,
+   "left": "Externare - ",
+   "span": "Gheorghiu",
+   "right": " Sergiu, FO FO-2025-171543\n\nInternat: 20"
+  },
+  {
+   "doc_id": "val-00323",
+   "kind": "boundary",
+   "gold_label": "PERSON_PATIENT",
+   "pred_label": "PERSON_PATIENT",
+   "leaked": false,
+   "left": "Externare - Gheorghiu ",
+   "span": "Sergiu",
+   "right": ", FO FO-2025-171543\n\nInternat: 2025-05-2"
+  },
+  {
+   "doc_id": "val-00323",
+   "kind": "spurious",
+   "gold_label": null,
+   "pred_label": "ADDRESS",
+   "leaked": false,
+   "left": "orz-Bai.\nContact pacient: (0794) 940 927",
+   "span": ",",
+   "right": " Aleea Oprea, loc. Breaza de Sus.\nAsigur"
+  },
+  {
+   "doc_id": "val-00324",
+   "kind": "boundary",
+   "gold_label": "FACILITY",
+   "pred_label": "FACILITY",
+   "leaked": false,
+   "left": "XAMEN HISTOPATOLOGIC Nr. FO-2023-994532\n",
+   "span": "Spitalul Clinic Județean de Urgență Bals",
+   "right": " - Serviciul de Anatomie Patologică\n\nNum"
+  },
+  {
+   "doc_id": "val-00325",
+   "kind": "boundary",
+   "gold_label": "PERSON_STAFF",
+   "pred_label": "PERSON_STAFF",
+   "leaked": false,
+   "left": " 47 | CNP: 1780409035635\nTrimis de: Dr. ",
+   "span": "Coralia Dinu",
+   "right": "\n\nAnamneză: palpitaţii şi dispnee de efo"
+  },
+  {
+   "doc_id": "val-00326",
+   "kind": "boundary",
+   "gold_label": "PERSON_PATIENT",
+   "pred_label": "PERSON_PATIENT",
+   "leaked": false,
+   "left": "Externare - ",
+   "span": "Albu",
+   "right": " Olimpia, FO 529968\n\nInternata: 21.02.20"
+  },
+  {
+   "doc_id": "val-00326",
+   "kind": "boundary",
+   "gold_label": "PERSON_PATIENT",
+   "pred_label": "PERSON_PATIENT",
+   "leaked": false,
+   "left": "Externare - Albu ",
+   "span": "Olimpia",
+   "right": ", FO 529968\n\nInternata: 21.02.2024. Exte"
+  },
+  {
+   "doc_id": "val-00327",
+   "kind": "boundary",
+   "gold_label": "FACILITY",
+   "pred_label": "FACILITY",
+   "leaked": false,
+   "left": "DE EXAMEN HISTOPATOLOGIC Nr. 76376/2023\n",
+   "span": "Spitalul Orăşenesc Bals",
+   "right": " - Serviciul de Anatomie Patologică\n\nNum"
+  },
+  {
+   "doc_id": "val-00329",
+   "kind": "boundary",
+   "gold_label": "PERSON_PATIENT",
+   "pred_label": "PERSON_PATIENT",
+   "leaked": false,
+   "left": "Externare - ",
+   "span": "Stan",
+   "right": " Liana, FO 87396/2024\n\nInternată: 03.07."
+  },
+  {
+   "doc_id": "val-00329",
+   "kind": "boundary",
+   "gold_label": "PERSON_PATIENT",
+   "pred_label": "PERSON_PATIENT",
+   "leaked": false,
+   "left": "Externare - Stan ",
+   "span": "Liana",
+   "right": ", FO 87396/2024\n\nInternată: 03.07.2024. "
+  },
+  {
+   "doc_id": "val-00330",
+   "kind": "boundary",
+   "gold_label": "FACILITY",
+   "pred_label": "FACILITY",
+   "leaked": false,
+   "left": "XAMEN HISTOPATOLOGIC NR. FO-2025-932196\n",
+   "span": "CLINICA MEDICALĂ DINU",
+   "right": " - SERVICIUL DE ANATOMIE PATOLOGICĂ\n\nNUM"
+  },
+  {
+   "doc_id": "val-00330",
+   "kind": "spurious",
+   "gold_label": null,
+   "pred_label": "FACILITY",
+   "leaked": false,
+   "left": "LINICA MEDICALĂ DINU - SERVICIUL DE ANAT",
+   "span": "OMIE",
+   "right": " PATOLOGICĂ\n\nNUME: LEONARD MAZILESCU    "
+  },
+  {
+   "doc_id": "val-00330",
+   "kind": "spurious",
+   "gold_label": null,
+   "pred_label": "PERSON_STAFF",
+   "leaked": false,
+   "left": "MALIGNITATE.\nDIAGNOSTIC HISTOPATOLOGIC: ",
+   "span": "ASPECT BENIGN",
+   "right": ".\n\nMEDIC ANATOMOPATOLOG: ARDELEAN ELIANA"
+  },
+  {
+   "doc_id": "val-00332",
+   "kind": "boundary",
+   "gold_label": "PERSON_PATIENT",
+   "pred_label": "PERSON_PATIENT",
+   "leaked": false,
+   "left": "Externare - ",
+   "span": "Tudor",
+   "right": " Aurel, FO 52553/2024\n\nInternat: 20.07.2"
+  },
+  {
+   "doc_id": "val-00332",
+   "kind": "boundary",
+   "gold_label": "PERSON_PATIENT",
+   "pred_label": "PERSON_PATIENT",
+   "leaked": false,
+   "left": "Externare - Tudor ",
+   "span": "Aurel",
+   "right": ", FO 52553/2024\n\nInternat: 20.07.2024. E"
+  },
+  {
+   "doc_id": "val-00333",
+   "kind": "boundary",
+   "gold_label": "FACILITY",
+   "pred_label": "FACILITY",
+   "leaked": false,
+   "left": "XAMEN HISTOPATOLOGIC Nr. FO-2023-638054\n",
+   "span": "Spitalul Municipal Barbulesti",
+   "right": " - Serviciul de Anatomie Patologică\n\nNum"
+  },
+  {
+   "doc_id": "val-00335",
+   "kind": "boundary",
+   "gold_label": "PERSON_PATIENT",
+   "pred_label": "PERSON_PATIENT",
+   "leaked": false,
+   "left": "Externare - ",
+   "span": "Eftimie",
+   "right": " Angel, FO 656112\n\nInternat: 21 martie 2"
+  },
+  {
+   "doc_id": "val-00335",
+   "kind": "boundary",
+   "gold_label": "PERSON_PATIENT",
+   "pred_label": "PERSON_PATIENT",
+   "leaked": false,
+   "left": "Externare - Eftimie ",
+   "span": "Angel",
+   "right": ", FO 656112\n\nInternat: 21 martie 2026. E"
+  },
+  {
+   "doc_id": "val-00336",
+   "kind": "boundary",
+   "gold_label": "FACILITY",
+   "pred_label": "FACILITY",
+   "leaked": false,
+   "left": "N DE EXAMEN HISTOPATOLOGIC NR. P5064590\n",
+   "span": "CABINETUL MEDICAL INDIVIDUAL DR. GHEORGHIU",
+   "right": " - SERVICIUL DE ANATOMIE PATOLOGICĂ\n\nNUM"
+  },
+  {
+   "doc_id": "val-00336",
+   "kind": "spurious",
+   "gold_label": null,
+   "pred_label": "PERSON_STAFF",
+   "leaked": false,
+   "left": "MALIGNITATE.\nDIAGNOSTIC HISTOPATOLOGIC: ",
+   "span": "ASPECT BENIGN",
+   "right": ".\n\nMEDIC ANATOMOPATOLOG: DACIANA ALBU\n"
+  },
+  {
+   "doc_id": "val-00338",
+   "kind": "boundary",
+   "gold_label": "PERSON_PATIENT",
+   "pred_label": "PERSON_PATIENT",
+   "leaked": false,
+   "left": "Externare - ",
+   "span": "Dumitrescu",
+   "right": " Cezar, FO 284406\n\nInternat: 15/02/2024."
+  },
+  {
+   "doc_id": "val-00338",
+   "kind": "boundary",
+   "gold_label": "PERSON_PATIENT",
+   "pred_label": "PERSON_PATIENT",
+   "leaked": false,
+   "left": "Externare - Dumitrescu ",
+   "span": "Cezar",
+   "right": ", FO 284406\n\nInternat: 15/02/2024. Exter"
+  },
+  {
+   "doc_id": "val-00339",
+   "kind": "boundary",
+   "gold_label": "FACILITY",
+   "pred_label": "FACILITY",
+   "leaked": false,
+   "left": "TIN DE EXAMEN HISTOPATOLOGIC Nr. 962233\n",
+   "span": "Policlinica Targu Mures",
+   "right": " - Serviciul de Anatomie Patologică\n\nNum"
+  },
+  {
+   "doc_id": "val-00340",
+   "kind": "boundary",
+   "gold_label": "PERSON_STAFF",
+   "pred_label": "PERSON_STAFF",
+   "leaked": false,
+   "left": " 85 | CNP: 2371106229343\nTrimis de: Dr. ",
+   "span": "Doru Tudor",
+   "right": "\n\nAnamneză: palpitații și dispnee de efo"
+  },
+  {
+   "doc_id": "val-00341",
+   "kind": "boundary",
+   "gold_label": "PERSON_PATIENT",
+   "pred_label": "PERSON_PATIENT",
+   "leaked": false,
+   "left": "Externare - ",
+   "span": "Ionescu",
+   "right": " Horia, FO 60963/2026\n\nInernat: 6 febrvo"
+  },
+  {
+   "doc_id": "val-00341",
+   "kind": "boundary",
+   "gold_label": "PERSON_PATIENT",
+   "pred_label": "PERSON_PATIENT",
+   "leaked": false,
+   "left": "Externare - Ionescu ",
+   "span": "Horia",
+   "right": ", FO 60963/2026\n\nInernat: 6 febrvorie 20"
+  },
+  {
+   "doc_id": "val-00342",
+   "kind": "boundary",
+   "gold_label": "FACILITY",
+   "pred_label": "FACILITY",
+   "leaked": false,
+   "left": "DE EXAMEN HISTOPATOLOGIC Nr. 28143/2026\n",
+   "span": "Spitalul de Boli Infecțioase Sannicolau Mare",
+   "right": " - Serviciul de Anatomie Patologică\n\nNum"
+  },
+  {
+   "doc_id": "val-00344",
+   "kind": "boundary",
+   "gold_label": "PERSON_PATIENT",
+   "pred_label": "PERSON_PATIENT",
+   "leaked": false,
+   "left": "Externare - ",
+   "span": "Stoica",
+   "right": " Petrișor, FO P0612281\n\nInternat: 12/02/"
+  },
+  {
+   "doc_id": "val-00344",
+   "kind": "boundary",
+   "gold_label": "PERSON_PATIENT",
+   "pred_label": "PERSON_PATIENT",
+   "leaked": false,
+   "left": "Externare - Stoica ",
+   "span": "Petrișor",
+   "right": ", FO P0612281\n\nInternat: 12/02/2025. Ext"
+  },
+  {
+   "doc_id": "val-00345",
+   "kind": "boundary",
+   "gold_label": "FACILITY",
+   "pred_label": "FACILITY",
+   "leaked": false,
+   "left": "DE EXAMEN HISTOPATOLOGIC Nr. 39717/2025\n",
+   "span": "Spitolul de Boli Infecțioasc Pechea",
+   "right": " - Seviciul de Anatomie Potologică\n\nNume"
+  },
+  {
+   "doc_id": "val-00347",
+   "kind": "boundary",
+   "gold_label": "PERSON_PATIENT",
+   "pred_label": "PERSON_PATIENT",
+   "leaked": false,
+   "left": "Externare - ",
+   "span": "Niță",
+   "right": " Gherghina, FO 1204/2025\n\nInternată: 202"
+  },
+  {
+   "doc_id": "val-00347",
+   "kind": "boundary",
+   "gold_label": "PERSON_PATIENT",
+   "pred_label": "PERSON_PATIENT",
+   "leaked": false,
+   "left": "Externare - Niță ",
+   "span": "Gherghina",
+   "right": ", FO 1204/2025\n\nInternată: 2025-05-02. E"
+  },
+  {
+   "doc_id": "val-00348",
+   "kind": "boundary",
+   "gold_label": "FACILITY",
+   "pred_label": "FACILITY",
+   "leaked": false,
+   "left": "TIN DE EXAMEN HISTOPATOLOGIC Nr. 398173\n",
+   "span": "Laboratorul Dobre Lab",
+   "right": " - Serviciul de Anatomie Patologică\n\nNum"
+  },
+  {
+   "doc_id": "val-00350",
+   "kind": "boundary",
+   "gold_label": "PERSON_PATIENT",
+   "pred_label": "PERSON_PATIENT",
+   "leaked": false,
+   "left": "Externare - ",
+   "span": "Stan",
+   "right": " Daciana, FO 960006\n\nInternata: 01.09.20"
+  },
+  {
+   "doc_id": "val-00350",
+   "kind": "boundary",
+   "gold_label": "PERSON_PATIENT",
+   "pred_label": "PERSON_PATIENT",
+   "leaked": false,
+   "left": "Externare - Stan ",
+   "span": "Daciana",
+   "right": ", FO 960006\n\nInternata: 01.09.2025. Exte"
+  },
+  {
+   "doc_id": "val-00351",
+   "kind": "boundary",
+   "gold_label": "FACILITY",
+   "pred_label": "FACILITY",
+   "leaked": false,
+   "left": "EXAMEN HISTOPTOLOGIC Nr. FO-2024-688142 ",
+   "span": "Spitalul de Boli I nfecțioase Drobeta-Tunu Severin",
+   "right": " - Serviciu1 de Anatomie Patoloică\n\nNume"
+  },
+  {
+   "doc_id": "val-00353",
+   "kind": "boundary",
+   "gold_label": "PERSON_PATIENT",
+   "pred_label": "PERSON_PATIENT",
+   "leaked": false,
+   "left": "Externare - ",
+   "span": "Toma",
+   "right": " Crin, FO 100614\n\nInternat: 2025-02-07. "
+  },
+  {
+   "doc_id": "val-00353",
+   "kind": "boundary",
+   "gold_label": "PERSON_PATIENT",
+   "pred_label": "PERSON_PATIENT",
+   "leaked": false,
+   "left": "Externare - Toma ",
+   "span": "Crin",
+   "right": ", FO 100614\n\nInternat: 2025-02-07. Exter"
+  },
+  {
+   "doc_id": "val-00353",
+   "kind": "spurious",
+   "gold_label": null,
+   "pred_label": "ADDRESS",
+   "leaked": false,
+   "left": "ei Med.\nContact pacient: +40 210 132 495",
+   "span": ",",
+   "right": " Aleea Popa, loc. Sabaoani.\nAsigurat, ca"
+  },
+  {
+   "doc_id": "val-00354",
+   "kind": "boundary",
+   "gold_label": "FACILITY",
+   "pred_label": "FACILITY",
+   "leaked": false,
+   "left": "TIN DE EXAMEN HISTOPATOLOGIC Nr. 982434\n",
+   "span": "Spitalul Municipal Sebes",
+   "right": " - Serviciul de Anatomie Patologică\n\nNum"
+  },
+  {
+   "doc_id": "val-00356",
+   "kind": "boundary",
+   "gold_label": "PERSON_PATIENT",
+   "pred_label": "PERSON_PATIENT",
+   "leaked": false,
+   "left": "Externare - ",
+   "span": "Stan",
+   "right": " Dumitrana, FO 196309\n\nInternata: 4 augu"
+  },
+  {
+   "doc_id": "val-00356",
+   "kind": "boundary",
+   "gold_label": "PERSON_PATIENT",
+   "pred_label": "PERSON_PATIENT",
+   "leaked": false,
+   "left": "Externare - Stan ",
+   "span": "Dumitrana",
+   "right": ", FO 196309\n\nInternata: 4 august 2024. E"
+  },
+  {
+   "doc_id": "val-00357",
+   "kind": "boundary",
+   "gold_label": "FACILITY",
+   "pred_label": "FACILITY",
+   "leaked": false,
+   "left": "DE EXAMEN HISTOPATOLOGIC Nr. 11455/2024\n",
+   "span": "Spitalul de Boli Infectioase Insuratei",
+   "right": " - Serviciul de Anatomie Patologica\n\nNum"
+  },
+  {
+   "doc_id": "val-00359",
+   "kind": "boundary",
+   "gold_label": "PERSON_PATIENT",
+   "pred_label": "PERSON_PATIENT",
+   "leaked": false,
+   "left": "Externare - ",
+   "span": "Ababei",
+   "right": " Pompiliu, FO 89214/2025\n\nInternat: 2025"
+  },
+  {
+   "doc_id": "val-00359",
+   "kind": "boundary",
+   "gold_label": "PERSON_PATIENT",
+   "pred_label": "PERSON_PATIENT",
+   "leaked": false,
+   "left": "Externare - Ababei ",
+   "span": "Pompiliu",
+   "right": ", FO 89214/2025\n\nInternat: 2025-07-22. E"
+  },
+  {
+   "doc_id": "val-00360",
+   "kind": "boundary",
+   "gold_label": "FACILITY",
+   "pred_label": "FACILITY",
+   "leaked": false,
+   "left": "N DE EXAMEN HISTOPATOLOGIC Nr. P6200444\n",
+   "span": "Spitalul Clinic Judeţean de Urgenţă Simeria",
+   "right": " - Serviciul de Anatomie Patologică\n\nNum"
+  },
+  {
+   "doc_id": "val-00362",
+   "kind": "boundary",
+   "gold_label": "PERSON_PATIENT",
+   "pred_label": "PERSON_PATIENT",
+   "leaked": false,
+   "left": "Externare - ",
+   "span": "Diaconu",
+   "right": " Zamfir, FO 56284/2026\n\nInternat: 20.12."
+  },
+  {
+   "doc_id": "val-00362",
+   "kind": "boundary",
+   "gold_label": "PERSON_PATIENT",
+   "pred_label": "PERSON_PATIENT",
+   "leaked": false,
+   "left": "Externare - Diaconu ",
+   "span": "Zamfir",
+   "right": ", FO 56284/2026\n\nInternat: 20.12.2025. E"
+  },
+  {
+   "doc_id": "val-00363",
+   "kind": "boundary",
+   "gold_label": "FACILITY",
+   "pred_label": "FACILITY",
+   "leaked": false,
+   "left": "TIN DE EXAMEN HISTOPATOLOGIC Nr. 329467\n",
+   "span": "Institutul de Cardiologie Dragu-Brad",
+   "right": " - Serviciul de Anatomie Patologica\n\nNum"
+  },
+  {
+   "doc_id": "val-00365",
+   "kind": "boundary",
+   "gold_label": "PERSON_PATIENT",
+   "pred_label": "PERSON_PATIENT",
+   "leaked": false,
+   "left": "Externare - ",
+   "span": "Georgescu",
+   "right": " Iustin, FO FO-2024-950787\n\nInternat: 31"
+  },
+  {
+   "doc_id": "val-00365",
+   "kind": "boundary",
+   "gold_label": "PERSON_PATIENT",
+   "pred_label": "PERSON_PATIENT",
+   "leaked": false,
+   "left": "Externare - Georgescu ",
+   "span": "Iustin",
+   "right": ", FO FO-2024-950787\n\nInternat: 31.08.202"
+  },
+  {
+   "doc_id": "val-00366",
+   "kind": "boundary",
+   "gold_label": "FACILITY",
+   "pred_label": "FACILITY",
+   "leaked": false,
+   "left": "XAMEN HISTOPATOLOGIC Nr. FO-2024-004074\n",
+   "span": "Spitalul Orășenesc Topoloveni",
+   "right": " - Serviciul de Anatomie Patologică\n\nNum"
+  },
+  {
+   "doc_id": "val-00366",
+   "kind": "spurious",
+   "gold_label": null,
+   "pred_label": "FACILITY",
+   "leaked": false,
+   "left": "-004074\nSpitalul Orășenesc Topoloveni - ",
+   "span": "Serviciul de Anatomie Patologică",
+   "right": "\n\nNume: NEMEȘ Amanda     Data nașterii: "
+  },
+  {
+   "doc_id": "val-00368",
+   "kind": "boundary",
+   "gold_label": "PERSON_PATIENT",
+   "pred_label": "PERSON_PATIENT",
+   "leaked": false,
+   "left": "Externare - ",
+   "span": "Tabacu",
+   "right": " Ariana, FO P9913486\n\nInternata: 2024-08"
+  },
+  {
+   "doc_id": "val-00368",
+   "kind": "boundary",
+   "gold_label": "PERSON_PATIENT",
+   "pred_label": "PERSON_PATIENT",
+   "leaked": false,
+   "left": "Externare - Tabacu ",
+   "span": "Ariana",
+   "right": ", FO P9913486\n\nInternata: 2024-08-31. Ex"
+  },
+  {
+   "doc_id": "val-00369",
+   "kind": "boundary",
+   "gold_label": "FACILITY",
+   "pred_label": "FACILITY",
+   "leaked": false,
+   "left": "N DE EXAMEN HISTOPATOLOGIC Nr. P5071897\n",
+   "span": "Institutul de Cardiologie Videle",
+   "right": " - Serviciul de Anatomie Patologică\n\nNum"
+  },
+  {
+   "doc_id": "val-00370",
+   "kind": "boundary",
+   "gold_label": "PERSON_STAFF",
+   "pred_label": "PERSON_STAFF",
+   "leaked": false,
+   "left": " | CNP: 5 140912 10 8458\nTrimis de: Dr. ",
+   "span": "Irinel Marin",
+   "right": "\n\nAnamneză: palpitații și dispnee de efo"
+  },
+  {
+   "doc_id": "val-00371",
+   "kind": "boundary",
+   "gold_label": "PERSON_PATIENT",
+   "pred_label": "PERSON_PATIENT",
+   "leaked": false,
+   "left": "Externare - ",
+   "span": "Dochioiu",
+   "right": " Corvin, FO P5485773\n\nInternat: 07/02/20"
+  },
+  {
+   "doc_id": "val-00371",
+   "kind": "boundary",
+   "gold_label": "PERSON_PATIENT",
+   "pred_label": "PERSON_PATIENT",
+   "leaked": false,
+   "left": "Externare - Dochioiu ",
+   "span": "Corvin",
+   "right": ", FO P5485773\n\nInternat: 07/02/2024. Ext"
+  },
+  {
+   "doc_id": "val-00372",
+   "kind": "boundary",
+   "gold_label": "FACILITY",
+   "pred_label": "FACILITY",
+   "leaked": false,
+   "left": "TIN DE EXAMEN HISTOPATOLOGIC Nr. 541416\n",
+   "span": "Clinica Medicală Ionescu",
+   "right": " - Serviciul de Anatomie Patologică\n\nNum"
+  },
+  {
+   "doc_id": "val-00374",
+   "kind": "boundary",
+   "gold_label": "PERSON_PATIENT",
+   "pred_label": "PERSON_PATIENT",
+   "leaked": false,
+   "left": "Externare - ",
+   "span": "Tomescu",
+   "right": " Pamfil, FO 602462\n\nInternat: 10 decembr"
+  },
+  {
+   "doc_id": "val-00374",
+   "kind": "boundary",
+   "gold_label": "PERSON_PATIENT",
+   "pred_label": "PERSON_PATIENT",
+   "leaked": false,
+   "left": "Externare - Tomescu ",
+   "span": "Pamfil",
+   "right": ", FO 602462\n\nInternat: 10 decembrie 2022"
+  },
+  {
+   "doc_id": "val-00375",
+   "kind": "boundary",
+   "gold_label": "FACILITY",
+   "pred_label": "FACILITY",
+   "leaked": false,
+   "left": "N DE EXAMEN HISTOPATOLOGIC Nr. P4723288\n",
+   "span": "Clinica Medicală Stănescu",
+   "right": " - Serviciul de Anatomie Patologică\n\nNum"
+  },
+  {
+   "doc_id": "val-00377",
+   "kind": "boundary",
+   "gold_label": "PERSON_PATIENT",
+   "pred_label": "PERSON_PATIENT",
+   "leaked": false,
+   "left": "Externare - ",
+   "span": "Ionescu",
+   "right": " George, FO 21656/2026\n\nInternat: 07/08/"
+  },
+  {
+   "doc_id": "val-00377",
+   "kind": "boundary",
+   "gold_label": "PERSON_PATIENT",
+   "pred_label": "PERSON_PATIENT",
+   "leaked": false,
+   "left": "Externare - Ionescu ",
+   "span": "George",
+   "right": ", FO 21656/2026\n\nInternat: 07/08/2026. E"
+  },
+  {
+   "doc_id": "val-00378",
+   "kind": "boundary",
+   "gold_label": "FACILITY",
+   "pred_label": "FACILITY",
+   "leaked": false,
+   "left": "XAMEN HISTOPATOLOGIC Nr. FO-2023-566325\n",
+   "span": "Centrul Medical Florea Med",
+   "right": " - Serviciul de Anatomie Patologica\n\nNum"
+  },
+  {
+   "doc_id": "val-00379",
+   "kind": "boundary",
+   "gold_label": "PERSON_STAFF",
+   "pred_label": "PERSON_STAFF",
+   "leaked": false,
+   "left": ": 63 | CNP: 1590812282641\nTrimi de: Dr. ",
+   "span": "Ieremia Pop",
+   "right": "\n\nAnamrieză: palpitații și dispnee de ef"
+  },
+  {
+   "doc_id": "val-00380",
+   "kind": "boundary",
+   "gold_label": "PERSON_PATIENT",
+   "pred_label": "PERSON_PATIENT",
+   "leaked": false,
+   "left": "Externare - ",
+   "span": "Ioniță",
+   "right": " Petrică, FO 797143\n\nInternat: 13/02/202"
+  },
+  {
+   "doc_id": "val-00380",
+   "kind": "boundary",
+   "gold_label": "PERSON_PATIENT",
+   "pred_label": "PERSON_PATIENT",
+   "leaked": false,
+   "left": "Externare - Ioniță ",
+   "span": "Petrică",
+   "right": ", FO 797143\n\nInternat: 13/02/2024. Exter"
+  },
+  {
+   "doc_id": "val-00381",
+   "kind": "boundary",
+   "gold_label": "FACILITY",
+   "pred_label": "FACILITY",
+   "leaked": false,
+   "left": "TIN DE EXAMEN HISTOPATOLOGIC Nr. 890902\n",
+   "span": "Centrul Medical Tomescu Med",
+   "right": " - Serviciul de Anatomie Patologică\n\nNum"
+  },
+  {
+   "doc_id": "val-00383",
+   "kind": "boundary",
+   "gold_label": "PERSON_PATIENT",
+   "pred_label": "PERSON_PATIENT",
+   "leaked": false,
+   "left": "Externare - ",
+   "span": "Diaconescu",
+   "right": " Liviu, FO 61748/2026\n\nInternat: 31/03/2"
+  },
+  {
+   "doc_id": "val-00383",
+   "kind": "boundary",
+   "gold_label": "PERSON_PATIENT",
+   "pred_label": "PERSON_PATIENT",
+   "leaked": false,
+   "left": "Externare - Diaconescu ",
+   "span": "Liviu",
+   "right": ", FO 61748/2026\n\nInternat: 31/03/2026. E"
+  },
+  {
+   "doc_id": "val-00384",
+   "kind": "spurious",
+   "gold_label": null,
+   "pred_label": "FACILITY",
+   "leaked": false,
+   "left": "dețean de Urgență Sangeorgiu de Mures - ",
+   "span": "Serviciul de Anatomie Patologică",
+   "right": "\n\nNume: A. Toma     Data nașterii: 14.02"
+  },
+  {
+   "doc_id": "val-00386",
+   "kind": "boundary",
+   "gold_label": "PERSON_PATIENT",
+   "pred_label": "PERSON_PATIENT",
+   "leaked": false,
+   "left": "Externare - ",
+   "span": "Eftimie",
+   "right": " leria, O 55959\n\nInternată: 15/03/2026. "
+  },
+  {
+   "doc_id": "val-00386",
+   "kind": "boundary",
+   "gold_label": "PERSON_PATIENT",
+   "pred_label": "PERSON_PATIENT",
+   "leaked": false,
+   "left": "Externare - Eftimie ",
+   "span": "leria",
+   "right": ", O 55959\n\nInternată: 15/03/2026. Extern"
+  },
+  {
+   "doc_id": "val-00386",
+   "kind": "spurious",
+   "gold_label": null,
+   "pred_label": "RECORD_ID",
+   "leaked": false,
+   "left": "Externare - Eftimie leria, ",
+   "span": "O",
+   "right": " 55959\n\nInternată: 15/03/2026. Externată"
+  },
+  {
+   "doc_id": "val-00387",
+   "kind": "boundary",
+   "gold_label": "FACILITY",
+   "pred_label": "FACILITY",
+   "leaked": false,
+   "left": "XAMEN HISTOPATOLOGIC Nr. FO-2025-513078\n",
+   "span": "Centrul Medical Mocanu Med",
+   "right": " - 5erviciu1 de Anatomie Patologică\n\nNum"
+  },
+  {
+   "doc_id": "val-00389",
+   "kind": "boundary",
+   "gold_label": "PERSON_PATIENT",
+   "pred_label": "PERSON_PATIENT",
+   "leaked": false,
+   "left": "Externare - ",
+   "span": "Dochioiu",
+   "right": " Catrinel, FO 241056\n\nInternată: 06.07.2"
+  },
+  {
+   "doc_id": "val-00389",
+   "kind": "boundary",
+   "gold_label": "PERSON_PATIENT",
+   "pred_label": "PERSON_PATIENT",
+   "leaked": false,
+   "left": "Externare - Dochioiu ",
+   "span": "Catrinel",
+   "right": ", FO 241056\n\nInternată: 06.07.2026. Exte"
+  },
+  {
+   "doc_id": "val-00390",
+   "kind": "boundary",
+   "gold_label": "FACILITY",
+   "pred_label": "FACILITY",
+   "leaked": false,
+   "left": "XAMEN HISTOPATOLOGIC Nr. FO-2025-964769\n",
+   "span": "Policlinica Gherla",
+   "right": " - Serviciul de Anatomie Patologica\n\nNum"
+  },
+  {
+   "doc_id": "val-00391",
+   "kind": "spurious",
+   "gold_label": null,
+   "pred_label": "PERSON_STAFF",
+   "leaked": false,
+   "left": "CU BPOC STADIUL II DIN 14/06/2026.\nEKG: ",
+   "span": "RITM SIN",
+   "right": "USAL, AV 70/MIN.\nRECOMANDĂRI: FUROSEMID "
+  },
+  {
+   "doc_id": "val-00391",
+   "kind": "spurious",
+   "gold_label": null,
+   "pred_label": "PERSON_STAFF",
+   "leaked": false,
+   "left": "ADIUL II DIN 14/06/2026.\nEKG: RITM SINUS",
+   "span": "AL",
+   "right": ", AV 70/MIN.\nRECOMANDĂRI: FUROSEMID 40 M"
+  },
+  {
+   "doc_id": "val-00392",
+   "kind": "boundary",
+   "gold_label": "PERSON_PATIENT",
+   "pred_label": "PERSON_PATIENT",
+   "leaked": false,
+   "left": "Externare - ",
+   "span": "Preda",
+   "right": " Stancu, FO FO-2024-274187\n\nInternat: 18"
+  },
+  {
+   "doc_id": "val-00392",
+   "kind": "boundary",
+   "gold_label": "PERSON_PATIENT",
+   "pred_label": "PERSON_PATIENT",
+   "leaked": false,
+   "left": "Externare - Preda ",
+   "span": "Stancu",
+   "right": ", FO FO-2024-274187\n\nInternat: 18.11.202"
+  },
+  {
+   "doc_id": "val-00393",
+   "kind": "spurious",
+   "gold_label": null,
+   "pred_label": "FACILITY",
+   "leaked": false,
+   "left": "Județean de Urgență Sancraiu de Mures - ",
+   "span": "Serviciul de Anatomie Patologică",
+   "right": "\n\nNume: C. Mocanu     Data nașterii: 195"
+  },
+  {
+   "doc_id": "val-00394",
+   "kind": "boundary",
+   "gold_label": "PERSON_STAFF",
+   "pred_label": "PERSON_STAFF",
+   "leaked": false,
+   "left": "ta: 48 | P: 1761115093318\nTrimis e: Dr. ",
+   "span": "EFTIMIE Camelia",
+   "right": "\n Anamneză: palitații și dispnee de efor"
+  },
+  {
+   "doc_id": "val-00395",
+   "kind": "boundary",
+   "gold_label": "PERSON_PATIENT",
+   "pred_label": "PERSON_PATIENT",
+   "leaked": false,
+   "left": "Externare - ",
+   "span": "Nemeș",
+   "right": " Geta, FO 256933\n\nInternată: 24/08/2025."
+  },
+  {
+   "doc_id": "val-00395",
+   "kind": "boundary",
+   "gold_label": "PERSON_PATIENT",
+   "pred_label": "PERSON_PATIENT",
+   "leaked": false,
+   "left": "Externare - Nemeș ",
+   "span": "Geta",
+   "right": ", FO 256933\n\nInternată: 24/08/2025. Exte"
+  },
+  {
+   "doc_id": "val-00396",
+   "kind": "boundary",
+   "gold_label": "FACILITY",
+   "pred_label": "FACILITY",
+   "leaked": false,
+   "left": "ETIN DE EXAMEN HISTOPAOLOGIC Nr. 250009\n",
+   "span": "Centul Medical Preda Med",
+   "right": " - Serviciul de Anatomie Patologică\n\nNum"
+  },
+  {
+   "doc_id": "val-00398",
+   "kind": "boundary",
+   "gold_label": "PERSON_PATIENT",
+   "pred_label": "PERSON_PATIENT",
+   "leaked": false,
+   "left": "Externare - ",
+   "span": "Tudor",
+   "right": " Niculina, FO P8947984\n\nInternată: 6 sep"
+  },
+  {
+   "doc_id": "val-00398",
+   "kind": "boundary",
+   "gold_label": "PERSON_PATIENT",
+   "pred_label": "PERSON_PATIENT",
+   "leaked": false,
+   "left": "Externare - Tudor ",
+   "span": "Niculina",
+   "right": ", FO P8947984\n\nInternată: 6 septembrie 2"
+  },
+  {
+   "doc_id": "val-00399",
+   "kind": "boundary",
+   "gold_label": "FACILITY",
+   "pred_label": "FACILITY",
+   "leaked": false,
+   "left": "DE EXAMEN HISTOPATOLOGIC Nr. 69096/2026\n",
+   "span": "Laboratorul Albu Lab",
+   "right": " - Serviciul de Anatomie Patologica\n\nNum"
+  },
+  {
+   "doc_id": "val-00400",
+   "kind": "boundary",
+   "gold_label": "PERSON_STAFF",
+   "pred_label": "PERSON_STAFF",
+   "leaked": false,
+   "left": " 39 | CNP: l850125319093\nTrimis de: Dr. ",
+   "span": "Tabacu Cerasela",
+   "right": "\n\nAnamneză: palpitaţii şi dispnee de efo"
+  },
+  {
+   "doc_id": "val-00401",
+   "kind": "boundary",
+   "gold_label": "PERSON_PATIENT",
+   "pred_label": "PERSON_PATIENT",
+   "leaked": false,
+   "left": "Externare - ",
+   "span": "Nemeș",
+   "right": " Luiza, FO P0909634\n\nInternată: 17.03.20"
+  },
+  {
+   "doc_id": "val-00401",
+   "kind": "boundary",
+   "gold_label": "PERSON_PATIENT",
+   "pred_label": "PERSON_PATIENT",
+   "leaked": false,
+   "left": "Externare - Nemeș ",
+   "span": "Luiza",
+   "right": ", FO P0909634\n\nInternată: 17.03.2026. Ex"
+  },
+  {
+   "doc_id": "val-00402",
+   "kind": "boundary",
+   "gold_label": "FACILITY",
+   "pred_label": "FACILITY",
+   "leaked": false,
+   "left": "DE EXAMEN HISTOPATOLOGIC Nr. 24930/2025\n",
+   "span": "Centrul Medical Mocanu Med",
+   "right": " - Serviciul de Anatomie Patologică\n\nNum"
+  },
+  {
+   "doc_id": "val-00404",
+   "kind": "boundary",
+   "gold_label": "PERSON_PATIENT",
+   "pred_label": "PERSON_PATIENT",
+   "leaked": false,
+   "left": "Externare - ",
+   "span": "Dumitrescu",
+   "right": " Olimpia, FO 362964\n\nInternată: 21.08.20"
+  },
+  {
+   "doc_id": "val-00404",
+   "kind": "boundary",
+   "gold_label": "PERSON_PATIENT",
+   "pred_label": "PERSON_PATIENT",
+   "leaked": false,
+   "left": "Externare - Dumitrescu ",
+   "span": "Olimpia",
+   "right": ", FO 362964\n\nInternată: 21.08.2024. Exte"
+  },
+  {
+   "doc_id": "val-00405",
+   "kind": "boundary",
+   "gold_label": "FACILITY",
+   "pred_label": "FACILITY",
+   "leaked": false,
+   "left": "XAMEN HISTOPATOLOGIC Nr. FO-2026-791094\n",
+   "span": "Institutul de Cardiologie Dabuleni",
+   "right": " - Serviciul de Anatomie Patologică\n\nNum"
+  },
+  {
+   "doc_id": "val-00407",
+   "kind": "boundary",
+   "gold_label": "PERSON_PATIENT",
+   "pred_label": "PERSON_PATIENT",
+   "leaked": false,
+   "left": "Externare - ",
+   "span": "Dinu",
+   "right": " Anamaria, FO P4553927\n\nInternată: 23.04"
+  },
+  {
+   "doc_id": "val-00407",
+   "kind": "boundary",
+   "gold_label": "PERSON_PATIENT",
+   "pred_label": "PERSON_PATIENT",
+   "leaked": false,
+   "left": "Externare - Dinu ",
+   "span": "Anamaria",
+   "right": ", FO P4553927\n\nInternată: 23.04.2024. Ex"
+  },
+  {
+   "doc_id": "val-00408",
+   "kind": "spurious",
+   "gold_label": null,
+   "pred_label": "FACILITY",
+   "leaked": false,
+   "left": "udetean de Urgenta Rovinari - Serviciul ",
+   "span": "de Anatomie Patologica",
+   "right": "\n\nNume: STANESCU Vasilica     Data naste"
+  },
+  {
+   "doc_id": "val-00410",
+   "kind": "boundary",
+   "gold_label": "PERSON_PATIENT",
+   "pred_label": "PERSON_PATIENT",
+   "leaked": false,
+   "left": "Externare - ",
+   "span": "Voinea",
+   "right": " Alma, FO FO-2026-876966\n\nInternată: 28/"
+  },
+  {
+   "doc_id": "val-00410",
+   "kind": "boundary",
+   "gold_label": "PERSON_PATIENT",
+   "pred_label": "PERSON_PATIENT",
+   "leaked": false,
+   "left": "Externare - Voinea ",
+   "span": "Alma",
+   "right": ", FO FO-2026-876966\n\nInternată: 28/08/20"
+  },
+  {
+   "doc_id": "val-00411",
+   "kind": "boundary",
+   "gold_label": "FACILITY",
+   "pred_label": "FACILITY",
+   "leaked": false,
+   "left": "XAMEN HISTOPATOLOGIC Nr. FO-2023-064853\n",
+   "span": "Centrul Medical Barbu Med",
+   "right": " - Serviciul de Anatomie Patologica\n\nNum"
+  },
+  {
+   "doc_id": "val-00413",
+   "kind": "boundary",
+   "gold_label": "PERSON_PATIENT",
+   "pred_label": "PERSON_PATIENT",
+   "leaked": false,
+   "left": "Externare - ",
+   "span": "Manole",
+   "right": " Florin, FO 899402\n\nInternat: 1 ianuarie"
+  },
+  {
+   "doc_id": "val-00413",
+   "kind": "boundary",
+   "gold_label": "PERSON_PATIENT",
+   "pred_label": "PERSON_PATIENT",
+   "leaked": false,
+   "left": "Externare - Manole ",
+   "span": "Florin",
+   "right": ", FO 899402\n\nInternat: 1 ianuarie 2024. "
+  },
+  {
+   "doc_id": "val-00414",
+   "kind": "boundary",
+   "gold_label": "FACILITY",
+   "pred_label": "FACILITY",
+   "leaked": false,
+   "left": "XAMEN HISTOPATOLOGIC Nr. FO-2025-777279\n",
+   "span": "Spitalul Municipal Gaesti",
+   "right": " - Serviciul de Anatomie Patologică\n\nNum"
+  },
+  {
+   "doc_id": "val-00416",
+   "kind": "boundary",
+   "gold_label": "PERSON_PATIENT",
+   "pred_label": "PERSON_PATIENT",
+   "leaked": false,
+   "left": "Externare - ",
+   "span": "Mocanu",
+   "right": " Bartolomeu, FO 31053/2026\n\nInternat: 11"
+  },
+  {
+   "doc_id": "val-00416",
+   "kind": "boundary",
+   "gold_label": "PERSON_PATIENT",
+   "pred_label": "PERSON_PATIENT",
+   "leaked": false,
+   "left": "Externare - Mocanu ",
+   "span": "Bartolomeu",
+   "right": ", FO 31053/2026\n\nInternat: 11 iunie 2026"
+  },
+  {
+   "doc_id": "val-00417",
+   "kind": "boundary",
+   "gold_label": "FACILITY",
+   "pred_label": "FACILITY",
+   "leaked": false,
+   "left": "XAMEN HISTOPATOLOGIC Nr. FO-2023-223271\n",
+   "span": "Sitalul de Boli Infecțioase Vicovu de Jos",
+   "right": " - erviciul de Anatomie Patologică\n\nNume"
+  },
+  {
+   "doc_id": "val-00419",
+   "kind": "boundary",
+   "gold_label": "PERSON_PATIENT",
+   "pred_label": "PERSON_PATIENT",
+   "leaked": false,
+   "left": "Externare - ",
+   "span": "Ionescu",
+   "right": " Brăduț, FO 9655/2023\n\nInternat: 19.03.2"
+  },
+  {
+   "doc_id": "val-00419",
+   "kind": "boundary",
+   "gold_label": "PERSON_PATIENT",
+   "pred_label": "PERSON_PATIENT",
+   "leaked": false,
+   "left": "Externare - Ionescu ",
+   "span": "Brăduț",
+   "right": ", FO 9655/2023\n\nInternat: 19.03.2023. Ex"
+  },
+  {
+   "doc_id": "val-00420",
+   "kind": "boundary",
+   "gold_label": "FACILITY",
+   "pred_label": "FACILITY",
+   "leaked": false,
+   "left": "XAMEN HISTOPATOLOGIC Nr. FO-2026-959325\n",
+   "span": "Cabinetul Medical Individual Dr. Toma",
+   "right": " - Serviciul de Anatomie Patologică\n\nNum"
+  },
+  {
+   "doc_id": "val-00421",
+   "kind": "boundary",
+   "gold_label": "PERSON_STAFF",
+   "pred_label": "PERSON_STAFF",
+   "leaked": false,
+   "left": "67 | CNP: 2570\n822051939\nTrimis de: Dr. ",
+   "span": "POP Carol",
+   "right": "\n\nAnamneză: palpitații și dispnee de efo"
+  },
+  {
+   "doc_id": "val-00422",
+   "kind": "boundary",
+   "gold_label": "PERSON_PATIENT",
+   "pred_label": "PERSON_PATIENT",
+   "leaked": false,
+   "left": "Externare - ",
+   "span": "Niță",
+   "right": " ecilia, FO 9946l/2023\n\nInternată: 27 ia"
+  },
+  {
+   "doc_id": "val-00422",
+   "kind": "boundary",
+   "gold_label": "PERSON_PATIENT",
+   "pred_label": "PERSON_PATIENT",
+   "leaked": false,
+   "left": "Externare - Niță ",
+   "span": "ecilia",
+   "right": ", FO 9946l/2023\n\nInternată: 27 ianuarie "
+  },
+  {
+   "doc_id": "val-00423",
+   "kind": "boundary",
+   "gold_label": "FACILITY",
+   "pred_label": "FACILITY",
+   "leaked": false,
+   "left": "TIN DE EXAMEN HISTOPATOLOGIC Nr. 834328\n",
+   "span": "Spitalul Orasenesc Motatei",
+   "right": " - Serviciul de Anatomie Patologica\n\nNum"
+  },
+  {
+   "doc_id": "val-00425",
+   "kind": "boundary",
+   "gold_label": "PERSON_PATIENT",
+   "pred_label": "PERSON_PATIENT",
+   "leaked": false,
+   "left": "Externare - ",
+   "span": "Ardelean",
+   "right": " Daiana, FO 673485\n\nInternata: 19.07.202"
+  },
+  {
+   "doc_id": "val-00425",
+   "kind": "boundary",
+   "gold_label": "PERSON_PATIENT",
+   "pred_label": "PERSON_PATIENT",
+   "leaked": false,
+   "left": "Externare - Ardelean ",
+   "span": "Daiana",
+   "right": ", FO 673485\n\nInternata: 19.07.2026. Exte"
+  },
+  {
+   "doc_id": "val-00426",
+   "kind": "boundary",
+   "gold_label": "FACILITY",
+   "pred_label": "FACILITY",
+   "leaked": false,
+   "left": "N DE EXAMEN HISTOPATOLOGIC Nr. P2078087\n",
+   "span": "Laboratorul Pop Lab",
+   "right": " - Serviciul de Anatomie Patologică\n\nNum"
+  },
+  {
+   "doc_id": "val-00428",
+   "kind": "boundary",
+   "gold_label": "PERSON_PATIENT",
+   "pred_label": "PERSON_PATIENT",
+   "leaked": false,
+   "left": "Externare - ",
+   "span": "Barbu",
+   "right": " Lili, FO P5115393\n\nInternata: 04.09.202"
+  },
+  {
+   "doc_id": "val-00428",
+   "kind": "boundary",
+   "gold_label": "PERSON_PATIENT",
+   "pred_label": "PERSON_PATIENT",
+   "leaked": false,
+   "left": "Externare - Barbu ",
+   "span": "Lili",
+   "right": ", FO P5115393\n\nInternata: 04.09.2025. Ex"
+  },
+  {
+   "doc_id": "val-00429",
+   "kind": "boundary",
+   "gold_label": "FACILITY",
+   "pred_label": "FACILITY",
+   "leaked": false,
+   "left": "ETIN DE EXAMEN HISTOPATOLOGIC NR. 98547\n",
+   "span": "POLICLINICA CURTEA DE ARGES",
+   "right": " - SERVICIUL DE ANATOMIE PATOLOGIĂ \nNUME"
+  },
+  {
+   "doc_id": "val-00430",
+   "kind": "boundary",
+   "gold_label": "PERSON_STAFF",
+   "pred_label": "PERSON_STAFF",
+   "leaked": false,
+   "left": "81 | CNP: 14405\n14168956\nTrimis de: Dr. ",
+   "span": "Radu Aanei",
+   "right": "\n\nAnamneză: palpitații și dispnee de efo"
+  },
+  {
+   "doc_id": "val-00431",
+   "kind": "boundary",
+   "gold_label": "PERSON_PATIENT",
+   "pred_label": "PERSON_PATIENT",
+   "leaked": false,
+   "left": "Externare - ",
+   "span": "Ardelean",
+   "right": " Marian, FO 96724/2023\n\nInternat: 23.02."
+  },
+  {
+   "doc_id": "val-00431",
+   "kind": "boundary",
+   "gold_label": "PERSON_PATIENT",
+   "pred_label": "PERSON_PATIENT",
+   "leaked": false,
+   "left": "Externare - Ardelean ",
+   "span": "Marian",
+   "right": ", FO 96724/2023\n\nInternat: 23.02.2023. E"
+  },
+  {
+   "doc_id": "val-00431",
+   "kind": "spurious",
+   "gold_label": null,
+   "pred_label": "ADDRESS",
+   "leaked": false,
+   "left": "Dobre.\nContact pacient: 0040 701 611 009",
+   "span": ",",
+   "right": " Soseaua Ababei, Avrig.\nAsigurat, card 8"
+  },
+  {
+   "doc_id": "val-00432",
+   "kind": "boundary",
+   "gold_label": "FACILITY",
+   "pred_label": "FACILITY",
+   "leaked": false,
+   "left": "TIN DE EXAMEN HISTOPATOLOGIC Nr. 688663\n",
+   "span": "Centrul Medical Ardelean Med",
+   "right": " - Serviciul de Anatomie Patologică\n\nNum"
+  },
+  {
+   "doc_id": "val-00434",
+   "kind": "boundary",
+   "gold_label": "PERSON_PATIENT",
+   "pred_label": "PERSON_PATIENT",
+   "leaked": false,
+   "left": "Externare - ",
+   "span": "Marin",
+   "right": " Veta, FO 48300/2026\n\nInternată: 2026-09"
+  },
+  {
+   "doc_id": "val-00434",
+   "kind": "boundary",
+   "gold_label": "PERSON_PATIENT",
+   "pred_label": "PERSON_PATIENT",
+   "leaked": false,
+   "left": "Externare - Marin ",
+   "span": "Veta",
+   "right": ", FO 48300/2026\n\nInternată: 2026-09-25. "
+  },
+  {
+   "doc_id": "val-00435",
+   "kind": "boundary",
+   "gold_label": "FACILITY",
+   "pred_label": "FACILITY",
+   "leaked": false,
+   "left": "TIN DE EXAMEN HISTOPATOLOGIC Nr. 317530\n",
+   "span": "Laboratorul Ardelean Lab",
+   "right": " - Serviciul de Anatomie Patologica\n\nNum"
+  },
+  {
+   "doc_id": "val-00437",
+   "kind": "boundary",
+   "gold_label": "PERSON_PATIENT",
+   "pred_label": "PERSON_PATIENT",
+   "leaked": false,
+   "left": "Externare - ",
+   "span": "Popescu",
+   "right": " Cristobal, FO FO-2025-961942\n\nInternat:"
+  },
+  {
+   "doc_id": "val-00437",
+   "kind": "boundary",
+   "gold_label": "PERSON_PATIENT",
+   "pred_label": "PERSON_PATIENT",
+   "leaked": false,
+   "left": "Externare - Popescu ",
+   "span": "Cristobal",
+   "right": ", FO FO-2025-961942\n\nInternat: 2025-03-0"
+  },
+  {
+   "doc_id": "val-00438",
+   "kind": "boundary",
+   "gold_label": "FACILITY",
+   "pred_label": "FACILITY",
+   "leaked": false,
+   "left": "ETIN DE EXAMEN ISTOP ATOLOGIC Nr. 40020\n",
+   "span": "Spitalul Orășenesc Oltenta",
+   "right": " - Sericiul de Anat0mie Patologică\n Nume"
+  },
+  {
+   "doc_id": "val-00440",
+   "kind": "boundary",
+   "gold_label": "PERSON_PATIENT",
+   "pred_label": "PERSON_PATIENT",
+   "leaked": false,
+   "left": "Externare - ",
+   "span": "Stoica",
+   "right": " Ludovic, FO 46685\n\nInternat: 2024-07-01"
+  },
+  {
+   "doc_id": "val-00440",
+   "kind": "boundary",
+   "gold_label": "PERSON_PATIENT",
+   "pred_label": "PERSON_PATIENT",
+   "leaked": false,
+   "left": "Externare - Stoica ",
+   "span": "Ludovic",
+   "right": ", FO 46685\n\nInternat: 2024-07-01. Extern"
+  },
+  {
+   "doc_id": "val-00441",
+   "kind": "boundary",
+   "gold_label": "FACILITY",
+   "pred_label": "FACILITY",
+   "leaked": false,
+   "left": "XAMEN HISTOPATOLOGIC Nr. FO-2025-150224\n",
+   "span": "Cabinetul Medical Individual Dr. Nemeș",
+   "right": " - Serviciul de Anatomie Patologică\n\nNum"
+  },
+  {
+   "doc_id": "val-00443",
+   "kind": "boundary",
+   "gold_label": "PERSON_PATIENT",
+   "pred_label": "PERSON_PATIENT",
+   "leaked": false,
+   "left": "Externare - ",
+   "span": "Manole",
+   "right": " Pompiliu, FO P2833967\n\nInternat: 2024-1"
+  },
+  {
+   "doc_id": "val-00443",
+   "kind": "boundary",
+   "gold_label": "PERSON_PATIENT",
+   "pred_label": "PERSON_PATIENT",
+   "leaked": false,
+   "left": "Externare - Manole ",
+   "span": "Pompiliu",
+   "right": ", FO P2833967\n\nInternat: 2024-11-29. Ext"
+  },
+  {
+   "doc_id": "val-00444",
+   "kind": "boundary",
+   "gold_label": "FACILITY",
+   "pred_label": "FACILITY",
+   "leaked": false,
+   "left": " DE EXAMEN HISTOPATOLOGIC Nr. 2373/2026\n",
+   "span": "Laboratorul Ioniță Lab",
+   "right": " - Serviciul de Anatomie Patologică\n\nNum"
+  },
+  {
+   "doc_id": "val-00446",
+   "kind": "boundary",
+   "gold_label": "PERSON_PATIENT",
+   "pred_label": "PERSON_PATIENT",
+   "leaked": false,
+   "left": "EXTERNARE - ",
+   "span": "GEORGESCU",
+   "right": " AURICA, FO FO-2024-485412\n\nINTERNATA: 2"
+  },
+  {
+   "doc_id": "val-00446",
+   "kind": "boundary",
+   "gold_label": "PERSON_PATIENT",
+   "pred_label": "PERSON_PATIENT",
+   "leaked": false,
+   "left": "EXTERNARE - GEORGESCU ",
+   "span": "AURICA",
+   "right": ", FO FO-2024-485412\n\nINTERNATA: 2024-11-"
+  },
+  {
+   "doc_id": "val-00447",
+   "kind": "boundary",
+   "gold_label": "FACILITY",
+   "pred_label": "FACILITY",
+   "leaked": false,
+   "left": "EXAMEN HISTOPATOLOIC Nr. FO-2023-003426\n",
+   "span": "nstitutul de Cardioloie Ngresti",
+   "right": " - Serviciul de A natomie Patologică\n\nNu"
+  },
+  {
+   "doc_id": "val-00448",
+   "kind": "spurious",
+   "gold_label": null,
+   "pred_label": "PERSON_PATIENT",
+   "leaked": false,
+   "left": "in.\nRecomandări: salbutamol spay. Reeval",
+   "span": "u",
+   "right": " are la 28 luni. Rezultatele se trimit p"
+  },
+  {
+   "doc_id": "val-00449",
+   "kind": "boundary",
+   "gold_label": "PERSON_PATIENT",
+   "pred_label": "PERSON_PATIENT",
+   "leaked": false,
+   "left": "Externare - ",
+   "span": "Popescu",
+   "right": " Mihail, FO 26976/2025\n\nInternat: 22.06."
+  },
+  {
+   "doc_id": "val-00449",
+   "kind": "boundary",
+   "gold_label": "PERSON_PATIENT",
+   "pred_label": "PERSON_PATIENT",
+   "leaked": false,
+   "left": "Externare - Popescu ",
+   "span": "Mihail",
+   "right": ", FO 26976/2025\n\nInternat: 22.06.2025. E"
+  },
+  {
+   "doc_id": "val-00450",
+   "kind": "boundary",
+   "gold_label": "FACILITY",
+   "pred_label": "FACILITY",
+   "leaked": false,
+   "left": "DE EXAMEN HISTOPATOLOGIC Nr. 47525/2023\n",
+   "span": "Spitalul Orășenesc Pancota",
+   "right": " - Serviciul de Anatomie Patologică\n\nNum"
+  },
+  {
+   "doc_id": "val-00452",
+   "kind": "boundary",
+   "gold_label": "PERSON_PATIENT",
+   "pred_label": "PERSON_PATIENT",
+   "leaked": false,
+   "left": "Externare - ",
+   "span": "Manole",
+   "right": " Iurie, FO O-2023-370819\n\nInternat: 31/0"
+  },
+  {
+   "doc_id": "val-00452",
+   "kind": "boundary",
+   "gold_label": "PERSON_PATIENT",
+   "pred_label": "PERSON_PATIENT",
+   "leaked": false,
+   "left": "Externare - Manole ",
+   "span": "Iurie",
+   "right": ", FO O-2023-370819\n\nInternat: 31/05/2023"
+  },
+  {
+   "doc_id": "val-00453",
+   "kind": "boundary",
+   "gold_label": "FACILITY",
+   "pred_label": "FACILITY",
+   "leaked": false,
+   "left": "XAMEN HISTOPATOLOGIC Nr. FO-2025-032734\n",
+   "span": "Spitalul de Boli Infecțioase Bistrita",
+   "right": " - Serviciul de Anatomie Patologică\n\nNum"
+  },
+  {
+   "doc_id": "val-00454",
+   "kind": "boundary",
+   "gold_label": "PERSON_STAFF",
+   "pred_label": "PERSON_STAFF",
+   "leaked": false,
+   "left": ": 19 | CNP: 6060921270410\nTRIMIS DE: R. ",
+   "span": "SABN GEORGESCU",
+   "right": "\n\nANAMNEZĂ: PAPITAȚII ȘI DISPNEE DE EFOR"
+  },
+  {
+   "doc_id": "val-00454",
+   "kind": "spurious",
+   "gold_label": null,
+   "pred_label": "PERSON_PATIENT",
+   "leaked": false,
+   "left": "\n I-AM EXPLICAT AIDEI DINU N ECESITATEA ",
+   "span": "MONI",
+   "right": " TORIZĂRII TENSIUNI.\nDR. ALIN NISTOR, EL"
+  },
+  {
+   "doc_id": "val-00455",
+   "kind": "boundary",
+   "gold_label": "PERSON_PATIENT",
+   "pred_label": "PERSON_PATIENT",
+   "leaked": false,
+   "left": "EXTERNARE - ",
+   "span": "OPREA",
+   "right": " CRENGUȚA, FO 649929\n\nINTERNATĂ: 2024-03"
+  },
+  {
+   "doc_id": "val-00455",
+   "kind": "boundary",
+   "gold_label": "PERSON_PATIENT",
+   "pred_label": "PERSON_PATIENT",
+   "leaked": false,
+   "left": "EXTERNARE - OPREA ",
+   "span": "CRENGUȚA",
+   "right": ", FO 649929\n\nINTERNATĂ: 2024-03-31. EXTE"
+  },
+  {
+   "doc_id": "val-00455",
+   "kind": "spurious",
+   "gold_label": null,
+   "pred_label": "ADDRESS",
+   "leaked": false,
+   "left": "A LAB.\nCONTACT PACIENTĂ: +40 705 868 636",
+   "span": ",",
+   "right": " INTRAREA CORNEL PREDA, NADLAC.\nASIGURAT"
+  },
+  {
+   "doc_id": "val-00456",
+   "kind": "spurious",
+   "gold_label": null,
+   "pred_label": "FACILITY",
+   "leaked": false,
+   "left": "liclinica Sancraiu de Mures - Serviciul ",
+   "span": "de Anatomie Patologica",
+   "right": "\n\nNume: Manole Theodor     Data nasterii"
+  },
+  {
+   "doc_id": "val-00458",
+   "kind": "boundary",
+   "gold_label": "PERSON_PATIENT",
+   "pred_label": "PERSON_PATIENT",
+   "leaked": false,
+   "left": "Externare - ",
+   "span": "Aanei",
+   "right": " Panagachie, FO FO-2025-536157\n\nInternat"
+  },
+  {
+   "doc_id": "val-00458",
+   "kind": "boundary",
+   "gold_label": "PERSON_PATIENT",
+   "pred_label": "PERSON_PATIENT",
+   "leaked": false,
+   "left": "Externare - Aanei ",
+   "span": "Panagachie",
+   "right": ", FO FO-2025-536157\n\nInternat: 2025-04-2"
+  },
+  {
+   "doc_id": "val-00459",
+   "kind": "boundary",
+   "gold_label": "FACILITY",
+   "pred_label": "FACILITY",
+   "leaked": false,
+   "left": "TIN DE EXAMEN HISTOPATOLOGIC Nr. 534460\n",
+   "span": "Centrul Medical Popescu Med",
+   "right": " - Serviciul de Anatomie Patologică\n\nNum"
+  },
+  {
+   "doc_id": "val-00460",
+   "kind": "boundary",
+   "gold_label": "PERSON_STAFF",
+   "pred_label": "PERSON_STAFF",
+   "leaked": false,
+   "left": " 47 | CNP: 1761103115878\nTrimis de: Dr. ",
+   "span": "Sever Gheorghiu",
+   "right": "\n\nAnamneză: palpitații și dispnee de efo"
+  },
+  {
+   "doc_id": "val-00461",
+   "kind": "boundary",
+   "gold_label": "PERSON_PATIENT",
+   "pred_label": "PERSON_PATIENT",
+   "leaked": false,
+   "left": "Externare - ",
+   "span": "Preda",
+   "right": " Octavian, FO FO-2025-703550\n\nInternat: "
+  },
+  {
+   "doc_id": "val-00461",
+   "kind": "boundary",
+   "gold_label": "PERSON_PATIENT",
+   "pred_label": "PERSON_PATIENT",
+   "leaked": false,
+   "left": "Externare - Preda ",
+   "span": "Octavian",
+   "right": ", FO FO-2025-703550\n\nInternat: 12.11.202"
+  },
+  {
+   "doc_id": "val-00462",
+   "kind": "boundary",
+   "gold_label": "FACILITY",
+   "pred_label": "FACILITY",
+   "leaked": false,
+   "left": "ETIN DE EXAMEN HISTOPATOLOGIC Nr. 54839\n",
+   "span": "Institutul de Cardiologie Rasnov Romacril",
+   "right": " - Serviciul de Anatomie Patologica\n\nNum"
+  },
+  {
+   "doc_id": "val-00464",
+   "kind": "boundary",
+   "gold_label": "PERSON_PATIENT",
+   "pred_label": "PERSON_PATIENT",
+   "leaked": false,
+   "left": "EXTERNARE - ",
+   "span": "MANOLE",
+   "right": " SEMENICA, FO 553521\n\nINTERNATĂ: 15.08.2"
+  },
+  {
+   "doc_id": "val-00464",
+   "kind": "boundary",
+   "gold_label": "PERSON_PATIENT",
+   "pred_label": "PERSON_PATIENT",
+   "leaked": false,
+   "left": "EXTERNARE - MANOLE ",
+   "span": "SEMENICA",
+   "right": ", FO 553521\n\nINTERNATĂ: 15.08.2023. EXTE"
+  },
+  {
+   "doc_id": "val-00465",
+   "kind": "boundary",
+   "gold_label": "FACILITY",
+   "pred_label": "FACILITY",
+   "leaked": false,
+   "left": "N DE EXAMEN HISTOPATOLOGIC Nr. P6339292\n",
+   "span": "Spitalul Clinic Județean de Urgență Mihail Kogalniceanu",
+   "right": " - Serviciul de Anatomie Patologică\n\nNum"
+  },
+  {
+   "doc_id": "val-00467",
+   "kind": "boundary",
+   "gold_label": "PERSON_PATIENT",
+   "pred_label": "PERSON_PATIENT",
+   "leaked": false,
+   "left": "Externare - ",
+   "span": "Aanei",
+   "right": " Viviana, FO P9826471\n\nInternata: 2025-0"
+  },
+  {
+   "doc_id": "val-00467",
+   "kind": "boundary",
+   "gold_label": "PERSON_PATIENT",
+   "pred_label": "PERSON_PATIENT",
+   "leaked": false,
+   "left": "Externare - Aanei ",
+   "span": "Viviana",
+   "right": ", FO P9826471\n\nInternata: 2025-06-30. Ex"
+  },
+  {
+   "doc_id": "val-00468",
+   "kind": "boundary",
+   "gold_label": "FACILITY",
+   "pred_label": "FACILITY",
+   "leaked": false,
+   "left": "N DE EXAMEN HISTOPATOLOGIC Nr. P8821526\n",
+   "span": "Centrul Medical Florea Med",
+   "right": " - Serviciul de Anatomie Patologică\n\nNum"
+  },
+  {
+   "doc_id": "val-00470",
+   "kind": "boundary",
+   "gold_label": "PERSON_PATIENT",
+   "pred_label": "PERSON_PATIENT",
+   "leaked": false,
+   "left": "EXERNARE - ",
+   "span": "DOBRE",
+   "right": " OTILIA, FO P2311796 \nINTERATĂ: 07/09/20"
+  },
+  {
+   "doc_id": "val-00470",
+   "kind": "boundary",
+   "gold_label": "PERSON_PATIENT",
+   "pred_label": "PERSON_PATIENT",
+   "leaked": false,
+   "left": "EXERNARE - DOBRE ",
+   "span": "OTILIA",
+   "right": ", FO P2311796 \nINTERATĂ: 07/09/2025. EXT"
+  },
+  {
+   "doc_id": "val-00471",
+   "kind": "boundary",
+   "gold_label": "FACILITY",
+   "pred_label": "FACILITY",
+   "leaked": false,
+   "left": "N DE EXAMEN HISTOPATOLOGIC Nr. P4372485\n",
+   "span": "Centrul Medical Ionita Med",
+   "right": " - Serviciul de Anatomie Patologica\n\nNum"
+  },
+  {
+   "doc_id": "val-00473",
+   "kind": "boundary",
+   "gold_label": "PERSON_PATIENT",
+   "pred_label": "PERSON_PATIENT",
+   "leaked": false,
+   "left": "Externare - ",
+   "span": "Stănescu",
+   "right": " Letiția, FO 510169\n\nInternată: 5 noiemb"
+  },
+  {
+   "doc_id": "val-00473",
+   "kind": "boundary",
+   "gold_label": "PERSON_PATIENT",
+   "pred_label": "PERSON_PATIENT",
+   "leaked": false,
+   "left": "Externare - Stănescu ",
+   "span": "Letiția",
+   "right": ", FO 510169\n\nInternată: 5 noiembrie 2023"
+  },
+  {
+   "doc_id": "val-00474",
+   "kind": "spurious",
+   "gold_label": null,
+   "pred_label": "FACILITY",
+   "leaked": false,
+   "left": "01\nSpitalul de Boli Infecțioase Siret - ",
+   "span": "Serviciul de Anatomie Patologică",
+   "right": "\n\nNume: Manole Aurică     Data nașterii:"
+  },
+  {
+   "doc_id": "val-00476",
+   "kind": "boundary",
+   "gold_label": "PERSON_PATIENT",
+   "pred_label": "PERSON_PATIENT",
+   "leaked": false,
+   "left": "Externare - ",
+   "span": "Stoica",
+   "right": " Antonie, FO 10728/2024\n\nInternat: 17.08"
+  },
+  {
+   "doc_id": "val-00476",
+   "kind": "boundary",
+   "gold_label": "PERSON_PATIENT",
+   "pred_label": "PERSON_PATIENT",
+   "leaked": false,
+   "left": "Externare - Stoica ",
+   "span": "Antonie",
+   "right": ", FO 10728/2024\n\nInternat: 17.08.2024. E"
+  },
+  {
+   "doc_id": "val-00477",
+   "kind": "boundary",
+   "gold_label": "FACILITY",
+   "pred_label": "FACILITY",
+   "leaked": false,
+   "left": "N DE EXAMEN HISTOPATOLOGIC Nr. P7517045\n",
+   "span": "Laboratorul Eftimie Lab",
+   "right": " - Serviciul de Anatomie Patologică\n\nNum"
+  },
+  {
+   "doc_id": "val-00479",
+   "kind": "boundary",
+   "gold_label": "PERSON_PATIENT",
+   "pred_label": "PERSON_PATIENT",
+   "leaked": false,
+   "left": "Externare - ",
+   "span": "Popa",
+   "right": " Nicolae, FO 99189\n Internat: 2024-03-31"
+  },
+  {
+   "doc_id": "val-00479",
+   "kind": "boundary",
+   "gold_label": "PERSON_PATIENT",
+   "pred_label": "PERSON_PATIENT",
+   "leaked": false,
+   "left": "Externare - Popa ",
+   "span": "Nicolae",
+   "right": ", FO 99189\n Internat: 2024-03-31. Extern"
+  },
+  {
+   "doc_id": "val-00480",
+   "kind": "spurious",
+   "gold_label": null,
+   "pred_label": "FACILITY",
+   "leaked": false,
+   "left": "alul de Boli Infecțioase Podu Iloaiei - ",
+   "span": "Serviciul de Anatomie Patologică",
+   "right": "\n\nNume: Grațiana Popa     Data nașterii:"
+  },
+  {
+   "doc_id": "val-00482",
+   "kind": "boundary",
+   "gold_label": "PERSON_PATIENT",
+   "pred_label": "PERSON_PATIENT",
+   "leaked": false,
+   "left": "Externare - ",
+   "span": "Tabacu",
+   "right": " Marius, FO FO-2024-205535\n\nInternat: 19"
+  },
+  {
+   "doc_id": "val-00482",
+   "kind": "boundary",
+   "gold_label": "PERSON_PATIENT",
+   "pred_label": "PERSON_PATIENT",
+   "leaked": false,
+   "left": "Externare - Tabacu ",
+   "span": "Marius",
+   "right": ", FO FO-2024-205535\n\nInternat: 19.08.202"
+  },
+  {
+   "doc_id": "val-00483",
+   "kind": "boundary",
+   "gold_label": "FACILITY",
+   "pred_label": "FACILITY",
+   "leaked": false,
+   "left": "N DE EXAMEN HISTOPATOLOGIC NR. P4283990\n",
+   "span": "INSTITUTUL DE CARDIOLOGIE COPSA MICA",
+   "right": " - SERVICIUL DE ANATOMIE PATOLOGICA\n\nNUM"
+  },
+  {
+   "doc_id": "val-00483",
+   "kind": "spurious",
+   "gold_label": null,
+   "pred_label": "PERSON_STAFF",
+   "leaked": false,
+   "left": "MALIGNITATE.\nDIAGNOSTIC HISTOPATOLOGIC: ",
+   "span": "AS",
+   "right": "PECT BENIGN.\n\nMEDIC ANATOMOPATOLOG: LILI"
+  },
+  {
+   "doc_id": "val-00483",
+   "kind": "spurious",
+   "gold_label": null,
+   "pred_label": "PERSON_STAFF",
+   "leaked": false,
+   "left": "GNITATE.\nDIAGNOSTIC HISTOPATOLOGIC: ASPE",
+   "span": "CT BENIGN",
+   "right": ".\n\nMEDIC ANATOMOPATOLOG: LILI SUCIU\n"
+  },
+  {
+   "doc_id": "val-00485",
+   "kind": "boundary",
+   "gold_label": "PERSON_PATIENT",
+   "pred_label": "PERSON_PATIENT",
+   "leaked": false,
+   "left": "EXTERNARE - ",
+   "span": "ARDELEAN",
+   "right": " SIMI, FO FO-2023-703176\n\nINTERNAT: 05/1"
+  },
+  {
+   "doc_id": "val-00485",
+   "kind": "boundary",
+   "gold_label": "PERSON_PATIENT",
+   "pred_label": "PERSON_PATIENT",
+   "leaked": false,
+   "left": "EXTERNARE - ARDELEAN ",
+   "span": "SIMI",
+   "right": ", FO FO-2023-703176\n\nINTERNAT: 05/11/202"
+  },
+  {
+   "doc_id": "val-00485",
+   "kind": "spurious",
+   "gold_label": null,
+   "pred_label": "ADDRESS",
+   "leaked": false,
+   "left": " VECHE.\nCONTACT PACIENT: +40 719 661 370",
+   "span": ",",
+   "right": " DRUMUL DIACONESCU, FUNDULEA.\nASIGURAT, "
+  },
+  {
+   "doc_id": "val-00486",
+   "kind": "boundary",
+   "gold_label": "FACILITY",
+   "pred_label": "FACILITY",
+   "leaked": false,
+   "left": "XAMEN HISTOPATOLOGIC Nr. FO-2024-857012\n",
+   "span": "Institutul de Cardiologie Tasnad",
+   "right": " - Serviciul de Anatomie Patologică\n\nNum"
+  },
+  {
+   "doc_id": "val-00488",
+   "kind": "boundary",
+   "gold_label": "PERSON_PATIENT",
+   "pred_label": "PERSON_PATIENT",
+   "leaked": false,
+   "left": "Externare - ",
+   "span": "Stancu",
+   "right": " Dorel, FO 3838/2025\n\nInt ernat: 30/12/2"
+  },
+  {
+   "doc_id": "val-00488",
+   "kind": "boundary",
+   "gold_label": "PERSON_PATIENT",
+   "pred_label": "PERSON_PATIENT",
+   "leaked": false,
+   "left": "Externare - Stancu ",
+   "span": "Dorel",
+   "right": ", FO 3838/2025\n\nInt ernat: 30/12/2024. E"
+  },
+  {
+   "doc_id": "val-00489",
+   "kind": "boundary",
+   "gold_label": "FACILITY",
+   "pred_label": "FACILITY",
+   "leaked": false,
+   "left": "TIN DE EXAMEN HISTOPATOLOGIC Nr. 849593\n",
+   "span": "Policlinica Tuzla",
+   "right": " - Serviciul de Anatomie Patologică\n\nNum"
+  },
+  {
+   "doc_id": "val-00491",
+   "kind": "boundary",
+   "gold_label": "PERSON_PATIENT",
+   "pred_label": "PERSON_PATIENT",
+   "leaked": false,
+   "left": "Externare - ",
+   "span": "Cristea",
+   "right": " Mirona, FO FO-2023-329054\n\nInternată: 3"
+  },
+  {
+   "doc_id": "val-00491",
+   "kind": "boundary",
+   "gold_label": "PERSON_PATIENT",
+   "pred_label": "PERSON_PATIENT",
+   "leaked": false,
+   "left": "Externare - Cristea ",
+   "span": "Mirona",
+   "right": ", FO FO-2023-329054\n\nInternată: 30.06.20"
+  },
+  {
+   "doc_id": "val-00492",
+   "kind": "boundary",
+   "gold_label": "FACILITY",
+   "pred_label": "FACILITY",
+   "leaked": false,
+   "left": "XAMEN HISTOPATOLOGIC Nr. FO-2025-766915\n",
+   "span": "Institutul de Cardiologie Dej",
+   "right": " - Serviciul de Anatomie Patologica\n\nNum"
+  },
+  {
+   "doc_id": "val-00494",
+   "kind": "boundary",
+   "gold_label": "PERSON_PATIENT",
+   "pred_label": "PERSON_PATIENT",
+   "leaked": false,
+   "left": "Externare - ",
+   "span": "Tabacu",
+   "right": " Constantina, FO 355301\n\nInternata: 08.0"
+  },
+  {
+   "doc_id": "val-00494",
+   "kind": "boundary",
+   "gold_label": "PERSON_PATIENT",
+   "pred_label": "PERSON_PATIENT",
+   "leaked": false,
+   "left": "Externare - Tabacu ",
+   "span": "Constantina",
+   "right": ", FO 355301\n\nInternata: 08.04.2023. Exte"
+  },
+  {
+   "doc_id": "val-00495",
+   "kind": "boundary",
+   "gold_label": "FACILITY",
+   "pred_label": "FACILITY",
+   "leaked": false,
+   "left": "TIN DE EXAMEN HISTOPATOLOGIC Nr. 523070\n",
+   "span": "Centrul Medical Dobre Med",
+   "right": " - Serviciul de Anatomie Patologică\n\nNum"
+  },
+  {
+   "doc_id": "val-00497",
+   "kind": "boundary",
+   "gold_label": "PERSON_PATIENT",
+   "pred_label": "PERSON_PATIENT",
+   "leaked": false,
+   "left": "Externare - ",
+   "span": "Stancu",
+   "right": " Iulian, FO 520073\n\nInternat: 08/04/2025"
+  },
+  {
+   "doc_id": "val-00497",
+   "kind": "boundary",
+   "gold_label": "PERSON_PATIENT",
+   "pred_label": "PERSON_PATIENT",
+   "leaked": false,
+   "left": "Externare - Stancu ",
+   "span": "Iulian",
+   "right": ", FO 520073\n\nInternat: 08/04/2025. Exter"
+  },
+  {
+   "doc_id": "val-00498",
+   "kind": "boundary",
+   "gold_label": "FACILITY",
+   "pred_label": "FACILITY",
+   "leaked": false,
+   "left": "TIN DE EXAMEN HISTOPATOLOGIC Nr. 602636\n",
+   "span": "Centrul Medical Dima Med",
+   "right": " - Serviciul de Anatomie Patologică\n\nNum"
+  }
+ ]
+}

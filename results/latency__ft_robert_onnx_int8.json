@@ -1,0 +1,13 @@
+{
+ "system": "ft_robert_onnx_int8",
+ "dataset": "SYNTHETIC-dev",
+ "n_docs": 300,
+ "n_chars": 152508,
+ "page_chars": 2000,
+ "seconds": 30.045,
+ "ms_per_page": 394.0,
+ "cpu": "x86_64",
+ "cpu_count": 4,
+ "onnxruntime": "1.32.0",
+ "model_mb": 118.8
+}

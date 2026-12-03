@@ -125,8 +125,13 @@ def fetch(a) -> None:
     from huggingface_hub import HfApi
 
     out = BUILD / "output"
-    shutil.rmtree(out, ignore_errors=True)
-    kaggle("kernels", "output", f"{user()}/{SLUG}", "-p", str(out), "--force")
+    if not (out / "BEST").exists() or a.redownload:
+        shutil.rmtree(out, ignore_errors=True)
+        # the CLI can exit 1 after downloading everything; BEST is the real check
+        subprocess.run(["kaggle", "kernels", "output", f"{user()}/{SLUG}", "-p", str(out),
+                        "--force"])
+    if not (out / "BEST").exists():
+        raise SystemExit(f"download incomplete: no {out}/BEST")
     best = (out / "BEST").read_text().strip()
     api = HfApi()
     for base in ("robert", "mmbert"):
@@ -156,6 +161,7 @@ def main() -> None:
     sub.add_parser("status")
     f = sub.add_parser("fetch")
     f.add_argument("--hf-user", required=True)
+    f.add_argument("--redownload", action="store_true", help="ignore runs/kaggle/output")
     a = ap.parse_args()
     {"push": push, "status": status, "fetch": fetch}[a.cmd](a)
 
