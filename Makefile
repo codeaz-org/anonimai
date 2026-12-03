@@ -1,5 +1,5 @@
 # AnonimAI - developer & operator entrypoints
-.PHONY: up down logs ps test lint demo clean env data eval push-data fetch-results model
+.PHONY: up down logs ps test lint demo clean env data eval push-data fetch-results model kaggle-train kaggle-status kaggle-fetch
 
 # Start the full stack (api + worker + db + redis). Copies .env on first run.
 up:
@@ -60,3 +60,12 @@ fetch-results:
 model:
 	python -c "from huggingface_hub import snapshot_download as d; d('$(HF_MODEL)', allow_patterns=['onnx-int8/*'], local_dir='models/_dl')"
 	mkdir -p models/ner && cp models/_dl/onnx-int8/* models/ner/ && rm -rf models/_dl
+
+# Phase 4 on a free Kaggle T4, no secrets on Kaggle (see ml/kaggle_job.py).
+# Needs `pip install kaggle` + a Kaggle login, and HF_TOKEN locally for kaggle-fetch.
+kaggle-train:
+	python -m ml.kaggle_job push
+kaggle-status:
+	python -m ml.kaggle_job status
+kaggle-fetch:
+	python -m ml.kaggle_job fetch --hf-user $(HF_USER)
