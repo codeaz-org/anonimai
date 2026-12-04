@@ -48,3 +48,5 @@ data/synthetic/
 data/gold/
 results/preds/
 runs/
+models/ner/*
+!models/ner/README.md

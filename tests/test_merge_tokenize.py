@@ -131,6 +131,17 @@ def test_rules_win_over_ner_and_ner_spans_are_trimmed():
     for e in subtract_rules(ner, run_deterministic(t)):
         assert t[e.start:e.end] == e.text
 
+    d = "Data nasterii: 15.09.1977"  # rule span wins, model's finer label is kept
+    rules = run_deterministic(d)
+    ner = [Entity("DATE", 15, 25, d[15:25], 0.9, "ner", {"ner_label": "DATE_OF_BIRTH"})]
+    assert subtract_rules(ner, rules) == []
+    assert [(r.type, r.meta.get("ner_label")) for r in rules] == [("DATE", "DATE_OF_BIRTH")]
+
+    o = "Data: l6/06/2026"  # OCR noise: the model's wider span is kept, nothing readable
+    rules = run_deterministic(o)
+    assert subtract_rules([Entity("DATE", 6, 16, o[6:16], 0.9, "ner")], rules) == []
+    assert [(r.type, r.text) for r in rules] == [("DATE", "l6/06/2026")]
+
 
 def test_ner_engine_is_a_noop_without_a_model(monkeypatch, tmp_path):
     from app.core.config import get_settings

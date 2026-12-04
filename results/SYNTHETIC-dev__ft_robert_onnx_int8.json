@@ -20,51 +20,51 @@
  "fine": {
   "overall": {
    "strict": {
-    "precision": 0.8775007694675284,
+    "precision": 0.8898252184769039,
     "recall": 0.9158368133633151,
-    "f1": 0.8962590380383527,
+    "f1": 0.9026436599651734,
     "n_gold": 3113,
-    "n_pred": 3249
+    "n_pred": 3204
    },
    "partial": {
-    "precision": 0.9255155432440751,
-    "recall": 0.9707677481529071,
-    "f1": 0.9476017047365048,
+    "precision": 0.9378901373283396,
+    "recall": 0.9694828140057822,
+    "f1": 0.9534248338054241,
     "n_gold": 3113,
-    "n_pred": 3249
+    "n_pred": 3204
    }
   },
   "per_label": {
    "ADDRESS": {
     "strict": {
-     "precision": 0.9565217391304348,
+     "precision": 0.9734513274336283,
      "recall": 0.9821428571428571,
-     "f1": 0.9691629955947136,
+     "f1": 0.9777777777777777,
      "n_gold": 112,
-     "n_pred": 115
+     "n_pred": 113
     },
     "partial": {
-     "precision": 0.991304347826087,
+     "precision": 1.0,
      "recall": 1.0,
-     "f1": 0.9956331877729258,
+     "f1": 1.0,
      "n_gold": 112,
-     "n_pred": 115
+     "n_pred": 113
     }
    },
    "AGE": {
     "strict": {
-     "precision": 0.9933774834437086,
+     "precision": 1.0,
      "recall": 1.0,
-     "f1": 0.9966777408637874,
+     "f1": 1.0,
      "n_gold": 150,
-     "n_pred": 151
+     "n_pred": 150
     },
     "partial": {
-     "precision": 0.9933774834437086,
+     "precision": 1.0,
      "recall": 1.0,
-     "f1": 0.9966777408637874,
+     "f1": 1.0,
      "n_gold": 150,
-     "n_pred": 151
+     "n_pred": 150
     }
    },
    "CNP": {
@@ -76,34 +76,34 @@
      "n_pred": 192
     },
     "partial": {
-     "precision": 0.9635416666666666,
-     "recall": 0.9893048128342246,
-     "f1": 0.9762532981530343,
+     "precision": 0.9583333333333334,
+     "recall": 0.983957219251337,
+     "f1": 0.9709762532981531,
      "n_gold": 187,
      "n_pred": 192
     }
    },
    "DATE": {
     "strict": {
-     "precision": 0.9076576576576577,
-     "recall": 0.8955555555555555,
-     "f1": 0.9015659955257271,
+     "precision": 0.9115646258503401,
+     "recall": 0.8933333333333333,
+     "f1": 0.9023569023569025,
      "n_gold": 450,
-     "n_pred": 444
+     "n_pred": 441
     },
     "partial": {
-     "precision": 0.972972972972973,
+     "precision": 0.9795918367346939,
      "recall": 1.0,
-     "f1": 0.9863013698630138,
+     "f1": 0.9896907216494846,
      "n_gold": 450,
-     "n_pred": 444
+     "n_pred": 441
     }
    },
    "DATE_OF_BIRTH": {
     "strict": {
-     "precision": 1.0,
-     "recall": 1.0,
-     "f1": 1.0,
+     "precision": 0.990990990990991,
+     "recall": 0.990990990990991,
+     "f1": 0.990990990990991,
      "n_gold": 111,
      "n_pred": 111
     },
@@ -133,18 +133,18 @@
    },
    "FACILITY": {
     "strict": {
-     "precision": 0.7229551451187335,
+     "precision": 0.732620320855615,
      "recall": 0.8106508875739645,
-     "f1": 0.7642956764295676,
+     "f1": 0.7696629213483145,
      "n_gold": 338,
-     "n_pred": 379
+     "n_pred": 374
     },
     "partial": {
-     "precision": 0.8918205804749341,
+     "precision": 0.9037433155080213,
      "recall": 1.0,
-     "f1": 0.9428172942817294,
+     "f1": 0.9494382022471909,
      "n_gold": 338,
-     "n_pred": 379
+     "n_pred": 374
     }
    },
    "IBAN": {
@@ -165,50 +165,50 @@
    },
    "INSURANCE_ID": {
     "strict": {
-     "precision": 0.9367088607594937,
+     "precision": 0.925,
      "recall": 0.9866666666666667,
-     "f1": 0.961038961038961,
+     "f1": 0.9548387096774195,
      "n_gold": 75,
-     "n_pred": 79
+     "n_pred": 80
     },
     "partial": {
-     "precision": 0.9493670886075949,
+     "precision": 0.95,
      "recall": 1.0,
-     "f1": 0.974025974025974,
+     "f1": 0.9743589743589743,
      "n_gold": 75,
-     "n_pred": 79
+     "n_pred": 80
     }
    },
    "PERSON_PATIENT": {
     "strict": {
-     "precision": 0.7554054054054054,
-     "recall": 0.930116472545757,
-     "f1": 0.8337061894108874,
+     "precision": 0.8028368794326242,
+     "recall": 0.9417637271214643,
+     "f1": 0.8667687595712098,
      "n_gold": 601,
-     "n_pred": 740
+     "n_pred": 705
     },
     "partial": {
-     "precision": 0.7972972972972973,
-     "recall": 0.9816971713810316,
-     "f1": 0.8799403430275913,
+     "precision": 0.8397163120567376,
+     "recall": 0.9833610648918469,
+     "f1": 0.9058796266928347,
      "n_gold": 601,
-     "n_pred": 740
+     "n_pred": 705
     }
    },
    "PERSON_STAFF": {
     "strict": {
-     "precision": 0.9151873767258383,
-     "recall": 0.8241563055062167,
-     "f1": 0.8672897196261682,
+     "precision": 0.9037328094302554,
+     "recall": 0.8170515097690941,
+     "f1": 0.8582089552238806,
      "n_gold": 563,
-     "n_pred": 507
+     "n_pred": 509
     },
     "partial": {
-     "precision": 0.9585798816568047,
-     "recall": 0.8614564831261101,
-     "f1": 0.9074267631416345,
+     "precision": 0.9489194499017681,
+     "recall": 0.8543516873889876,
+     "f1": 0.8991558911521447,
      "n_gold": 563,
-     "n_pred": 507
+     "n_pred": 509
     }
    },
    "PHONE": {
@@ -229,18 +229,18 @@
    },
    "RECORD_ID": {
     "strict": {
-     "precision": 0.9736842105263158,
-     "recall": 0.9946236559139785,
-     "f1": 0.9840425531914894,
+     "precision": 0.9787234042553191,
+     "recall": 0.989247311827957,
+     "f1": 0.983957219251337,
      "n_gold": 186,
-     "n_pred": 190
+     "n_pred": 188
     },
     "partial": {
-     "precision": 0.9789473684210527,
+     "precision": 0.9893617021276596,
      "recall": 1.0,
-     "f1": 0.9893617021276596,
+     "f1": 0.9946524064171123,
      "n_gold": 186,
-     "n_pred": 190
+     "n_pred": 188
     }
    }
   }
@@ -248,51 +248,51 @@
  "coarse": {
   "overall": {
    "strict": {
-    "precision": 0.9021237303785781,
-    "recall": 0.9415354963058143,
-    "f1": 0.9214083621502673,
+    "precision": 0.9160424469413233,
+    "recall": 0.9428204304529393,
+    "f1": 0.9292385626088333,
     "n_gold": 3113,
-    "n_pred": 3249
+    "n_pred": 3204
    },
    "partial": {
-    "precision": 0.956294244382887,
-    "recall": 0.9987150658528751,
-    "f1": 0.9770444204569086,
+    "precision": 0.9703495630461922,
+    "recall": 0.9983938323160938,
+    "f1": 0.9841719557948375,
     "n_gold": 3113,
-    "n_pred": 3249
+    "n_pred": 3204
    }
   },
   "per_label": {
    "ADDRESS": {
     "strict": {
-     "precision": 0.9565217391304348,
+     "precision": 0.9734513274336283,
      "recall": 0.9821428571428571,
-     "f1": 0.9691629955947136,
+     "f1": 0.9777777777777777,
      "n_gold": 112,
-     "n_pred": 115
+     "n_pred": 113
     },
     "partial": {
-     "precision": 0.991304347826087,
+     "precision": 1.0,
      "recall": 1.0,
-     "f1": 0.9956331877729258,
+     "f1": 1.0,
      "n_gold": 112,
-     "n_pred": 115
+     "n_pred": 113
     }
    },
    "AGE": {
     "strict": {
-     "precision": 0.9933774834437086,
+     "precision": 1.0,
      "recall": 1.0,
-     "f1": 0.9966777408637874,
+     "f1": 1.0,
      "n_gold": 150,
-     "n_pred": 151
+     "n_pred": 150
     },
     "partial": {
-     "precision": 0.9933774834437086,
+     "precision": 1.0,
      "recall": 1.0,
-     "f1": 0.9966777408637874,
+     "f1": 1.0,
      "n_gold": 150,
-     "n_pred": 151
+     "n_pred": 150
     }
    },
    "CNP": {
@@ -304,27 +304,27 @@
      "n_pred": 192
     },
     "partial": {
-     "precision": 0.9635416666666666,
-     "recall": 0.9893048128342246,
-     "f1": 0.9762532981530343,
+     "precision": 0.9583333333333334,
+     "recall": 0.983957219251337,
+     "f1": 0.9709762532981531,
      "n_gold": 187,
      "n_pred": 192
     }
    },
    "DATE": {
     "strict": {
-     "precision": 0.9261261261261261,
-     "recall": 0.9162210338680927,
-     "f1": 0.9211469534050178,
+     "precision": 0.927536231884058,
+     "recall": 0.9126559714795008,
+     "f1": 0.9200359389038634,
      "n_gold": 561,
-     "n_pred": 555
+     "n_pred": 552
     },
     "partial": {
-     "precision": 0.9783783783783784,
+     "precision": 0.9836956521739131,
      "recall": 1.0,
-     "f1": 0.9890710382513661,
+     "f1": 0.9917808219178083,
      "n_gold": 561,
-     "n_pred": 555
+     "n_pred": 552
     }
    },
    "EMAIL": {
@@ -345,18 +345,18 @@
    },
    "FACILITY": {
     "strict": {
-     "precision": 0.7229551451187335,
+     "precision": 0.732620320855615,
      "recall": 0.8106508875739645,
-     "f1": 0.7642956764295676,
+     "f1": 0.7696629213483145,
      "n_gold": 338,
-     "n_pred": 379
+     "n_pred": 374
     },
     "partial": {
-     "precision": 0.8918205804749341,
+     "precision": 0.9037433155080213,
      "recall": 1.0,
-     "f1": 0.9428172942817294,
+     "f1": 0.9494382022471909,
      "n_gold": 338,
-     "n_pred": 379
+     "n_pred": 374
     }
    },
    "IBAN": {
@@ -377,34 +377,34 @@
    },
    "INSURANCE_ID": {
     "strict": {
-     "precision": 0.9367088607594937,
+     "precision": 0.925,
      "recall": 0.9866666666666667,
-     "f1": 0.961038961038961,
+     "f1": 0.9548387096774195,
      "n_gold": 75,
-     "n_pred": 79
+     "n_pred": 80
     },
     "partial": {
-     "precision": 0.9493670886075949,
+     "precision": 0.95,
      "recall": 1.0,
-     "f1": 0.974025974025974,
+     "f1": 0.9743589743589743,
      "n_gold": 75,
-     "n_pred": 79
+     "n_pred": 80
     }
    },
    "PERSON": {
     "strict": {
-     "precision": 0.884522854851644,
-     "recall": 0.947594501718213,
-     "f1": 0.9149730402322688,
+     "precision": 0.914332784184514,
+     "recall": 0.9536082474226805,
+     "f1": 0.9335576114381834,
      "n_gold": 1164,
-     "n_pred": 1247
+     "n_pred": 1214
     },
     "partial": {
-     "precision": 0.9430633520449078,
+     "precision": 0.971169686985173,
      "recall": 0.9982817869415808,
-     "f1": 0.9698872697824391,
+     "f1": 0.9845391200363347,
      "n_gold": 1164,
-     "n_pred": 1247
+     "n_pred": 1214
     }
    },
    "PHONE": {
@@ -425,58 +425,58 @@
    },
    "RECORD_ID": {
     "strict": {
-     "precision": 0.9736842105263158,
-     "recall": 0.9946236559139785,
-     "f1": 0.9840425531914894,
+     "precision": 0.9787234042553191,
+     "recall": 0.989247311827957,
+     "f1": 0.983957219251337,
      "n_gold": 186,
-     "n_pred": 190
+     "n_pred": 188
     },
     "partial": {
-     "precision": 0.9789473684210527,
+     "precision": 0.9893617021276596,
      "recall": 1.0,
-     "f1": 0.9893617021276596,
+     "f1": 0.9946524064171123,
      "n_gold": 186,
-     "n_pred": 190
+     "n_pred": 188
     }
    }
   }
  },
- "leak_rate": 0.02666666666666667,
+ "leak_rate": 0.023333333333333334,
  "n_docs": 300,
- "n_leaked_docs": 8,
+ "n_leaked_docs": 7,
  "slices": {
   "no_diacritics": {
    "n_docs": 65,
    "fine": {
     "strict": {
-     "precision": 0.8739376770538244,
-     "recall": 0.9113737075332349,
-     "f1": 0.8922631959508316,
+     "precision": 0.8880918220946915,
+     "recall": 0.914327917282127,
+     "f1": 0.901018922852984,
      "n_gold": 677,
-     "n_pred": 706
+     "n_pred": 697
     },
     "partial": {
-     "precision": 0.9263456090651558,
+     "precision": 0.9383070301291249,
      "recall": 0.9763663220088626,
-     "f1": 0.9506984640827602,
+     "f1": 0.9569584105813664,
      "n_gold": 677,
-     "n_pred": 706
+     "n_pred": 697
     }
    },
    "coarse": {
     "strict": {
-     "precision": 0.8923512747875354,
-     "recall": 0.930576070901034,
-     "f1": 0.9110629067245121,
+     "precision": 0.9081779053084649,
+     "recall": 0.9350073855243722,
+     "f1": 0.9213973799126638,
      "n_gold": 677,
-     "n_pred": 706
+     "n_pred": 697
     },
     "partial": {
-     "precision": 0.9518413597733711,
+     "precision": 0.9612625538020086,
      "recall": 0.9985228951255539,
-     "f1": 0.9746234713580777,
+     "f1": 0.9795385191000495,
      "n_gold": 677,
-     "n_pred": 706
+     "n_pred": 697
     }
    },
    "leak_rate": 0.015384615384615385,
@@ -486,34 +486,34 @@
    "n_docs": 40,
    "fine": {
     "strict": {
-     "precision": 0.8382687927107062,
-     "recall": 0.8803827751196173,
-     "f1": 0.8588098016336055,
+     "precision": 0.8299319727891157,
+     "recall": 0.8755980861244019,
+     "f1": 0.8521536670547147,
      "n_gold": 418,
-     "n_pred": 439
+     "n_pred": 441
     },
     "partial": {
-     "precision": 0.9066059225512528,
+     "precision": 0.909297052154195,
      "recall": 0.9545454545454546,
-     "f1": 0.9299582753824757,
+     "f1": 0.9313720068572692,
      "n_gold": 418,
-     "n_pred": 439
+     "n_pred": 441
     }
    },
    "coarse": {
     "strict": {
-     "precision": 0.876993166287016,
-     "recall": 0.9210526315789473,
-     "f1": 0.898483080513419,
+     "precision": 0.8684807256235828,
+     "recall": 0.916267942583732,
+     "f1": 0.8917345750873108,
      "n_gold": 418,
-     "n_pred": 439
+     "n_pred": 441
     },
     "partial": {
-     "precision": 0.958997722095672,
+     "precision": 0.9591836734693877,
      "recall": 0.9952153110047847,
-     "f1": 0.9767709047913843,
+     "f1": 0.9768673494878841,
      "n_gold": 418,
-     "n_pred": 439
+     "n_pred": 441
     }
    },
    "leak_rate": 0.1,
@@ -523,81 +523,81 @@
    "n_docs": 188,
    "fine": {
     "strict": {
-     "precision": 0.8526558891454965,
-     "recall": 0.8926499032882012,
-     "f1": 0.8721946609969288,
+     "precision": 0.8686820973075107,
+     "recall": 0.8892649903288201,
+     "f1": 0.8788530465949821,
      "n_gold": 2068,
-     "n_pred": 2165
+     "n_pred": 2117
     },
     "partial": {
-     "precision": 0.9094688221709007,
-     "recall": 0.960348162475822,
-     "f1": 0.9342162568556337,
+     "precision": 0.9291450165328294,
+     "recall": 0.9584139264990329,
+     "f1": 0.9435525463929377,
      "n_gold": 2068,
-     "n_pred": 2165
+     "n_pred": 2117
     }
    },
    "coarse": {
     "strict": {
-     "precision": 0.889607390300231,
-     "recall": 0.9313346228239845,
-     "f1": 0.9099929128277816,
+     "precision": 0.9083608880491261,
+     "recall": 0.9298839458413927,
+     "f1": 0.9189964157706093,
      "n_gold": 2068,
-     "n_pred": 2165
+     "n_pred": 2117
     },
     "partial": {
-     "precision": 0.9524249422632795,
+     "precision": 0.9749645725082664,
      "recall": 0.9990328820116054,
-     "f1": 0.975172328228592,
+     "f1": 0.9868519987216032,
      "n_gold": 2068,
-     "n_pred": 2165
+     "n_pred": 2117
     }
    },
-   "leak_rate": 0.03723404255319149,
-   "n_leaked_docs": 7,
+   "leak_rate": 0.031914893617021274,
+   "n_leaked_docs": 6,
    "tagged_spans": {
     "n_spans": 226,
-    "coarse_strict_recall": 0.9867256637168141,
+    "coarse_strict_recall": 0.9823008849557522,
     "coarse_partial_recall": 1.0,
-    "span_leak_rate": 0.008849557522123894
+    "span_leak_rate": 0.01327433628318584
    }
   },
   "cnp_split": {
    "n_docs": 56,
    "fine": {
     "strict": {
-     "precision": 0.9102990033222591,
-     "recall": 0.9319727891156463,
-     "f1": 0.9210084033613446,
+     "precision": 0.9183333333333333,
+     "recall": 0.9370748299319728,
+     "f1": 0.9276094276094277,
      "n_gold": 588,
-     "n_pred": 602
+     "n_pred": 600
     },
     "partial": {
-     "precision": 0.9651162790697675,
+     "precision": 0.9683333333333334,
      "recall": 0.9982993197278912,
-     "f1": 0.9814273915758516,
+     "f1": 0.9830880275803225,
      "n_gold": 588,
-     "n_pred": 602
+     "n_pred": 600
     }
    },
    "coarse": {
     "strict": {
-     "precision": 0.9102990033222591,
-     "recall": 0.9319727891156463,
-     "f1": 0.9210084033613446,
+     "precision": 0.9183333333333333,
+     "recall": 0.9370748299319728,
+     "f1": 0.9276094276094277,
      "n_gold": 588,
-     "n_pred": 602
+     "n_pred": 600
     },
     "partial": {
-     "precision": 0.9667774086378738,
+     "precision": 0.97,
      "recall": 1.0,
-     "f1": 0.9831081081081081,
+     "f1": 0.9847715736040609,
      "n_gold": 588,
-     "n_pred": 602
+     "n_pred": 600
     }
    },
-   "leak_rate": 0.03571428571428571,
-   "n_leaked_docs": 2,
+   "leak_rate": 0.017857142857142856,
+   "n_leaked_docs": 1,
    "tagged_spans": {
     "n_spans": 56,
     "coarse_strict_recall": 1.0,
@@ -607,16 +607,6 @@
   }
  },
  "errors": [
-  {
-   "doc_id": "dev-00001",
-   "kind": "spurious",
-   "gold_label": null,
-   "pred_label": "DATE",
-   "leaked": false,
-   "left": "emoglobină             21,1 g/dL     12 ",
-   "span": "-",
-   "right": " 16\nLeucocite               2,4 mii/µL  "
-  },
   {
    "doc_id": "dev-00002",
    "kind": "spurious",
@@ -678,16 +668,6 @@
    "right": ", tel. +40 730 012 082\n\nMotivul prezentă"
   },
   {
-   "doc_id": "dev-00004",
-   "kind": "spurious",
-   "gold_label": null,
-   "pred_label": "FACILITY",
-   "leaked": false,
-   "left": "UPU ",
-   "span": "-",
-   "right": " Spitalul Municipal Prejmer\nFIȘĂ DE PREZ"
-  },
-  {
    "doc_id": "dev-00005",
    "kind": "boundary",
    "gold_label": "FACILITY",
@@ -696,16 +676,6 @@
    "left": "RAPORT DE ECOGR AFIE ABDOMINALĂ\n",
    "span": "Laboratorul Ioniță Lab",
    "right": " - Laborator e Radiologie și Imagistică "
-  },
-  {
-   "doc_id": "dev-00006",
-   "kind": "spurious",
-   "gold_label": null,
-   "pred_label": "RECORD_ID",
-   "leaked": false,
-   "left": "asenesc Zimnicea\nRETETA MEDICALA  Seria ",
-   "span": "1523",
-   "right": " Nr. P9242020\n\nPacient: Alma Aanei     C"
   },
   {
    "doc_id": "dev-00007",
@@ -726,16 +696,6 @@
    "left": "B-dul Marin Nr. 94\nInternat in perioada ",
    "span": "05/04/2023",
    "right": " - 26/04/2023\n\nDiagnostic la externare: "
-  },
-  {
-   "doc_id": "dev-00010",
-   "kind": "spurious",
-   "gold_label": null,
-   "pred_label": "PERSON_PATIENT",
-   "leaked": false,
-   "left": "Consult ambulatoriu - 2024-08-22\n\n",
-   "span": "Pacientul",
-   "right": " Mihail Barbu, 22 ani, se prezintă pentr"
   },
   {
    "doc_id": "dev-00011",
@@ -828,24 +788,14 @@
    "right": " RISCURILE ÎNTRERUPERII TRATAMENTULUI.\n\n"
   },
   {
-   "doc_id": "dev-00015",
-   "kind": "spurious",
-   "gold_label": null,
-   "pred_label": "ADDRESS",
-   "leaked": false,
-   "left": "SC. 76 AP. 213, STRAJA\nINTERNAT ÎN PERIO",
-   "span": "ADA",
-   "right": " 04.09.2023 - 2 OCTOMBRIE 2023\n\nDIAGNOST"
-  },
-  {
-   "doc_id": "dev-00017",
-   "kind": "spurious",
-   "gold_label": null,
-   "pred_label": "DATE",
-   "leaked": false,
-   "left": "emoglobina             20,1 g/dL     12 ",
-   "span": "- 16",
-   "right": "\nLeucocite               19,4 mii/µL   4"
+   "doc_id": "dev-00018",
+   "kind": "boundary",
+   "gold_label": "PERSON_PATIENT",
+   "pred_label": "PERSON_PATIENT",
+   "leaked": true,
+   "left": "ui c salbutamol spray.\n\nI-am comuriicat ",
+   "span": "ironei Pușcașu",
+   "right": " că rezultatele vor fi trimise pe dresa "
   },
   {
    "doc_id": "dev-00018",
@@ -858,18 +808,8 @@
    "right": ". Pentru proramari, oatc suna la 0218 01"
   },
   {
-   "doc_id": "dev-00018",
-   "kind": "spurious",
-   "gold_label": null,
-   "pred_label": "PERSON_PATIENT",
-   "leaked": false,
-   "left": "Consult de speeialita te - 04.05.2024\n\n",
-   "span": "Pacienta",
-   "right": " Mirona Pușcașu, 56 ani, se prezintă acu"
-  },
-  {
    "doc_id": "dev-00019",
-   "kind": "boundary",
+   "kind": "wrong_label",
    "gold_label": "PERSON_STAFF",
    "pred_label": "PERSON_PATIENT",
    "leaked": false,
@@ -898,16 +838,6 @@
    "right": "\nSpitalul Clinic Judeţean de Urgenţă Bai"
   },
   {
-   "doc_id": "dev-00019",
-   "kind": "spurious",
-   "gold_label": null,
-   "pred_label": "PERSON_PATIENT",
-   "leaked": false,
-   "left": "n contul RO69 PIRB 7458 5973 6925 2669.\n",
-   "span": "Pacientul",
-   "right": " poate fi contactat la 0754136201 sau gr"
-  },
-  {
    "doc_id": "dev-00020",
    "kind": "boundary",
    "gold_label": "PERSON_PATIENT",
@@ -916,16 +846,6 @@
    "left": "echirghiol\nPersoană de contact: familia ",
    "span": "Aanei",
    "right": ", tel. 0718 011 347\n\nMotivul prezentării"
-  },
-  {
-   "doc_id": "dev-00021",
-   "kind": "boundary",
-   "gold_label": "FACILITY",
-   "pred_label": "FACILITY",
-   "leaked": false,
-   "left": "RAPORT DE RADIOGRAFIE TORACICĂ\n",
-   "span": "POLICLINICA BORSA",
-   "right": " - LABORATOR DE RADIOLOGIE ȘI IMAGISTICĂ"
   },
   {
    "doc_id": "dev-00021",
@@ -1019,7 +939,7 @@
   },
   {
    "doc_id": "dev-00027",
-   "kind": "boundary",
+   "kind": "wrong_label",
    "gold_label": "PERSON_STAFF",
    "pred_label": "PERSON_PATIENT",
    "leaked": false,
@@ -1048,16 +968,6 @@
    "right": "\nSpitalul Municipal Caransebes\n"
   },
   {
-   "doc_id": "dev-00027",
-   "kind": "spurious",
-   "gold_label": null,
-   "pred_label": "PERSON_PATIENT",
-   "leaked": false,
-   "left": "n contul RO90 RNCB 9986 1709 2969 0264.\n",
-   "span": "Pacientul",
-   "right": " poate fi contactat la 0793 549 396 sau "
-  },
-  {
    "doc_id": "dev-00028",
    "kind": "boundary",
    "gold_label": "PERSON_PATIENT",
@@ -1081,10 +991,20 @@
    "doc_id": "dev-00028",
    "kind": "spurious",
    "gold_label": null,
-   "pred_label": "PERSON_STAFF",
+   "pred_label": "PERSON_PATIENT",
    "leaked": false,
    "left": " 0040 705 593 363\n\nMOTIVUL PREZENTARII: ",
-   "span": "FEBRA",
+   "span": "FE",
+   "right": "BRA\nTRIAJ: COD ROSU\nANTECEDENTE: BPOC ST"
+  },
+  {
+   "doc_id": "dev-00028",
+   "kind": "spurious",
+   "gold_label": null,
+   "pred_label": "PERSON_STAFF",
+   "leaked": false,
+   "left": "040 705 593 363\n\nMOTIVUL PREZENTARII: FE",
+   "span": "BRA",
    "right": "\nTRIAJ: COD ROSU\nANTECEDENTE: BPOC STADI"
   },
   {
@@ -1096,16 +1016,6 @@
    "left": "RAPORT DE ECOGRAFIE ABDOMINALA\n",
    "span": "Laboratorul Marin Lab",
    "right": " - Laborator de Radiologie si Imagistica"
-  },
-  {
-   "doc_id": "dev-00029",
-   "kind": "spurious",
-   "gold_label": null,
-   "pred_label": "FACILITY",
-   "leaked": false,
-   "left": "AFIE ABDOMINALA\nLaboratorul Marin Lab - ",
-   "span": "Laborator de Radiologie si Imagistica Medicala",
-   "right": "\n\nPacient: Ababei Horatiu (n. 04/08/1959"
   },
   {
    "doc_id": "dev-00031",
@@ -1129,37 +1039,17 @@
   },
   {
    "doc_id": "dev-00033",
-   "kind": "boundary",
-   "gold_label": "PERSON_STAFF",
+   "kind": "spurious",
+   "gold_label": null,
    "pred_label": "PERSON_STAFF",
    "leaked": false,
-   "left": "ei Dobre la 0739454612.\nValidat: biolog ",
-   "span": "Flora Preda",
-   "right": "\n"
-  },
-  {
-   "doc_id": "dev-00033",
-   "kind": "spurious",
-   "gold_label": null,
-   "pred_label": "DATE",
-   "leaked": false,
-   "left": "emoglobină             13,1 g/dL     12 ",
-   "span": "- 16",
-   "right": "\nLeucocite               27,4 mii/µL   4"
-  },
-  {
-   "doc_id": "dev-00034",
-   "kind": "spurious",
-   "gold_label": null,
-   "pred_label": "PERSON_PATIENT",
-   "leaked": false,
-   "left": "Consult de specialitate - 14.12.2022 \n",
-   "span": "Pacienta",
-   "right": " Nistor Rebeca, 24 ani. se prczinta la r"
+   "left": "Ceraselei Dobre la 0739454612.\nValidat: ",
+   "span": "bio",
+   "right": "log Flora Preda\n"
   },
   {
    "doc_id": "dev-00035",
-   "kind": "boundary",
+   "kind": "wrong_label",
    "gold_label": "PERSON_STAFF",
    "pred_label": "PERSON_PATIENT",
    "leaked": false,
@@ -1206,6 +1096,16 @@
    "left": "RAPORT DE EXAMINAR RMN\n",
    "span": "INSTITUTUL DE CARDIOLOGI NADLAC",
    "right": " - LABORATOR DE RADIOLOIE ȘI IMAGISTICĂ "
+  },
+  {
+   "doc_id": "dev-00037",
+   "kind": "boundary",
+   "gold_label": "RECORD_ID",
+   "pred_label": "RECORD_ID",
+   "leaked": false,
+   "left": "ETA PREDA (N. 10/09/1953)\nID EXAMINARE: ",
+   "span": "P5512468",
+   "right": "\nDATA EXAMNĂRII: 20 AUGUST 206\nMEDIC TRI"
   },
   {
    "doc_id": "dev-00037",
@@ -1298,16 +1198,6 @@
    "right": " - Laborator de Radiologie şi Imagistică"
   },
   {
-   "doc_id": "dev-00045",
-   "kind": "spurious",
-   "gold_label": null,
-   "pred_label": "FACILITY",
-   "leaked": false,
-   "left": "ţean de Urgenţă Valea Mare (Negresti) - ",
-   "span": "Laborator de Radiologie şi Imagistică Medicală",
-   "right": "\n\nPacient: Vlaicu Ene (n. 1 septembrie 1"
-  },
-  {
    "doc_id": "dev-00047",
    "kind": "boundary",
    "gold_label": "DATE",
@@ -1333,8 +1223,8 @@
    "gold_label": null,
    "pred_label": "FACILITY",
    "leaked": false,
-   "left": "pitalul de Boli Infectioase Babadag\nSect",
-   "span": "ia Gastroenterologie",
+   "left": "alul de Boli Infectioase Babadag\nSectia ",
+   "span": "Gastroenterologie",
    "right": "\nTelefon: (0218) 899 024\n\nSCRISOARE MEDI"
   },
   {
@@ -1343,8 +1233,8 @@
    "gold_label": null,
    "pred_label": "CNP",
    "leaked": false,
-   "left": "ie: Dr. Romulus Dochioiu, cod parafă 162",
-   "span": "0",
+   "left": "milie: Dr. Romulus Dochioiu, cod parafă ",
+   "span": "1620",
    "right": "21\n"
   },
   {
@@ -1368,18 +1258,8 @@
    "right": "\n"
   },
   {
-   "doc_id": "dev-00050",
-   "kind": "spurious",
-   "gold_label": null,
-   "pred_label": "PERSON_PATIENT",
-   "leaked": false,
-   "left": "Consult de specialitate - 14.08.2026\n\n",
-   "span": "Pacientul",
-   "right": " Casian Ene, 14 ani, se prezintă acuzând"
-  },
-  {
    "doc_id": "dev-00051",
-   "kind": "boundary",
+   "kind": "wrong_label",
    "gold_label": "PERSON_STAFF",
    "pred_label": "PERSON_PATIENT",
    "leaked": false,
@@ -1408,26 +1288,6 @@
    "right": "\nSpitalul Municipal Bragadiru\n"
   },
   {
-   "doc_id": "dev-00051",
-   "kind": "spurious",
-   "gold_label": null,
-   "pred_label": "PERSON_PATIENT",
-   "leaked": false,
-   "left": "Dochioiu\nCătre: Brândușa Suciu\nSubiect: ",
-   "span": "Rezultate",
-   "right": " - Marin\n\nSalut,\n\nVă scriu în legătură c"
-  },
-  {
-   "doc_id": "dev-00051",
-   "kind": "spurious",
-   "gold_label": null,
-   "pred_label": "PERSON_PATIENT",
-   "leaked": false,
-   "left": "ate în contul RO73RZBR4699490107795287.\n",
-   "span": "Pacientul",
-   "right": " poate fi contactat la 0214 015 331 sau "
-  },
-  {
    "doc_id": "dev-00052",
    "kind": "boundary",
    "gold_label": "PERSON_PATIENT",
@@ -1436,6 +1296,16 @@
    "left": "argu Mures\nPersoană de contact: familia ",
    "span": "Diaconu",
    "right": ", tel. 0040 216 198 809\n\nMotivul prezent"
+  },
+  {
+   "doc_id": "dev-00052",
+   "kind": "spurious",
+   "gold_label": null,
+   "pred_label": "FACILITY",
+   "leaked": false,
+   "left": "UPU ",
+   "span": "-",
+   "right": " Spitalul Municipal Targu Mures\nFIȘĂ DE "
   },
   {
    "doc_id": "dev-00053",
@@ -1468,16 +1338,6 @@
    "right": " - 05/08/2023\n\nDiagnostic la externare: "
   },
   {
-   "doc_id": "dev-00058",
-   "kind": "spurious",
-   "gold_label": null,
-   "pred_label": "PERSON_PATIENT",
-   "leaked": false,
-   "left": "Consult de specialitate - 24.09.2023\n\n",
-   "span": "Pacienta",
-   "right": " Nicoleta Cristea, 52 ani, se prezinta a"
-  },
-  {
    "doc_id": "dev-00059",
    "kind": "wrong_label",
    "gold_label": "PERSON_STAFF",
@@ -1496,16 +1356,6 @@
    "left": " sau stancu_nemes@gmail.com.\n\nCu stimă,\n",
    "span": "Carol Pop",
    "right": "\nCentrul Medical Aanei Med\n"
-  },
-  {
-   "doc_id": "dev-00059",
-   "kind": "spurious",
-   "gold_label": null,
-   "pred_label": "PERSON_PATIENT",
-   "leaked": false,
-   "left": "ate în contul RO36UGBI3142092202956286.\n",
-   "span": "Pacientul",
-   "right": " poate fi contactat la 0040 707 489 746 "
   },
   {
    "doc_id": "dev-00060",
@@ -1586,16 +1436,6 @@
    "left": "BILET DE TRIMITERE CĂTRE ",
    "span": "SPITAL\nUNI",
    "right": "TATEA MEDICALĂ: LABORATORUL ABABEI LAB\nC"
-  },
-  {
-   "doc_id": "dev-00064",
-   "kind": "spurious",
-   "gold_label": null,
-   "pred_label": "FACILITY",
-   "leaked": false,
-   "left": "BILET DE TRIMITERE CĂTRE SPITAL\nUNITA",
-   "span": "TE",
-   "right": "A MEDICALĂ: LABORATORUL ABABEI LAB\nCĂTRE"
   },
   {
    "doc_id": "dev-00066",
@@ -1688,16 +1528,6 @@
    "right": "\n\nDiagnostic la externare: BPOC stadiul "
   },
   {
-   "doc_id": "dev-00074",
-   "kind": "spurious",
-   "gold_label": null,
-   "pred_label": "PERSON_PATIENT",
-   "leaked": false,
-   "left": "Consult ambulatoriu - 20.03.2024\n\n",
-   "span": "Pacienta",
-   "right": " Luana Stancu, 31 ani, se prezintă acuzâ"
-  },
-  {
    "doc_id": "dev-00075",
    "kind": "wrong_label",
    "gold_label": "PERSON_STAFF",
@@ -1719,16 +1549,6 @@
   },
   {
    "doc_id": "dev-00076",
-   "kind": "boundary",
-   "gold_label": "PERSON_PATIENT",
-   "pred_label": "PERSON_PATIENT",
-   "leaked": false,
-   "left": "3, Oravita\nPersoană de contact: familia ",
-   "span": "Barbu",
-   "right": ", tel. 0777 772 111\n\nMotivul prezentării"
-  },
-  {
-   "doc_id": "dev-00076",
    "kind": "spurious",
    "gold_label": null,
    "pred_label": "FACILITY",
@@ -1736,6 +1556,16 @@
    "left": "UPU ",
    "span": "-",
    "right": " Institutul de Cardiologie Oravita\nFIŞĂ "
+  },
+  {
+   "doc_id": "dev-00076",
+   "kind": "spurious",
+   "gold_label": null,
+   "pred_label": "PERSON_STAFF",
+   "leaked": false,
+   "left": "0 Ap. 563, Oravita\nPersoană de contact: ",
+   "span": "familia",
+   "right": " Barbu, tel. 0777 772 111\n\nMotivul preze"
   },
   {
    "doc_id": "dev-00077",
@@ -1746,16 +1576,6 @@
    "left": "RAPORT DE EXAMINARE RMN\n",
    "span": "Clinica Medicală Preda",
    "right": " - Laborator de Radiologie și Imagistică"
-  },
-  {
-   "doc_id": "dev-00077",
-   "kind": "spurious",
-   "gold_label": null,
-   "pred_label": "FACILITY",
-   "leaked": false,
-   "left": " EXAMINARE RMN\nClinica Medicală Preda - ",
-   "span": "Laborator de Radiologie și Imagistică Medicală",
-   "right": "\n\nPacient: Leopoldina Tudor (n. 09.04.19"
   },
   {
    "doc_id": "dev-00079",
@@ -1788,16 +1608,6 @@
    "right": " RISCURILE ÎNTRERUPERII TRATAMENTULUI.\n\n"
   },
   {
-   "doc_id": "dev-00082",
-   "kind": "spurious",
-   "gold_label": null,
-   "pred_label": "PERSON_PATIENT",
-   "leaked": false,
-   "left": "Consult ambulatoriu - 14/09/2025\n\n",
-   "span": "Pacientul",
-   "right": " Marian Stoica, 38 ani, se prezintă acuz"
-  },
-  {
    "doc_id": "dev-00083",
    "kind": "wrong_label",
    "gold_label": "PERSON_STAFF",
@@ -1816,26 +1626,6 @@
    "left": "739 sau iustin_dinu@mail.ro.\n\nCu stimă,\n",
    "span": "DINU Aurică",
    "right": "\nSpitalul Municipal Darabani\n"
-  },
-  {
-   "doc_id": "dev-00083",
-   "kind": "spurious",
-   "gold_label": null,
-   "pred_label": "PERSON_PATIENT",
-   "leaked": false,
-   "left": "zultatele, dar nu am primit confirmare.\n",
-   "span": "Familia",
-   "right": " Dinului a cerut ca facturile să fie ach"
-  },
-  {
-   "doc_id": "dev-00083",
-   "kind": "spurious",
-   "gold_label": null,
-   "pred_label": "PERSON_PATIENT",
-   "leaked": false,
-   "left": "n contul RO35 BRDE 5262 5381 0321 3651.\n",
-   "span": "Pacientul",
-   "right": " poate fi contactat la (0772) 268 739 sa"
   },
   {
    "doc_id": "dev-00084",
@@ -1909,16 +1699,6 @@
   },
   {
    "doc_id": "dev-00092",
-   "kind": "boundary",
-   "gold_label": "PERSON_PATIENT",
-   "pred_label": "PERSON_PATIENT",
-   "leaked": false,
-   "left": "mbesti-Jiu\nPersoană de contact: familia ",
-   "span": "Suciu",
-   "right": ", tel. (0726) 241 786\n\nMotivul prezentăr"
-  },
-  {
-   "doc_id": "dev-00092",
    "kind": "spurious",
    "gold_label": null,
    "pred_label": "FACILITY",
@@ -1926,6 +1706,16 @@
    "left": "UPU ",
    "span": "-",
    "right": " Policlinica Bumbesti-Jiu\nFIȘĂ DE PREZEN"
+  },
+  {
+   "doc_id": "dev-00092",
+   "kind": "spurious",
+   "gold_label": null,
+   "pred_label": "PERSON_STAFF",
+   "leaked": false,
+   "left": "Dima, Bumbesti-Jiu\nPersoană de contact: ",
+   "span": "familia",
+   "right": " Suciu, tel. (0726) 241 786\n\nMotivul pre"
   },
   {
    "doc_id": "dev-00093",
@@ -1936,6 +1726,16 @@
    "left": "RAPORT DE RADIOGRAFIE TORACICĂ\n",
    "span": "Spitalul de Boli Infecțioase Comanesti",
    "right": " - Laborator de Radlologie și Imagistică"
+  },
+  {
+   "doc_id": "dev-00093",
+   "kind": "boundary",
+   "gold_label": "DATE_OF_BIRTH",
+   "pred_label": "DATE_OF_BIRTH",
+   "leaked": false,
+   "left": "tică Medicală\n\nPacient: ima Codrina (n. ",
+   "span": "1949-07-04",
+   "right": ")\nID eaminare: FO-2024-913595\nData exami"
   },
   {
    "doc_id": "dev-00093",
@@ -1998,16 +1798,6 @@
    "right": "\nLeucocite               28,4 mii/µL   4"
   },
   {
-   "doc_id": "dev-00098",
-   "kind": "spurious",
-   "gold_label": null,
-   "pred_label": "PERSON_PATIENT",
-   "leaked": false,
-   "left": "Consult de specialitate - 07/03/2024\n\n",
-   "span": "Pacienta",
-   "right": " Tudorița Aanei, 50 ani, se prezintă pen"
-  },
-  {
    "doc_id": "dev-00099",
    "kind": "wrong_label",
    "gold_label": "PERSON_STAFF",
@@ -2028,24 +1818,14 @@
    "right": "\nSpitalul Orășenesc Gugesti\n"
   },
   {
-   "doc_id": "dev-00099",
+   "doc_id": "dev-00100",
    "kind": "spurious",
    "gold_label": null,
-   "pred_label": "PERSON_PATIENT",
+   "pred_label": "PERSON_STAFF",
    "leaked": false,
-   "left": "n contul RO86 RZBR 7006 9498 2914 0591.\n",
-   "span": "Pacientul",
-   "right": " poate fi contactat la 0766090656 sau je"
-  },
-  {
-   "doc_id": "dev-00100",
-   "kind": "boundary",
-   "gold_label": "PERSON_PATIENT",
-   "pred_label": "PERSON_PATIENT",
-   "leaked": false,
-   "left": "46 Ap. 560\nPersoană de contact: familia ",
-   "span": "Marin",
-   "right": ", tel. +40 751 847 360\n\nMotivul prezentă"
+   "left": " 28 Sc. 46 Ap. 560\nPersoană de contact: ",
+   "span": "familia",
+   "right": " Marin, tel. +40 751 847 360\n\nMotivul pr"
   },
   {
    "doc_id": "dev-00101",
@@ -2091,21 +1871,11 @@
    "doc_id": "dev-00104",
    "kind": "boundary",
    "gold_label": "INSURANCE_ID",
-   "pred_label": "CNP",
+   "pred_label": "INSURANCE_ID",
    "leaked": false,
    "left": "re: 1400317405406\nNr. card de sănătate: ",
    "span": "8O64206991650475249",
    "right": "\nAdresa: Intrarea Tabacu Nr. 182, Cluj-N"
-  },
-  {
-   "doc_id": "dev-00104",
-   "kind": "spurious",
-   "gold_label": null,
-   "pred_label": "FACILITY",
-   "leaked": false,
-   "left": "8ILET DE TIMITERE CĂTRE ",
-   "span": "SPITAL",
-   "right": "\nUnita tea medieală: Clinlca Medicală Ta"
   },
   {
    "doc_id": "dev-00105",
@@ -2146,16 +1916,6 @@
    "left": "u alina_gheorghiu@gmail.com.\n\nCu stimă,\n",
    "span": "Eftimie Crina",
    "right": "\nPoliclinica Draganesti-Olt\n"
-  },
-  {
-   "doc_id": "dev-00107",
-   "kind": "spurious",
-   "gold_label": null,
-   "pred_label": "PERSON_PATIENT",
-   "leaked": false,
-   "left": "ate în contul RO21BACX4100521442947527.\n",
-   "span": "Pacienta",
-   "right": " poate fi contactată la 0218391214 sau a"
   },
   {
    "doc_id": "dev-00108",
@@ -2216,16 +1976,6 @@
    "left": "beni)\nInternat în perioada 03/04/2025 - ",
    "span": "2025-04-07",
    "right": "\n\nDiagnostic la externare: boală cronică"
-  },
-  {
-   "doc_id": "dev-00113",
-   "kind": "spurious",
-   "gold_label": null,
-   "pred_label": "PERSON_STAFF",
-   "leaked": false,
-   "left": "atianei Suciu la 0216 293 860.\nValidat: ",
-   "span": "bio",
-   "right": "log DIMA Crin\n"
   },
   {
    "doc_id": "dev-00114",
@@ -2298,26 +2048,6 @@
    "right": " - Laboator de Radiologie si Imagisica M"
   },
   {
-   "doc_id": "dev-00117",
-   "kind": "spurious",
-   "gold_label": null,
-   "pred_label": "FACILITY",
-   "leaked": false,
-   "left": "ARE CT\nSpitalul Orasenesc Vara Dornei - ",
-   "span": "Laboator de Radiologie si Imagisica Medicala",
-   "right": "\n\nPacient: Tudor Perica (n. 17 ianuarle "
-  },
-  {
-   "doc_id": "dev-00118",
-   "kind": "spurious",
-   "gold_label": null,
-   "pred_label": "RECORD_ID",
-   "leaked": false,
-   "left": "nfecțioase Bocsa\nREȚETĂ MEDICALĂ  Seria ",
-   "span": "1523",
-   "right": " Nr. P2226907\n\nPacient: Octaviana Ioniță"
-  },
-  {
    "doc_id": "dev-00119",
    "kind": "boundary",
    "gold_label": "FACILITY",
@@ -2328,6 +2058,16 @@
    "right": "\nSecția Gastroenterologie\nTel. secție: 0"
   },
   {
+   "doc_id": "dev-00119",
+   "kind": "boundary",
+   "gold_label": "DATE",
+   "pred_label": "DATE",
+   "leaked": false,
+   "left": "r. 75, Targu Mures\nInternat în perioada ",
+   "span": "24 decembrie 2022",
+   "right": " - 07.01.2023\n\nDiagnostic la externare: "
+  },
+  {
    "doc_id": "dev-00121",
    "kind": "spurious",
    "gold_label": null,
@@ -2336,16 +2076,6 @@
    "left": "a\nHemoglobina             12,1 g/dL     ",
    "span": "12 - 16",
    "right": "\nLeucocite               24,4 mii/µL   4"
-  },
-  {
-   "doc_id": "dev-00122",
-   "kind": "spurious",
-   "gold_label": null,
-   "pred_label": "PERSON_PATIENT",
-   "leaked": false,
-   "left": "lt de specialitate - 15 noiembrie 2025\n\n",
-   "span": "Pacientul",
-   "right": " Ene Cristobal, 46 ani, se prezintă la r"
   },
   {
    "doc_id": "dev-00123",
@@ -2379,13 +2109,13 @@
   },
   {
    "doc_id": "dev-00124",
-   "kind": "boundary",
-   "gold_label": "PERSON_PATIENT",
+   "kind": "spurious",
+   "gold_label": null,
    "pred_label": "PERSON_STAFF",
    "leaked": false,
-   "left": ". Segarcea\nPersoană de contact: familia ",
-   "span": "Manole",
-   "right": ", tel. 0797.806.638\n\nMotivul prezentării"
+   "left": "190, loc. Segarcea\nPersoană de contact: ",
+   "span": "familia",
+   "right": " Manole, tel. 0797.806.638\n\nMotivul prez"
   },
   {
    "doc_id": "dev-00125",
@@ -2406,16 +2136,6 @@
    "left": "",
    "span": "Policlinica Sfantu Gheorghe",
    "right": "\nSecția Cardiologie\nTelefon: (0720) 798 "
-  },
-  {
-   "doc_id": "dev-00129",
-   "kind": "spurious",
-   "gold_label": null,
-   "pred_label": "PERSON_STAFF",
-   "leaked": false,
-   "left": "Iosefinei Marin la 0735508698.\nValidat: ",
-   "span": "bio",
-   "right": "log Voinea Evanghelina\n"
   },
   {
    "doc_id": "dev-00130",
@@ -2466,16 +2186,6 @@
    "left": "d. Prahova\nPersoană de contact: familia ",
    "span": "Dumitrescu",
    "right": ", tel. (0750) 589 698\n\nMotivul prezentăr"
-  },
-  {
-   "doc_id": "dev-00132",
-   "kind": "spurious",
-   "gold_label": null,
-   "pred_label": "FACILITY",
-   "leaked": false,
-   "left": "UPU ",
-   "span": "-",
-   "right": " Spitalul Municipal Aiud\nFIȘĂ DE PREZENT"
   },
   {
    "doc_id": "dev-00133",
@@ -2529,6 +2239,16 @@
   },
   {
    "doc_id": "dev-00139",
+   "kind": "boundary",
+   "gold_label": "PERSON_STAFF",
+   "pred_label": "PERSON_PATIENT",
+   "leaked": false,
+   "left": "De la: SUCIU Răzvan\nCătre: ",
+   "span": "Ionel Diaconu",
+   "right": "\nSubiect: Rezultate - Stan\n\nSalut,\n\nVă s"
+  },
+  {
+   "doc_id": "dev-00139",
    "kind": "wrong_label",
    "gold_label": "PERSON_STAFF",
    "pred_label": "PERSON_PATIENT",
@@ -2546,16 +2266,6 @@
    "left": "7 sau damian.stan@gmail.com.\n\nCu stimă,\n",
    "span": "SUCIU Răzvan",
    "right": "\nLaboratorul Ene Lab\n"
-  },
-  {
-   "doc_id": "dev-00139",
-   "kind": "spurious",
-   "gold_label": null,
-   "pred_label": "PERSON_PATIENT",
-   "leaked": false,
-   "left": "ate în contul RO47RZBR5744713324768282.\n",
-   "span": "Pacientul",
-   "right": " poate fi contactat la 0720.672.887 sau "
   },
   {
    "doc_id": "dev-00140",
@@ -2594,8 +2304,8 @@
    "pred_label": "RECORD_ID",
    "leaked": false,
    "left": "ul Gheorghiu Lab\nREȚETĂ MEDICALĂ  Seria ",
-   "span": "142",
-   "right": "2 Nr. 51691/2025\n\nPacient: Stoica Flora "
+   "span": "1422",
+   "right": " Nr. 51691/2025\n\nPacient: Stoica Flora  "
   },
   {
    "doc_id": "dev-00143",
@@ -2618,16 +2328,6 @@
    "right": " - 25/10/2025\n\nDiagnostic la externare: "
   },
   {
-   "doc_id": "dev-00146",
-   "kind": "spurious",
-   "gold_label": null,
-   "pred_label": "PERSON_PATIENT",
-   "leaked": false,
-   "left": "Consult ambulatoriu - 12/12/2023\n\n",
-   "span": "Pacienta",
-   "right": " Paraschiva Popa, 39 ani, se prezinta pe"
-  },
-  {
    "doc_id": "dev-00147",
    "kind": "missed",
    "gold_label": "PERSON_PATIENT",
@@ -2646,16 +2346,6 @@
    "left": "NTERNAT LA N0I PE 04.04.2025. I-AM RMIS ",
    "span": "ILOEI PREDA",
    "right": " REZULTATELE, DAR NU AM PRIMIT CONFRARE."
-  },
-  {
-   "doc_id": "dev-00147",
-   "kind": "boundary",
-   "gold_label": "PERSON_STAFF",
-   "pred_label": "PERSON_PATIENT",
-   "leaked": false,
-   "left": "189 SAU GCRISTEA@EXAMPLE.RO.\n\nCU STIMĂ,\n",
-   "span": "FLOREA EVELINA",
-   "right": "\nSPITALUL MUNICIPAL ORUD\n"
   },
   {
    "doc_id": "dev-00148",
@@ -2688,16 +2378,6 @@
    "right": " - Laborator de Radiologie și Imagistică"
   },
   {
-   "doc_id": "dev-00149",
-   "kind": "spurious",
-   "gold_label": null,
-   "pred_label": "FACILITY",
-   "leaked": false,
-   "left": "FIE ABDOMINALĂ\nLaboratorul Stoica Lab - ",
-   "span": "Laborator de Radiologie și Imagistică Medicală",
-   "right": "\n\nPacient: Giorgian Stan (n. 10/09/1978)"
-  },
-  {
    "doc_id": "dev-00151",
    "kind": "boundary",
    "gold_label": "FACILITY",
@@ -2718,23 +2398,13 @@
    "right": " - 25.02.2026\n\nDiognostic la externare: "
   },
   {
-   "doc_id": "dev-00151",
-   "kind": "spurious",
-   "gold_label": null,
-   "pred_label": "PERSON_PATIENT",
-   "leaked": false,
-   "left": "iognostic la externare: astm bonșic. Poc",
-   "span": "inta",
-   "right": " s-a prezentat pentru palpiații, debu de"
-  },
-  {
    "doc_id": "dev-00152",
    "kind": "spurious",
    "gold_label": null,
    "pred_label": "CNP",
    "leaked": false,
-   "left": "milie: Dr. Norbert Oprea, cod parafa 291",
-   "span": "51",
+   "left": " familie: Dr. Norbert Oprea, cod parafa ",
+   "span": "29151",
    "right": "3\n"
   },
   {
@@ -2746,6 +2416,16 @@
    "left": "Consult de specialitate - 10.01.2026\n\n",
    "span": "Pacientul",
    "right": " Stan Ghiță, 22 ani, se prezintă acuzând"
+  },
+  {
+   "doc_id": "dev-00155",
+   "kind": "boundary",
+   "gold_label": "PERSON_STAFF",
+   "pred_label": "PERSON_PATIENT",
+   "leaked": false,
+   "left": "De la: Florea Codin\nCătre: ",
+   "span": "Emanuil Dochioiu",
+   "right": "\nSubiect: Rezultate - Florea\n\nBună ziua,"
   },
   {
    "doc_id": "dev-00155",
@@ -2766,26 +2446,6 @@
    "left": "u ortansa_florea@example.ro.\n\nCu stimă,\n",
    "span": "Codin Florea",
    "right": "\nInstitutul de Cardiologie Vulcan\n"
-  },
-  {
-   "doc_id": "dev-00155",
-   "kind": "spurious",
-   "gold_label": null,
-   "pred_label": "PERSON_PATIENT",
-   "leaked": false,
-   "left": " Codin\nCătre: Emanuil Dochioiu\nSubiect: ",
-   "span": "Rezultate",
-   "right": " - Florea\n\nBună ziua,\n\nVă scriu în legăt"
-  },
-  {
-   "doc_id": "dev-00155",
-   "kind": "spurious",
-   "gold_label": null,
-   "pred_label": "PERSON_PATIENT",
-   "leaked": false,
-   "left": "ate în contul RO34CECE1996151889962394.\n",
-   "span": "Pacienta",
-   "right": " poate fi contactată la (0704) 309 764 s"
   },
   {
    "doc_id": "dev-00156",
@@ -2838,14 +2498,14 @@
    "right": "\n\nDiagnostic la externare: hipertensiune"
   },
   {
-   "doc_id": "dev-00162",
-   "kind": "spurious",
-   "gold_label": null,
+   "doc_id": "dev-00163",
+   "kind": "boundary",
+   "gold_label": "PERSON_STAFF",
    "pred_label": "PERSON_PATIENT",
    "leaked": false,
-   "left": "Consult ambulatoriu - 17.08.2026\n\n",
-   "span": "Pacienta",
-   "right": " DIACONU Gherghina, 81 ani, se prezintă "
+   "left": "De la: Benone Manole\nCătre: ",
+   "span": "Nistor Ada",
+   "right": "\nSubiect: Programare control - Stancu\n\nS"
   },
   {
    "doc_id": "dev-00163",
@@ -2868,16 +2528,6 @@
    "right": "\nPoliclinica Rasnov\n"
   },
   {
-   "doc_id": "dev-00163",
-   "kind": "spurious",
-   "gold_label": null,
-   "pred_label": "PERSON_PATIENT",
-   "leaked": false,
-   "left": "ate în contul RO42BACX8271356553727729.\n",
-   "span": "Pacientul",
-   "right": " poate fi contactat la 0737.691.593 sau "
-  },
-  {
    "doc_id": "dev-00164",
    "kind": "boundary",
    "gold_label": "PERSON_PATIENT",
@@ -2896,16 +2546,6 @@
    "left": " ABDOMINALĂ\nSpitalul Municipal Sinaia - ",
    "span": "Laborator de Radiologie și Imagistică Medicală",
    "right": "\n\nPacient: Cecilia Ababei (n. 16 octombr"
-  },
-  {
-   "doc_id": "dev-00166",
-   "kind": "spurious",
-   "gold_label": null,
-   "pred_label": "RECORD_ID",
-   "leaked": false,
-   "left": " Medical Ene Med\nREȚETĂ MEDICALĂ  Seria ",
-   "span": "52",
-   "right": "8 Nr. 4069/2024\n\nPacient: Dana Popa     "
   },
   {
    "doc_id": "dev-00167",
@@ -2963,8 +2603,8 @@
    "gold_label": null,
    "pred_label": "FACILITY",
    "leaked": false,
-   "left": "BILET DE TRIMITERE CĂTRE ",
-   "span": "SPITAL",
+   "left": "BILET DE TRIMITERE CĂTRE SP",
+   "span": "ITAL",
    "right": "\nUNITATEA MEDICALĂ: CABINETUL MEDICAL IN"
   },
   {
@@ -2986,16 +2626,6 @@
    "left": "77 sau dobre.amza61@mail.ro.\n\nCu stima,\n",
    "span": "Codrin Ene",
    "right": "\nInstitutul de Cardiologie Moisei\n"
-  },
-  {
-   "doc_id": "dev-00171",
-   "kind": "spurious",
-   "gold_label": null,
-   "pred_label": "PERSON_PATIENT",
-   "leaked": false,
-   "left": "ate in contul RO71TREZ3991879328151507.\n",
-   "span": "Pacientul",
-   "right": " poate fi contactat la 0040 797 906 777 "
   },
   {
    "doc_id": "dev-00172",
@@ -3053,8 +2683,8 @@
    "gold_label": null,
    "pred_label": "DATE",
    "leaked": false,
-   "left": "a\nHemoglobina             30,1 g/dL     ",
-   "span": "12 - 16",
+   "left": "emoglobina             30,1 g/dL     12 ",
+   "span": "- 16",
    "right": "\nLeucocite               14,4 mii/µL   4"
   },
   {
@@ -3088,24 +2718,24 @@
    "right": "\nSpitalul Municipal Tudora\n"
   },
   {
-   "doc_id": "dev-00179",
+   "doc_id": "dev-00180",
    "kind": "spurious",
    "gold_label": null,
-   "pred_label": "PERSON_PATIENT",
+   "pred_label": "FACILITY",
    "leaked": false,
-   "left": "n contul RO98 PIRB 0882 3377 2634 9579.\n",
-   "span": "Pacientul",
-   "right": " poate fi contactat la 0739220294 sau gn"
+   "left": "UPU ",
+   "span": "-",
+   "right": " Spitalul Municipal Ploiesti\nFIŞĂ DE PRE"
   },
   {
    "doc_id": "dev-00180",
-   "kind": "boundary",
-   "gold_label": "PERSON_PATIENT",
-   "pred_label": "PERSON_PATIENT",
+   "kind": "spurious",
+   "gold_label": null,
+   "pred_label": "PERSON_STAFF",
    "leaked": false,
-   "left": ". Ploiesti\nPersoană de contact: familia ",
-   "span": "Dobre",
-   "right": ", tel. (0215) 571 001\n\nMotivul prezentăr"
+   "left": "336, loc. Ploiesti\nPersoană de contact: ",
+   "span": "familia",
+   "right": " Dobre, tel. (0215) 571 001\n\nMotivul pre"
   },
   {
    "doc_id": "dev-00181",
@@ -3116,16 +2746,6 @@
    "left": "RAPORT DE EXAMINARE RMN\n",
    "span": "Clinica Medicală Albu",
    "right": " - Laborator de Radiologie și Imagistică"
-  },
-  {
-   "doc_id": "dev-00181",
-   "kind": "spurious",
-   "gold_label": null,
-   "pred_label": "FACILITY",
-   "leaked": false,
-   "left": "E EXAMINARE RMN\nClinica Medicală Albu - ",
-   "span": "Laborator de Radiologie și Imagistică Medicală",
-   "right": "\n\nPacient: C. Nistor (n. 07.01.1973)\nID "
   },
   {
    "doc_id": "dev-00183",
@@ -3143,29 +2763,9 @@
    "gold_label": null,
    "pred_label": "DATE",
    "leaked": false,
-   "left": "ă\nHemoglobină             12,1 g/dL     ",
-   "span": "12 - 16",
+   "left": "emoglobină             12,1 g/dL     12 ",
+   "span": "- 16",
    "right": "\nLeucocite               15,4 mii/µL   4"
-  },
-  {
-   "doc_id": "dev-00186",
-   "kind": "spurious",
-   "gold_label": null,
-   "pred_label": "PERSON_PATIENT",
-   "leaked": false,
-   "left": "Consult ambulatoriu - 25.05.2023\n\n",
-   "span": "Pacientul",
-   "right": " Antoniu Stoica, 52 ani, se prezinta pen"
-  },
-  {
-   "doc_id": "dev-00187",
-   "kind": "boundary",
-   "gold_label": "PERSON_STAFF",
-   "pred_label": "PERSON_PATIENT",
-   "leaked": false,
-   "left": "De la: OPREA Gianina\nCatre: ",
-   "span": "Elena Manole",
-   "right": "\nSubiect: Rezultate - Ionescu  Stimate c"
   },
   {
    "doc_id": "dev-00187",
@@ -3189,13 +2789,13 @@
   },
   {
    "doc_id": "dev-00188",
-   "kind": "boundary",
-   "gold_label": "PERSON_PATIENT",
+   "kind": "spurious",
+   "gold_label": null,
    "pred_label": "PERSON_STAFF",
    "leaked": false,
-   "left": "e (Babeni)\nPersoana de contact: familia ",
-   "span": "Tabacu",
-   "right": ", tel. 0762925129\n\nMotivul prezentarii: "
+   "left": "alea Mare (Babeni)\nPersoana de contact: ",
+   "span": "familia",
+   "right": " Tabacu, tel. 0762925129\n\nMotivul prezen"
   },
   {
    "doc_id": "dev-00189",
@@ -3268,26 +2868,6 @@
    "right": "\nLaboratorul Nistor Lab\n"
   },
   {
-   "doc_id": "dev-00195",
-   "kind": "spurious",
-   "gold_label": null,
-   "pred_label": "PERSON_PATIENT",
-   "leaked": false,
-   "left": "ate în contul RO78TREZ3663027862229570.\n",
-   "span": "Pacientul",
-   "right": " poate fi contactat la +40 211 651 257 s"
-  },
-  {
-   "doc_id": "dev-00196",
-   "kind": "boundary",
-   "gold_label": "PERSON_PATIENT",
-   "pred_label": "PERSON_PATIENT",
-   "leaked": false,
-   "left": "87, Jilava\nPersoana de contact: familia ",
-   "span": "Popa",
-   "right": ", tel. (0701) 448 652\n\nMotivul prezentar"
-  },
-  {
    "doc_id": "dev-00196",
    "kind": "spurious",
    "gold_label": null,
@@ -3298,6 +2878,16 @@
    "right": " Policlinica Jilava\nFISA DE PREZENTARE I"
   },
   {
+   "doc_id": "dev-00196",
+   "kind": "spurious",
+   "gold_label": null,
+   "pred_label": "PERSON_STAFF",
+   "leaked": false,
+   "left": "63 Ap. 487, Jilava\nPersoana de contact: ",
+   "span": "familia",
+   "right": " Popa, tel. (0701) 448 652\n\nMotivul prez"
+  },
+  {
    "doc_id": "dev-00197",
    "kind": "spurious",
    "gold_label": null,
@@ -3306,16 +2896,6 @@
    "left": "italul de Boli Infecțioase Copsa Mica - ",
    "span": "Laborator de Radiologie și Imagistică Medicală",
    "right": "\n\nPacient: Iulia Tabacu (n. 26 noiembrie"
-  },
-  {
-   "doc_id": "dev-00199",
-   "kind": "boundary",
-   "gold_label": "FACILITY",
-   "pred_label": "FACILITY",
-   "leaked": false,
-   "left": "",
-   "span": "Spitalul de Boli Infecțioase Dej",
-   "right": "\nSecția Gastroenterologie\nTelefon: 0771."
   },
   {
    "doc_id": "dev-00199",
@@ -3338,34 +2918,24 @@
    "right": "\n\nDiagnostic la externare: lombosciatică"
   },
   {
+   "doc_id": "dev-00199",
+   "kind": "spurious",
+   "gold_label": null,
+   "pred_label": "FACILITY",
+   "leaked": false,
+   "left": "Spitalul de Boli Infecțioase Dej\nSecția ",
+   "span": "Gastroenterologie",
+   "right": "\nTelefon: 0771.273.932\n\nSCRISOARE MEDICA"
+  },
+  {
    "doc_id": "dev-00200",
-   "kind": "boundary",
+   "kind": "wrong_label",
    "gold_label": "CNP",
-   "pred_label": "CNP",
+   "pred_label": "INSURANCE_ID",
    "leaked": false,
    "left": " VIOREL PREDA\nCNP / COD UNIC ASIGURARE: ",
    "span": "1530207422386",
    "right": "\nNR. CARD DE SĂNĂTATE: 80642793661365408"
-  },
-  {
-   "doc_id": "dev-00201",
-   "kind": "boundary",
-   "gold_label": "PERSON_STAFF",
-   "pred_label": "PERSON_STAFF",
-   "leaked": false,
-   "left": "tor la +40 736 805 115.\nValidat: biolog ",
-   "span": "Floare Nistor",
-   "right": "\n"
-  },
-  {
-   "doc_id": "dev-00202",
-   "kind": "spurious",
-   "gold_label": null,
-   "pred_label": "PERSON_PATIENT",
-   "leaked": false,
-   "left": "lt de specialitate - 18 decembrie 2025\n\n",
-   "span": "Pacienta",
-   "right": " Rafila Ene, 38 ani, se prezintă pentru "
   },
   {
    "doc_id": "dev-00203",
@@ -3398,16 +2968,6 @@
    "right": "\nCentrul Medical Mazilescu Med\n"
   },
   {
-   "doc_id": "dev-00203",
-   "kind": "spurious",
-   "gold_label": null,
-   "pred_label": "PERSON_PATIENT",
-   "leaked": false,
-   "left": "ate în contul RO45RNCB1496621917123095.\n",
-   "span": "Pac",
-   "right": "ienta poate fi contactată la 0750407425 "
-  },
-  {
    "doc_id": "dev-00204",
    "kind": "boundary",
    "gold_label": "PERSON_PATIENT",
@@ -3416,16 +2976,6 @@
    "left": " Dâmbovița\nPersoană de contact: familia ",
    "span": "Gheorghiu",
    "right": ", tel. (0775) 002 061\n\nMotivul prezentăr"
-  },
-  {
-   "doc_id": "dev-00204",
-   "kind": "spurious",
-   "gold_label": null,
-   "pred_label": "FACILITY",
-   "leaked": false,
-   "left": "UPU ",
-   "span": "-",
-   "right": " Institutul de Cardiologie Macin\nFIȘĂ DE"
   },
   {
    "doc_id": "dev-00205",
@@ -3468,20 +3018,10 @@
    "right": "\n\nAnaliză                 Rezultat     I"
   },
   {
-   "doc_id": "dev-00210",
-   "kind": "spurious",
-   "gold_label": null,
-   "pred_label": "PERSON_PATIENT",
-   "leaked": false,
-   "left": "Consult de specialitate - 22.04.2025\n\n",
-   "span": "Pacientul",
-   "right": " Sever Dima, 49 ani, se prezintă pentru "
-  },
-  {
    "doc_id": "dev-00211",
    "kind": "boundary",
    "gold_label": "PERSON_STAFF",
-   "pred_label": "PERSON_STAFF",
+   "pred_label": "PERSON_PATIENT",
    "leaked": false,
    "left": "De la: A. Gheorghiu\nCătre: ",
    "span": "Alexandra Aanei",
@@ -3506,16 +3046,6 @@
    "left": "643 sau astanescu@yahoo.com.\n\nCu stimă,\n",
    "span": "GHEORGHIU Arsenie",
    "right": "\nInstitutul de Cardiologie Chitila\n"
-  },
-  {
-   "doc_id": "dev-00211",
-   "kind": "spurious",
-   "gold_label": null,
-   "pred_label": "PERSON_PATIENT",
-   "leaked": false,
-   "left": "zultatele, dar nu am primit confirmare.\n",
-   "span": "Familia",
-   "right": " Stănescului a cerut ca facturile să fie"
   },
   {
    "doc_id": "dev-00212",
@@ -3571,31 +3101,11 @@
    "doc_id": "dev-00215",
    "kind": "spurious",
    "gold_label": null,
-   "pred_label": "AGE",
-   "leaked": false,
-   "left": "ERVATIE: P8789685\nPACIENT: SUCIU IACOB, ",
-   "span": "VA",
-   "right": "RSTA 81 ANI CNP: 1 42020 45 4503\nDATA NA"
-  },
-  {
-   "doc_id": "dev-00215",
-   "kind": "spurious",
-   "gold_label": null,
    "pred_label": "PERSON_STAFF",
    "leaked": false,
    "left": "9 - 12.05.2023\n\nDIAGNOSTIC LA EXTENARE: ",
    "span": "LITIAZA BILIARA",
    "right": ".\nPACIENTUL S-A REZENTAT PENTRU DISPNEE "
-  },
-  {
-   "doc_id": "dev-00217",
-   "kind": "spurious",
-   "gold_label": null,
-   "pred_label": "PERSON_STAFF",
-   "leaked": false,
-   "left": "ui Dominic Dinu la 0768878131.\nValidat: ",
-   "span": "bio",
-   "right": "log ENE Voicu\n"
   },
   {
    "doc_id": "dev-00218",
@@ -3626,16 +3136,6 @@
    "left": " sau ionita.jenel52@mail.ro.\n\nCu stimă,\n",
    "span": "Alistar Gheorghiu",
    "right": "\nLaboratorul Dinu Lab\n"
-  },
-  {
-   "doc_id": "dev-00219",
-   "kind": "spurious",
-   "gold_label": null,
-   "pred_label": "PERSON_PATIENT",
-   "leaked": false,
-   "left": "ate în contul RO79PIRB7591509149812036.\n",
-   "span": "Pacientul",
-   "right": " poate fi contactat la 0795491584 sau io"
   },
   {
    "doc_id": "dev-00220",
@@ -3688,16 +3188,6 @@
    "right": "\n\nDiagnostic la externare: diabet zahara"
   },
   {
-   "doc_id": "dev-00226",
-   "kind": "spurious",
-   "gold_label": null,
-   "pred_label": "PERSON_PATIENT",
-   "leaked": false,
-   "left": "Consult ambulatoriu - 01.02.2026\n\n",
-   "span": "Pacientul",
-   "right": " Dorian Puşcaşu, 81 ani, se prezintă acu"
-  },
-  {
    "doc_id": "dev-00227",
    "kind": "wrong_label",
    "gold_label": "PERSON_STAFF",
@@ -3718,24 +3208,14 @@
    "right": "\nSpitalul de Boli Infecțioase Targu Lapu"
   },
   {
-   "doc_id": "dev-00227",
-   "kind": "spurious",
-   "gold_label": null,
-   "pred_label": "PERSON_PATIENT",
-   "leaked": false,
-   "left": "ate în contul RO43TREZ9693911246609311.\n",
-   "span": "Pacientul",
-   "right": " poate fi contactat la 0216.664.820 sau "
-  },
-  {
    "doc_id": "dev-00228",
-   "kind": "spurious",
-   "gold_label": null,
+   "kind": "boundary",
+   "gold_label": "PERSON_PATIENT",
    "pred_label": "PERSON_STAFF",
    "leaked": false,
-   "left": "a Adela Diaconescu\nPersoană de contact: ",
-   "span": "familia",
-   "right": " Popa, tel. 0705 174 737\n\nMotivul prezen"
+   "left": "Diaconescu\nPersoană de contact: familia ",
+   "span": "Popa",
+   "right": ", tel. 0705 174 737\n\nMotivul prezentării"
   },
   {
    "doc_id": "dev-00229",
@@ -3749,23 +3229,13 @@
   },
   {
    "doc_id": "dev-00231",
-   "kind": "spurious",
-   "gold_label": null,
+   "kind": "boundary",
+   "gold_label": "FACILITY",
    "pred_label": "FACILITY",
    "leaked": false,
-   "left": "stitutul de Cardiologie Botosani\nSecția ",
-   "span": "Cardiologie",
-   "right": "\nTelefon: 0743.176.056\n\nSCRISOARE MEDICA"
-  },
-  {
-   "doc_id": "dev-00234",
-   "kind": "spurious",
-   "gold_label": null,
-   "pred_label": "PERSON_PATIENT",
-   "leaked": false,
-   "left": "Consult ambulatoriu - 2025-09-19\n\n",
-   "span": "Pacienta",
-   "right": " Jana Stănescu, 90 ani, se prezintă pent"
+   "left": "",
+   "span": "Institutul de Cardiologie Botosani",
+   "right": "\nSecția Cardiologie\nTelefon: 0743.176.05"
   },
   {
    "doc_id": "dev-00235",
@@ -3816,6 +3286,16 @@
    "left": "",
    "span": "UPU -",
    "right": " Clinica Medicală Ionescu\nFIȘĂ DE PREZEN"
+  },
+  {
+   "doc_id": "dev-00236",
+   "kind": "spurious",
+   "gold_label": null,
+   "pred_label": "PERSON_STAFF",
+   "leaked": false,
+   "left": "bacu, loc. Corabia\nPersoană de contact: ",
+   "span": "familia",
+   "right": " Mazilescu, tel. 0217.049.751\n\nMotivul p"
   },
   {
    "doc_id": "dev-00237",
@@ -3879,23 +3359,33 @@
   },
   {
    "doc_id": "dev-00241",
-   "kind": "boundary",
-   "gold_label": "PERSON_STAFF",
-   "pred_label": "PERSON_STAFF",
-   "leaked": false,
-   "left": " POPESCU LA 0795300360. VALIDAT: BIOLOG ",
-   "span": "VOICU TOMA",
-   "right": "\n"
-  },
-  {
-   "doc_id": "dev-00242",
    "kind": "spurious",
    "gold_label": null,
-   "pred_label": "PERSON_PATIENT",
+   "pred_label": "FACILITY",
    "leaked": false,
-   "left": "Consult ambulatoriu - 02.06.2023\n\n",
-   "span": "Pacienta",
-   "right": " Carina Nemeș, 64 ani, se prezintă acuzâ"
+   "left": " LIOAEI POPESCU LA 0795300360. VALIDAT: ",
+   "span": "BIO",
+   "right": "LOG VOICU TOMA\n"
+  },
+  {
+   "doc_id": "dev-00241",
+   "kind": "spurious",
+   "gold_label": null,
+   "pred_label": "PERSON_STAFF",
+   "leaked": false,
+   "left": "OAEI POPESCU LA 0795300360. VALIDAT: BIO",
+   "span": "L",
+   "right": "OG VOICU TOMA\n"
+  },
+  {
+   "doc_id": "dev-00241",
+   "kind": "spurious",
+   "gold_label": null,
+   "pred_label": "FACILITY",
+   "leaked": false,
+   "left": "AEI POPESCU LA 0795300360. VALIDAT: BIOL",
+   "span": "OG",
+   "right": " VOICU TOMA\n"
   },
   {
    "doc_id": "dev-00243",
@@ -3916,16 +3406,6 @@
    "left": "rdelean.petrica63@gmail.com.\n\nCu stimă,\n",
    "span": "Suciu Beniamin",
    "right": "\nClinica Medicală Mazilescu\n"
-  },
-  {
-   "doc_id": "dev-00243",
-   "kind": "spurious",
-   "gold_label": null,
-   "pred_label": "PERSON_PATIENT",
-   "leaked": false,
-   "left": "n contul RO61 CECE 0980 4643 5618 0705.\n",
-   "span": "Pacientul",
-   "right": " poate fi contactat la (0218) 333 850 sa"
   },
   {
    "doc_id": "dev-00244",
@@ -3961,21 +3441,21 @@
    "doc_id": "dev-00249",
    "kind": "boundary",
    "gold_label": "PERSON_STAFF",
-   "pred_label": "PERSON_STAFF",
-   "leaked": true,
+   "pred_label": "FACILITY",
+   "leaked": false,
    "left": "IU LA 0040 754 917 179.\nVALIDAT: BIOLOG ",
    "span": "TINCUȚA NISTOR",
    "right": "\n"
   },
   {
-   "doc_id": "dev-00249",
-   "kind": "spurious",
-   "gold_label": null,
+   "doc_id": "dev-00251",
+   "kind": "boundary",
+   "gold_label": "PERSON_STAFF",
    "pred_label": "PERSON_STAFF",
    "leaked": false,
-   "left": "07.2023\nTRIMIS DE: DR. NISTOR ATENA\n\nANA",
-   "span": "LI",
-   "right": "ZĂ                 REZULTAT     INTERVAL"
+   "left": "De la: Mădălin Dobre\nCătre: ",
+   "span": "Fabian Gheorghiu",
+   "right": "\nSubiect: Rezultate - Stan\n\nSalut,\n\nVă s"
   },
   {
    "doc_id": "dev-00251",
@@ -3998,26 +3478,6 @@
    "right": "\nSpitalul Municipal Sebis\n"
   },
   {
-   "doc_id": "dev-00251",
-   "kind": "spurious",
-   "gold_label": null,
-   "pred_label": "PERSON_PATIENT",
-   "leaked": false,
-   "left": " Dobre\nCătre: Fabian Gheorghiu\nSubiect: ",
-   "span": "Rezultate",
-   "right": " - Stan\n\nSalut,\n\nVă scriu în legătură cu"
-  },
-  {
-   "doc_id": "dev-00251",
-   "kind": "spurious",
-   "gold_label": null,
-   "pred_label": "PERSON_PATIENT",
-   "leaked": false,
-   "left": "n contul RO42 BTRL 1371 3391 4558 3765.\n",
-   "span": "Pacienta",
-   "right": " poate fi contactată la 0040 728 131 383"
-  },
-  {
    "doc_id": "dev-00252",
    "kind": "boundary",
    "gold_label": "PERSON_PATIENT",
@@ -4029,6 +3489,16 @@
   },
   {
    "doc_id": "dev-00253",
+   "kind": "boundary",
+   "gold_label": "FACILITY",
+   "pred_label": "FACILITY",
+   "leaked": false,
+   "left": "RAPORT DE RADIOGRAFIE TORACICA\n",
+   "span": "Spitalul Orasenesc Berceni",
+   "right": " - Laborator de Radiologie si Imagistica"
+  },
+  {
+   "doc_id": "dev-00253",
    "kind": "spurious",
    "gold_label": null,
    "pred_label": "FACILITY",
@@ -4036,6 +3506,16 @@
    "left": "E TORACICA\nSpitalul Orasenesc Berceni - ",
    "span": "Laborator de Radiologie si Imagistica Medicala",
    "right": "\n\nPacient: Alis Eftimie (n. 9 august 196"
+  },
+  {
+   "doc_id": "dev-00254",
+   "kind": "spurious",
+   "gold_label": null,
+   "pred_label": "RECORD_ID",
+   "leaked": false,
+   "left": "DUAL DR. DIACONU\nREȚETĂ MEDICALĂ  SERIA ",
+   "span": "41",
+   "right": "1 NR. 154755\n\nPACIENT: S. DIMA     CNP: "
   },
   {
    "doc_id": "dev-00255",
@@ -4073,9 +3553,29 @@
    "gold_label": null,
    "pred_label": "DATE",
    "leaked": false,
-   "left": "Hemoglobină             3,1 g/dL     12 ",
-   "span": "- 16",
+   "left": "ță\nHemoglobină             3,1 g/dL     ",
+   "span": "12 - 16",
    "right": "\nLeucocite               15,4 mii/µL   4"
+  },
+  {
+   "doc_id": "dev-00259",
+   "kind": "boundary",
+   "gold_label": "PERSON_STAFF",
+   "pred_label": "PERSON_STAFF",
+   "leaked": false,
+   "left": "De la: ",
+   "span": "Cristca Alex",
+   "right": "\nCătre: Mărioara Dumitrescu\nSubiect: Pac"
+  },
+  {
+   "doc_id": "dev-00259",
+   "kind": "boundary",
+   "gold_label": "PERSON_STAFF",
+   "pred_label": "PERSON_PATIENT",
+   "leaked": false,
+   "left": "De la: Cristca Alex\nCătre: ",
+   "span": "Mărioara Dumitrescu",
+   "right": "\nSubiect: Pacient transferat - Tomo\n\nBvn"
   },
   {
    "doc_id": "dev-00259",
@@ -4179,6 +3679,16 @@
   },
   {
    "doc_id": "dev-00267",
+   "kind": "boundary",
+   "gold_label": "PERSON_STAFF",
+   "pred_label": "PERSON_PATIENT",
+   "leaked": false,
+   "left": "De la: Stancu Adonis\nCătre: ",
+   "span": "Geta Diaconu",
+   "right": "\nSubiect: Pacient transferat - Tudor\n\nSa"
+  },
+  {
+   "doc_id": "dev-00267",
    "kind": "wrong_label",
    "gold_label": "PERSON_STAFF",
    "pred_label": "PERSON_PATIENT",
@@ -4196,16 +3706,6 @@
    "left": "au antoniu_tudor@example.ro.\n\nCu stimă,\n",
    "span": "Adonis Stancu",
    "right": "\nSpitalul de Boli Infecțioase Pascani\n"
-  },
-  {
-   "doc_id": "dev-00267",
-   "kind": "spurious",
-   "gold_label": null,
-   "pred_label": "PERSON_PATIENT",
-   "leaked": false,
-   "left": "ate în contul RO02UGBI5369232511374217.\n",
-   "span": "Pacientul",
-   "right": " poate fi contactat la 0737229268 sau an"
   },
   {
    "doc_id": "dev-00268",
@@ -4278,16 +3778,6 @@
    "right": "\nLeucocite               30,4 mii/µL   4"
   },
   {
-   "doc_id": "dev-00274",
-   "kind": "spurious",
-   "gold_label": null,
-   "pred_label": "PERSON_PATIENT",
-   "leaked": false,
-   "left": "Consult ambulatoriu - 06.07.2025\n\n",
-   "span": "Pacientul",
-   "right": " Ernest Mocanu, 24 ani, se prezintă la r"
-  },
-  {
    "doc_id": "dev-00275",
    "kind": "wrong_label",
    "gold_label": "PERSON_STAFF",
@@ -4309,33 +3799,23 @@
   },
   {
    "doc_id": "dev-00276",
-   "kind": "boundary",
-   "gold_label": "PERSON_PATIENT",
-   "pred_label": "PERSON_PATIENT",
-   "leaked": false,
-   "left": "u Gheorghe\nPersoană de contact: familia ",
-   "span": "Nistor",
-   "right": ", tel. +40 767 886 489\n M0tivul prezentă"
-  },
-  {
-   "doc_id": "dev-00276",
    "kind": "spurious",
    "gold_label": null,
-   "pred_label": "FACILITY",
+   "pred_label": "PERSON_STAFF",
    "leaked": false,
-   "left": "UPU ",
-   "span": "-",
-   "right": " Centrul Medical Dinu Med\nFIȘĂ DE PREENT"
+   "left": "c. Sfantu Gheorghe\nPersoană de contact: ",
+   "span": "familia",
+   "right": " Nistor, tel. +40 767 886 489\n M0tivul p"
   },
   {
    "doc_id": "dev-00277",
-   "kind": "spurious",
-   "gold_label": null,
+   "kind": "boundary",
+   "gold_label": "FACILITY",
    "pred_label": "FACILITY",
    "leaked": false,
-   "left": "N\nSpitalul de Boli Infecțioase Straja - ",
-   "span": "Laborator de Radiologie și Imagistică Medicală",
-   "right": "\n\nPacient: Minodora Diaconu (n. 2 februa"
+   "left": "RAPORT DE EXAMINARE RMN\n",
+   "span": "Spitalul de Boli Infecțioase Straja",
+   "right": " - Laborator de Radiologie și Imagistică"
   },
   {
    "doc_id": "dev-00279",
@@ -4420,22 +3900,22 @@
   {
    "doc_id": "dev-00287",
    "kind": "boundary",
-   "gold_label": "FACILITY",
-   "pred_label": "FACILITY",
-   "leaked": false,
-   "left": "",
-   "span": "Spitalul Clinic Județean de Urgență Pascani",
-   "right": "\nSecția Neurologie\nTelefon: +40 728 423 "
-  },
-  {
-   "doc_id": "dev-00287",
-   "kind": "boundary",
    "gold_label": "DATE",
    "pred_label": "DATE",
    "leaked": false,
    "left": "2 Ap. 411, Pascani\nInternat în perioada ",
    "span": "23 iulie 2026",
    "right": " - 14.08.2026\n\nDiagnostic la externare: "
+  },
+  {
+   "doc_id": "dev-00287",
+   "kind": "spurious",
+   "gold_label": null,
+   "pred_label": "FACILITY",
+   "leaked": false,
+   "left": "inic Județean de Urgență Pascani\nSecția ",
+   "span": "Neurologie",
+   "right": "\nTelefon: +40 728 423 835\n\nSCRISOARE MED"
   },
   {
    "doc_id": "dev-00289",
@@ -4480,12 +3960,22 @@
   {
    "doc_id": "dev-00291",
    "kind": "boundary",
-   "gold_label": "PERSON_PATIENT",
+   "gold_label": "PERSON_STAFF",
+   "pred_label": "PERSON_STAFF",
+   "leaked": false,
+   "left": "De la: ",
+   "span": "PUȘCAȘU Dumitra",
+   "right": "\nCătre: Ieremia Nistor\nSubiect: Rezultat"
+  },
+  {
+   "doc_id": "dev-00291",
+   "kind": "boundary",
+   "gold_label": "PERSON_STAFF",
    "pred_label": "PERSON_PATIENT",
-   "leaked": true,
-   "left": "re: Ieremia Nistor\nSubiect: Rezultate - ",
-   "span": "D0chioiu",
-   "right": "\n\nBună zia,\n\nVă scriu în legătură u Graț"
+   "leaked": false,
+   "left": "De la: PUȘCAȘU Dumitra\nCătre: ",
+   "span": "Ieremia Nistor",
+   "right": "\nSubiect: Rezultate - D0chioiu\n\nBună zia"
   },
   {
    "doc_id": "dev-00291",

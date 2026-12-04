@@ -447,7 +447,14 @@ def subtract_rules(ner: list[Entity], rules: list[Entity]) -> list[Entity]:
             out.append(e)
             continue
         if e.type in DETECTORS:
-            continue
+            for r in hits:  # same type: the rule's entity is kept, with the model's
+                if r.type != e.type:  # finer label (DATE_OF_BIRTH) ...
+                    continue
+                if "ner_label" in e.meta:
+                    r.meta.setdefault("ner_label", e.meta["ner_label"])
+                if e.start <= r.start and r.end <= e.end:  # ... and wider span if it
+                    r.start, r.end, r.text = e.start, e.end, e.text  # holds the rule's
+            continue  # (OCR "l6/06/2026": the rule alone sees "6/06/2026")
         pieces = [(e.start, e.end)]
         for r in hits:
             pieces = [p for a, b in pieces

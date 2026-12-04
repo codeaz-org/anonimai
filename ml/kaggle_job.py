@@ -44,7 +44,7 @@ def run(*cmd):
 
 run(sys.executable, "-m", "pip", "install", "-q", "transformers>=4.48", "accelerate>=1.1",
     "onnx", "onnxruntime", "tensorboard", "tokenizers")
-best, best_recall = None, -1.0
+best, best_key = None, (-1.0, -1.0)
 for base in ("robert", "mmbert"):
     run(sys.executable, "-m", "ml.train", "fit", "--base", base, "--data", str(data),
         "--out", f"/tmp/runs/{base}", "--results", str(out / "results"))
@@ -53,9 +53,10 @@ for base in ("robert", "mmbert"):
         shutil.copytree(tb, out / "tensorboard" / base)
     import json
     r = json.loads((out / "results" / f"SYNTHETIC-val__ft_{base}.json").read_text())
-    recall = r["fine"]["overall"]["partial"]["recall"]  # chosen on val, never on dev
-    if recall > best_recall:
-        best, best_recall = base, recall
+    o = r["fine"]["overall"]  # chosen on val, never on dev; ties -> exact-boundary recall
+    key = (o["partial"]["recall"], o["strict"]["recall"])
+    if key > best_key:
+        best, best_key = base, key
 (out / "BEST").write_text(best)
 run(sys.executable, "-m", "ml.train", "export", "--model", str(out / "models" / best),
     "--name", f"ft_{best}", "--data", str(data), "--out", str(out / "onnx"),
