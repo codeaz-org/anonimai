@@ -26,7 +26,10 @@ def _aes() -> AESGCM:
     raw = get_settings().vault_key
     if not raw:
         raise VaultUnavailable("ANONIMAI_VAULT_KEY is not set")
-    key = base64.b64decode(raw)
+    try:
+        key = base64.b64decode(raw, validate=True)
+    except ValueError:  # binascii.Error
+        key = b""
     if len(key) != 32:
         raise VaultUnavailable("ANONIMAI_VAULT_KEY must be base64 of 32 bytes")
     return AESGCM(key)
