@@ -334,29 +334,51 @@ match. **Synthetic data: these numbers do not show performance on real records.*
 
 ```bash
 pip install -e ".[dashboard]"
-make dashboard                     # http://localhost:8501
-make space HF_USER=<you>           # same app on a private Hugging Face Space
+make dashboard                     # http://localhost:8501, full demo with the model
+make space HF_USER=<you>           # private Hugging Face Space, rules-only demo
 ```
 
-- **It only displays files.** Every number comes from `results/*.json`
-  (written by `make eval` and the training/export scripts). To change a
-  number, re-run the evaluation; never edit the JSON by hand.
-- **Banner**: yellow SYNTHETIC when the scores are on generated documents,
-  green GOLD only for hand-labelled ones. Synthetic scores say how well a
-  model learned our generator, not how it does on real records.
-- **Leaderboard** is sorted by recall: a missed name is a privacy leak, a
-  false alarm only costs a review. `leak rate` = share of documents where at
-  least one entity stayed readable. Recall per label shows where each system
-  is weak.
-- **Slices**: hard cases (no diacritics, OCR noise, inflected names, CNP split
-  by spaces or dots).
-- **Error browser**: every miss / boundary / wrong label / false alarm with its
-  surrounding text, filterable by system, kind and label.
-- **Live demo**: runs the API's `detect()` (rules + `models/ner` if present).
-  Type synthetic text only.
-- **The Space is static** (the only free kind): Streamlit runs inside the
-  visitor's browser (stlite). The ONNX model can't run there, so the Space's
-  live demo uses the rules only; `make dashboard` locally uses the model too.
-- The Space is created **private** and the script refuses to upload if it is
-  public. It gets the code and the scores, but no tokens, no model and no raw
-  predictions.
+What you see:
+
+- **Headline**: for what the API runs, the share of personal data found, how
+  many documents still had something readable, and how many marks were right.
+- **Compare systems**: two charts. *Found* (higher is better) and *documents
+  with a leak* (lower is better). The good systems all find about the same
+  share; the leak chart is where they differ.
+- **By kind of data**: which kinds (patient name, CNP, address...) a system
+  finds or misses. **Hard cases**: no diacritics, OCR mistakes, inflected
+  names, CNP split by spaces. **Mistakes**: every miss, wrong cut, wrong type
+  or false alarm, in its surrounding text. **Try it**: type made-up text.
+- **Banner**: yellow SYNTHETIC for generated documents, green GOLD only for
+  hand-labelled ones.
+- **It only displays files.** Every number comes from `results/*.json`. To
+  change a number, re-run the evaluation; never edit the JSON by hand.
+
+Where it runs:
+
+| | Model in "Try it" | Cost |
+|---|---|---|
+| `make dashboard` (your machine) | yes | free |
+| Streamlit Community Cloud (private app) | yes | free |
+| Hugging Face static Space (`make space`) | no, rules only (runs in the browser) | free |
+
+**Streamlit Community Cloud, once:**
+
+1. On huggingface.co: Settings -> Access Tokens -> *Fine-grained*, read access
+   to `antonzaharia/anonimai-ner-robert` only.
+2. On share.streamlit.io: sign in with GitHub, allow access to
+   `codeaz-org/anonimai`, *Create app* -> repo `codeaz-org/anonimai`, branch
+   `feat/detection-core` (or `main` later), main file
+   `dashboard/streamlit_app.py`, Python 3.12.
+3. *Advanced settings -> Secrets*:
+   ```toml
+   HF_TOKEN = "hf_..."   # the read-only token from step 1
+   HF_MODEL = "antonzaharia/anonimai-ner-robert"
+   ```
+4. Deploy, then in the app's *Share* settings keep it private (only invited
+   viewers). Streamlit installs `dashboard/requirements.txt`; the app
+   downloads the model once at start-up.
+
+The Hugging Face Space is created **private** and the script refuses to
+upload if it is public. It gets the code and the scores, but no tokens, no
+model and no raw predictions.
