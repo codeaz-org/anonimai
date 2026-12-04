@@ -19,10 +19,12 @@ Design notes:
 from __future__ import annotations
 
 import re
+import unicodedata
 from dataclasses import replace
 from datetime import date
 
 from app.pipeline.types import (
+    AGE,
     CI_SERIE,
     CNP,
     CUI,
@@ -30,6 +32,7 @@ from app.pipeline.types import (
     EMAIL,
     ENGINE_PRECEDENCE,
     IBAN,
+    PERSON,
     PHONE,
     PLATE,
     Entity,
@@ -401,6 +404,71 @@ def find_dates(text: str) -> list[Entity]:
 
 
 # ---------------------------------------------------------------------------
+# Structure - table columns and labelled fields ("Vârsta: 36", "Medic: Pop I.")
+# ---------------------------------------------------------------------------
+# A name: 1-4 capitalised words or initials ("MARIN Rica", "Suciu V.", "Calmoi-Abram").
+_WORD = r"[A-ZĂÂÎȘŞȚŢ](?:[^\W\d_]|['-])*\.?"  # no digits: "S2021" is a code
+_NAME = rf"{_WORD}(?: {_WORD}){{0,3}}"
+_LABEL_NAME_RE = re.compile(
+    r"(?i:\b(?:pacient(?:ul|a)?|beneficiar(?:ul)?|nume(?:le)?"
+    r"(?:[ \t]+(?:și|si|şi)[ \t]+prenume(?:le)?)?|prenume(?:le)?|medic(?:ul)?(?:[ \t]+\w+)?"
+    r"|asistent(?:a|ă|ul)?(?:[ \t]+\w+)?|trimis[ \t]+de|[iî]ntocmit|semn[aă]tura|semnat)[ \t]*:"
+    r"|\bstimat(?:e|ă|a)[ \t]+coleg(?:e|ă|a)?"  # greeting, and the signature under a closing
+    r"|\bcu[ \t]+(?:colegialitate|stim[aă]|respect|considera[tț]ie),?[ \t]*\r?\n[ \t]*)"
+    rf"[ \t]*(?i:(?:dr|prof|as)\.[ \t]*)?({_NAME})")
+_LABEL_AGE_RE = re.compile(r"(?i:\bv[aâ]rs?t[aă]\b)[ \t]*:?[ \t]*(\d{1,3})\b")
+_COLUMNS = {  # header cell (lower case, no diacritics) -> what its column holds
+    **dict.fromkeys(("pacient", "pacienta", "nume", "nume si prenume", "nume prenume",
+                     "beneficiar", "medic", "medic curant", "asistent",
+                     "asistenta", "doctor"), PERSON),
+    **dict.fromkeys(("varsta", "varsta (ani)", "ani"), AGE),
+}
+
+
+def _plain(s: str) -> str:
+    return "".join(c for c in unicodedata.normalize("NFD", s.strip().lower())
+                   if not unicodedata.combining(c)).strip(" .:")
+
+
+def find_structured(text: str) -> list[Entity]:
+    """Values the layout names: cells under a "Pacient"/"Medic"/"Vârstă" column
+    header and words after a "Nume:"/"Beneficiar:"/"Vârsta:" label. Catches
+    what a model trained on prose misses in tables and forms."""
+    found = [Entity(type=PERSON, start=m.start(1), end=m.end(1), text=m.group(1),
+                    confidence=0.8, engine="deterministic")
+             for m in _LABEL_NAME_RE.finditer(text)]
+    found += [Entity(type=AGE, start=m.start(1), end=m.end(1), text=m.group(1),
+                     confidence=0.8, engine="deterministic")
+              for m in _LABEL_AGE_RE.finditer(text)]
+    columns: dict[int, str] = {}
+    pos = 0
+    for line in text.splitlines(keepends=True):
+        start, pos = pos, pos + len(line)
+        if "|" not in line:
+            columns = {}  # the table ended
+            continue
+        cells, a = [], start
+        for cell in line.rstrip("\r\n").split("|"):
+            cells.append((a, cell))
+            a += len(cell) + 1
+        header = {i: _COLUMNS[_plain(c)] for i, (_, c) in enumerate(cells) if _plain(c) in _COLUMNS}
+        if header:
+            columns = header
+            continue
+        for i, kind in columns.items():
+            if i >= len(cells):
+                continue
+            a, cell = cells[i]
+            value = cell.strip()
+            a += len(cell) - len(cell.lstrip())
+            if (kind == AGE and value.isdigit() and len(value) <= 3) or (
+                    kind == PERSON and value[:1].isupper()):
+                found.append(Entity(type=kind, start=a, end=a + len(value), text=value,
+                                    confidence=0.8, engine="deterministic"))
+    return merge_entities([found])
+
+
+# ---------------------------------------------------------------------------
 # Detector registry + merge layer
 # ---------------------------------------------------------------------------
 DETECTORS = {
@@ -412,6 +480,7 @@ DETECTORS = {
     CUI: find_cuis,
     PLATE: find_plates,
     DATE: find_dates,
+    "STRUCTURE": find_structured,  # PERSON + AGE from tables and labelled fields
 }
 
 
@@ -451,15 +520,17 @@ def subtract_rules(ner: list[Entity], rules: list[Entity]) -> list[Entity]:
         if not hits:
             out.append(e)
             continue
-        if e.type in DETECTORS:
+        if e.type in DETECTORS or any(r.type == e.type for r in hits):
             for r in hits:  # same type: the rule's entity is kept, with the model's
-                if r.type != e.type:  # finer label (DATE_OF_BIRTH) ...
+                if r.type != e.type:  # finer label (DATE_OF_BIRTH, PERSON_STAFF) ...
                     continue
                 if "ner_label" in e.meta:
                     r.meta.setdefault("ner_label", e.meta["ner_label"])
-                if e.start <= r.start and r.end <= e.end:  # ... and wider span if it
-                    r.start, r.end, r.text = e.start, e.end, e.text  # holds the rule's
-            continue  # (OCR "l6/06/2026": the rule alone sees "6/06/2026")
+                if e.start < r.start:  # ... and covering both spans
+                    r.text, r.start = e.text[:r.start - e.start] + r.text, e.start
+                if e.end > r.end:  # (OCR "l6/06/2026": the rule alone sees "6/06/2026")
+                    r.text, r.end = r.text + e.text[r.end - e.start:], e.end
+            continue
         pieces = [(e.start, e.end)]
         for r in hits:
             pieces = [p for a, b in pieces

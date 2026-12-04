@@ -174,3 +174,32 @@ def test_cui_needs_context():
 def test_cui_invalid_checksum_rejected():
     cui = _make_cui("1854729")
     assert find_cuis(f"CUI {cui[:-1]}{(int(cui[-1]) + 1) % 10}") == []
+
+
+# --- Structure: table columns + labelled fields -----------------------------
+def test_table_columns_hide_names_and_ages():
+    from app.pipeline.detect import find_structured
+
+    t = ("Salon | Pacient | Vârstă | Diagnostic | Medic\n"
+         "1 | MARIN Rica | 63 | AVC ischemic | Suciu V.\n"
+         "5 | Ion Pop | - | în observație | -\n"
+         "Total: 2 pacienți | internați | azi\n")
+    got = [(e.type, e.text) for e in find_structured(t)]
+    assert got == [("PERSON", "MARIN Rica"), ("AGE", "63"), ("PERSON", "Suciu V."),
+                   ("PERSON", "Ion Pop")]
+
+
+def test_labelled_fields_hide_their_value():
+    from app.pipeline.detect import find_structured
+
+    t = ("NUME: POPA  PRENUME: Adi  VÂRSTA: 36\nBeneficiar: Putifar A.\n"
+         "Medic trimițător: Suciu V.\n\nStimate coleg RIBBENTROP Arian,\n"
+         "Pacient: prezintă dureri. Vârsta biologică normală.\n"
+         "Trimis de: Dr. Ababei A.\nCu colegialitate,\nPOMPILIA BEBILĂ")
+    got = [(e.type, e.text) for e in find_structured(t)]
+    assert got == [("PERSON", "POPA"), ("PERSON", "Adi"), ("AGE", "36"),
+                   ("PERSON", "Putifar A."), ("PERSON", "Suciu V."),
+                   ("PERSON", "RIBBENTROP Arian"), ("PERSON", "Ababei A."),
+                   ("PERSON", "POMPILIA BEBILĂ")]
+    for e in find_structured(t):
+        assert t[e.start:e.end] == e.text

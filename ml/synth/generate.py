@@ -214,6 +214,7 @@ class Doc:
             "CNP": self._cnp,
             "DOB": lambda: [(self._date(self.dob), "DATE_OF_BIRTH", [])],
             "AGE": lambda: [(str(self.age), "AGE", [])],
+            "AGE_OTHER": lambda: [(str(r.randint(18, 95)), "AGE", [])],  # another patient
             "DATE1": lambda: [(self._date(self.dates[0]), "DATE", [])],
             "DATE2": lambda: [(self._date(self.dates[1]), "DATE", [])],
             "DATE3": lambda: [(self._date(self.dates[2]), "DATE", [])],

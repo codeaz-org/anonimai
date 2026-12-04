@@ -162,3 +162,17 @@ def test_model_label_beats_a_loose_rule(monkeypatch):
         Entity("RECORD_ID", 29, 35, t[29:35], 0.9, "ner", {"ner_label": "RECORD_ID"})])
     got = [(e.type, e.text) for e in d.detect(t, {"deterministic": True, "ner": True})]
     assert got == [("RECORD_ID", "327572")]
+
+
+def test_model_and_table_rule_cover_each_other(monkeypatch):
+    from app.pipeline import detect as d
+    from app.pipeline.types import Entity
+
+    t = "Pacient | Medic\nIon Pop | Suciu Vasile-Ion\n"
+    a = t.index("Suciu")  # the model sees only part of the name, the column all of it
+    monkeypatch.setattr(d, "run_ner", lambda text: [
+        Entity("PERSON", a + 6, a + 16, t[a + 6:a + 16], 0.9, "ner",
+               {"ner_label": "PERSON_STAFF"})])
+    got = [(e.text, e.meta.get("ner_label"))
+           for e in d.detect(t, {"deterministic": True, "ner": True})]
+    assert got == [("Ion Pop", None), ("Suciu Vasile-Ion", "PERSON_STAFF")]
