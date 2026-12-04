@@ -64,9 +64,12 @@ def build() -> None:
     (BUILD / "results").mkdir()
     for p in Path("results").glob("*.json"):
         shutil.copy(p, BUILD / "results" / p.name)
-    paths = sorted(str(p.relative_to(BUILD)) for p in BUILD.rglob("*") if p.is_file())
-    files = {p: {"url": "./" + p} for p in paths}
-    (BUILD / "index.html").write_text(INDEX.format(stlite=STLITE, files=json.dumps(files)))
+    # Inlined, not fetched by URL: a private Space answers the page's own file
+    # requests with "Invalid username or password".
+    files = {str(p.relative_to(BUILD)): p.read_text() for p in sorted(BUILD.rglob("*"))
+             if p.is_file()}
+    html = INDEX.format(stlite=STLITE, files=json.dumps(files).replace("</", "<\\/"))
+    (BUILD / "index.html").write_text(html)
     (BUILD / "README.md").write_text(README)
 
 
@@ -85,7 +88,8 @@ def main() -> None:
     if not api.repo_info(repo, repo_type="space").private:
         raise SystemExit(f"{repo} is PUBLIC; refusing to upload")
     api.upload_folder(folder_path=str(BUILD), repo_id=repo, repo_type="space",
-                      delete_patterns=["*"], commit_message="deploy dashboard")
+                      allow_patterns=["index.html", "README.md"], delete_patterns=["*"],
+                      commit_message="deploy dashboard")
     print(f"https://huggingface.co/spaces/{repo} (private)")
 
 
