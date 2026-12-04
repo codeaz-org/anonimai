@@ -15,8 +15,8 @@ How a document becomes model input:
   * documents are cut into 512-token windows overlapping by 128 tokens. At
     prediction time a token seen by two windows gets the average of both
     windows' probabilities, then BIO tags are turned back into character spans.
-  * early stopping and best-checkpoint selection use recall on SYNTHETIC-val
-    (its own templates), never on the dev benchmark.
+  * early stopping and best-checkpoint selection use the leak rate (docs with a span left
+    readable) on SYNTHETIC-val (its own templates), never on the dev benchmark.
 """
 
 from __future__ import annotations
@@ -176,15 +176,15 @@ def fit(a) -> None:
         output_dir=str(a.out), learning_rate=3e-5, num_train_epochs=a.epochs,
         weight_decay=0.01, seed=42, **extra,
         eval_strategy="epoch", save_strategy="epoch", save_total_limit=2,
-        load_best_model_at_end=True, metric_for_best_model="recall", greater_is_better=True,
+        load_best_model_at_end=True, metric_for_best_model="leak_rate", greater_is_better=False,
         fp16=torch.cuda.is_available(), logging_steps=50, report_to=report,
         run_name=f"anonimai-{a.base}", max_steps=a.max_steps or -1,
         push_to_hub=bool(a.hub_repo), hub_model_id=a.hub_repo, hub_private_repo=True,
         hub_strategy="every_save")
     trainer = DocTrainer(model=model, args=args, train_dataset=rows, eval_dataset=rows[:1],
                          data_collator=DataCollatorForTokenClassification(tok),
-                         callbacks=[EarlyStoppingCallback(early_stopping_patience=1)])
-    trainer.train()  # best checkpoint (val recall) is loaded at the end
+                         callbacks=[EarlyStoppingCallback(early_stopping_patience=2)])
+    trainer.train()  # best checkpoint (fewest val docs with a leak) is loaded at the end
     best = a.out / "best"
     trainer.save_model(str(best))
     tok.save_pretrained(str(best))
@@ -195,7 +195,7 @@ def fit(a) -> None:
     score(read_jsonl(data / "dev.jsonl"), predict(read_jsonl(data / "dev.jsonl"), tok, fn),
           name, a.results)
     if a.hub_repo:
-        trainer.push_to_hub(commit_message="best checkpoint (val recall)")
+        trainer.push_to_hub(commit_message="best checkpoint (val leak rate)")
         upload_results(a.hub_repo, a.results)
 
 

@@ -69,8 +69,9 @@ def decode(text: str, offsets, tags: list[str], scores: list[float] | None = Non
         elif cur and tag == "I-" + cur["label"]:
             cur["end"] = b
             cur["score"] = min(cur["score"], sc)
-        else:
-            cur = {"start": a, "end": b, "label": tag[2:], "score": sc}
+        else:  # start after the previous span: pieces can share a character (XLM-R "▁")
+            cur = {"start": max(a, spans[-1]["end"]) if spans else a, "end": b,
+                   "label": tag[2:], "score": sc}
             spans.append(cur)
     for s in spans:  # some tokenizers include the leading space in the offsets
         while s["start"] < s["end"] and text[s["start"]].isspace():

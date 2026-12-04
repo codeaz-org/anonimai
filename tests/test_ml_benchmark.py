@@ -171,3 +171,13 @@ def test_threshold_hides_a_borderline_token():
     _, tags, _ = merge_windows([[(0, 5)]], [[p]], 0.3, o)  # 40% entity mass >= 0.3
     assert BIO_TAGS[tags[0]] == "B-PERSON_PATIENT"
     assert merge_windows([[(0, 5)]], [[p]], 0.5, o)[1] == [o]
+
+
+def test_decode_never_overlaps_when_pieces_share_a_character():
+    from app.pipeline.ner import decode
+
+    # XLM-R can give a lone "▁" piece and the next piece the same offsets
+    spans = decode("Ana 12", [(0, 3), (4, 5), (4, 5), (5, 6)],
+                   ["B-PERSON_PATIENT", "B-AGE", "B-DATE", "I-DATE"])
+    assert [(s["start"], s["end"], s["label"]) for s in spans] == [
+        (0, 3, "PERSON_PATIENT"), (4, 5, "AGE"), (5, 6, "DATE")]

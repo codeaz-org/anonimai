@@ -44,15 +44,20 @@ def run(*cmd):
 
 run(sys.executable, "-m", "pip", "install", "-q", "transformers>=4.48", "accelerate>=1.1",
     "onnx", "onnxruntime", "tensorboard", "tokenizers")
+failed = []
 for base in ("robert", "mmbert", "xlmr_large"):
-    run(sys.executable, "-m", "ml.train", "fit", "--base", base, "--data", str(data),
-        "--out", f"/tmp/runs/{base}", "--results", str(out / "results"))
+    try:  # one crash must not lose the others: Kaggle keeps no output of a failed run
+        run(sys.executable, "-m", "ml.train", "fit", "--base", base, "--data", str(data),
+            "--out", f"/tmp/runs/{base}", "--results", str(out / "results"))
+    except subprocess.CalledProcessError:
+        failed.append(base)
+        continue
     shutil.copytree(f"/tmp/runs/{base}/best", out / "models" / base)
     for tb in glob.glob(f"/tmp/runs/{base}/runs"):
         shutil.copytree(tb, out / "tensorboard" / base)
     shutil.rmtree(f"/tmp/runs/{base}")  # checkpoints: disk space
 # No choice here: export + selection run locally, on val, inside the Linux API image.
-print("DONE")
+print("DONE", "failed:", failed or "none")
 '''
 
 
