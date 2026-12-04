@@ -157,3 +157,17 @@ def test_train_bio_roundtrip_and_window_merge():
     assert keys == [(0, 7), (7, 11), (11, 15)]
     got = decode(text, keys, [BIO_TAGS[i] for i in tags], scores)
     assert strip(got) == [spans[0]] and got[0]["score"] == pytest.approx(0.45)
+
+
+def test_threshold_hides_a_borderline_token():
+    np = pytest.importorskip("numpy")
+    from app.pipeline.ner import merge_windows
+    from ml.labels import BIO_TAGS, TAG2ID
+
+    p = np.zeros(len(BIO_TAGS))
+    p[TAG2ID["O"]], p[TAG2ID["B-PERSON_PATIENT"]], p[TAG2ID["I-PERSON_PATIENT"]] = .6, .25, .15
+    o = TAG2ID["O"]
+    assert merge_windows([[(0, 5)]], [[p]], None, o)[1] == [o]  # argmax: O wins
+    _, tags, _ = merge_windows([[(0, 5)]], [[p]], 0.3, o)  # 40% entity mass >= 0.3
+    assert BIO_TAGS[tags[0]] == "B-PERSON_PATIENT"
+    assert merge_windows([[(0, 5)]], [[p]], 0.5, o)[1] == [o]

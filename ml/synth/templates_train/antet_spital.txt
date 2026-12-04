@@ -1,0 +1,13 @@
+{FACILITY}
+{ADDRESS} | Tel. {PHONE2} | contact: {EMAIL}
+
+Nr. {RECORD_ID} / {DATE3}
+
+Către: {FACILITY2}
+În atenția: {DOCTOR2}
+
+Vă trimitem alăturat documentele medicale ale <<domnului|doamnei>> {PATIENT}, născut<<|ă>> la {DOB}, pentru continuarea tratamentului ({DIAG}).
+
+Cu stimă,
+{DOCTOR}
+Director medical

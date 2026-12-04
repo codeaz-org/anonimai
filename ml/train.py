@@ -25,6 +25,7 @@ import argparse
 import json
 import os
 import platform
+import shutil
 import time
 from pathlib import Path
 
@@ -39,7 +40,12 @@ from ml.synth import noise
 BASES = {
     "robert": "dumitrescustefan/bert-base-romanian-cased-v1",
     "mmbert": "jhu-clsp/mmBERT-base",
+    "xlmr_large": "FacebookAI/xlm-roberta-large",
 }
+# Large model on a 16 GB T4: 8 per step x 2 accumulated = the same batch of 16,
+# plus warm-up (large models can diverge on the first steps at 3e-5).
+PER_BASE = {"xlmr_large": {"per_device_train_batch_size": 8, "gradient_accumulation_steps": 2,
+                           "warmup": 0.1, "gradient_checkpointing": True}}
 MAX_LEN, STRIDE = 512, 128
 PAGE_CHARS = 2000  # "pagina standard": 2000 characters incl. spaces
 SELECT_METRIC = ("fine", "partial", "recall")  # recall first: a missed span is a leak
@@ -161,9 +167,14 @@ def fit(a) -> None:
             return m
 
     report = ["wandb"] if os.environ.get("WANDB_API_KEY") else ["tensorboard"]
+    extra = {"per_device_train_batch_size": 16, **PER_BASE.get(a.base, {})}
+    if warm := extra.pop("warmup", 0):  # as steps: warmup_ratio is gone in transformers 5
+        per_step = (extra["per_device_train_batch_size"]
+                    * extra.get("gradient_accumulation_steps", 1))
+        extra["warmup_steps"] = int(warm * a.epochs * len(rows) / per_step)
     args = TrainingArguments(
         output_dir=str(a.out), learning_rate=3e-5, num_train_epochs=a.epochs,
-        per_device_train_batch_size=16, weight_decay=0.01, seed=42,
+        weight_decay=0.01, seed=42, **extra,
         eval_strategy="epoch", save_strategy="epoch", save_total_limit=2,
         load_best_model_at_end=True, metric_for_best_model="recall", greater_is_better=True,
         fp16=torch.cuda.is_available(), logging_steps=50, report_to=report,
@@ -201,13 +212,15 @@ def export(a) -> None:
     model.eval()
     x = tok("Pacient Ion Pop, CNP 1850312400012.", return_tensors="pt")
     dyn = {0: "batch", 1: "seq"}
-    torch.onnx.export(model, (x["input_ids"], x["attention_mask"]), str(out / "model_fp32.onnx"),
+    fp32 = out / "fp32"  # own folder: a > 2 GB model is saved as many external-data files
+    fp32.mkdir(exist_ok=True)
+    torch.onnx.export(model, (x["input_ids"], x["attention_mask"]), str(fp32 / "model.onnx"),
                       input_names=["input_ids", "attention_mask"], output_names=["logits"],
                       dynamic_axes={"input_ids": dyn, "attention_mask": dyn, "logits": dyn},
                       opset_version=17, dynamo=False)
-    quantize_dynamic(str(out / "model_fp32.onnx"), str(out / "model.onnx"),
-                     weight_type=QuantType.QInt8)
-    (out / "model_fp32.onnx").unlink()
+    quantize_dynamic(str(fp32 / "model.onnx"), str(out / "model.onnx"),
+                     weight_type=QuantType.QInt8, per_channel=a.per_channel)
+    shutil.rmtree(fp32)
     tok.save_pretrained(str(out))
     model.config.save_pretrained(str(out))
     (out / "labels.json").write_text(json.dumps(list(BIO_TAGS)))
@@ -277,6 +290,7 @@ def main(argv: list[str] | None = None) -> None:
     e.add_argument("--data", default="data/synthetic")
     e.add_argument("--out", type=Path)
     e.add_argument("--hub-repo")
+    e.add_argument("--per-channel", action="store_true", help="int8 per output channel")
     g = sub.add_parser("fetch", help="copy results/*.json from a model repo into results/")
     g.add_argument("--hub-repo", required=True)
     for p in (f, e, g):

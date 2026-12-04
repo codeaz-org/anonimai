@@ -1,0 +1,8 @@
+BILET DE TRIMITERE PENTRU INVESTIGAȚII PARACLINICE
+Furnizor: {FACILITY}    Cod parafă medic: {NUM}{NUM}{NUM}
+Asigurat: {PATIENT}   CNP/CID: {CNP}   Card: {INSURANCE_ID}
+[[Adresa|Domiciliul]]: {ADDRESS}
+Diagnostic: {DIAG}
+Investigații solicitate: hemoleucogramă, glicemie, creatinină, [[TSH|HbA1c|ionogramă]]
+Data: {DATE1}   Medic: {DOCTOR}
+Rezultatele se trimit la: {FACILITY2}, e-mail {EMAIL}

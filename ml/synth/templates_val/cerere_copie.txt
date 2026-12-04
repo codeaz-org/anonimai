@@ -1,0 +1,6 @@
+Către conducerea {FACILITY}
+
+Subsemnat<<ul|a>> {PATIENT}, CNP {CNP}, domiciliat<<|ă>> în {ADDRESS}, telefon {PHONE}, vă rog să-mi eliberați o copie a foii de observație nr. {RECORD_ID}, aferentă internării din {DATE1}.
+
+Documentele pot fi trimise la adresa de e-mail {EMAIL}.
+Data: {DATE3}    Semnătura,

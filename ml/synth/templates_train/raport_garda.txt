@@ -1,0 +1,11 @@
+Raport de gardă - {FACILITY}, {DATE2}
+Medic de gardă: {DOCTOR}
+
+Internări:
+- {PATIENT}, {AGE} ani, {DIAG}, adus de ambulanță, FO {RECORD_ID}
+- {OTHER1}, [[cădere de la propria înălțime|durere toracică|dispnee]]
+- {OTHER2} ({NUM} ani), transferat de la {FACILITY2}
+
+Decese: [[niciunul|-|0]]
+Probleme: {OTHER3} a refuzat tratamentul, semnat refuz în prezența asistentei {NURSE}.
+Predat dimineața către {DOCTOR2}.

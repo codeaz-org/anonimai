@@ -154,9 +154,10 @@ def pipeline():
     def predict(text):
         out = []
         for e in detect(text, {"deterministic": True, "ner": True}):
-            label = e.meta.get("ner_label") or RULES_MAP.get(e.type)
-            if label:
-                out.append({"start": e.start, "end": e.end, "label": label})
+            # everything the API hides; a rule type outside our 13 labels (CI_SERIE,
+            # CUI, PLATE) keeps its own name: it covers the text, but the label is wrong
+            label = e.meta.get("ner_label") or RULES_MAP.get(e.type) or e.type
+            out.append({"start": e.start, "end": e.end, "label": label})
         return out
     return predict
 

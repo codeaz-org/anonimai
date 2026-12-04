@@ -24,12 +24,15 @@ from faker import Faker
 
 from app.pipeline.detect import cnp_control_digit
 from ml.io import validate_doc, write_jsonl
-from ml.synth import noise
+from ml.synth import names, noise
 
 HERE = Path(__file__).parent
 # Three disjoint template sets: train (fit), val (early stopping), test (benchmark).
 TEMPLATE_DIRS = {"train": HERE / "templates_train", "val": HERE / "templates_val",
                  "dev": HERE / "templates_test", "test": HERE / "templates_test"}
+
+# Training sees more noise than the evaluation splits: robustness, not the test mix.
+TRAIN_NOISE = {"p_nodiac": 0.25, "p_ocr": 0.25, "p_upper": 0.08}
 
 SLOT = re.compile(r"\{([A-Z0-9_]+)\}")
 CHOICE = re.compile(r"\[\[(.*?)\]\]", re.S)
@@ -81,10 +84,11 @@ def make_iban(rng: random.Random) -> str:
 class Doc:
     """Holds one document's consistent fake identities and renders slots."""
 
-    def __init__(self, rng: random.Random, fake: Faker):
-        self.rng, self.fake = rng, fake
+    def __init__(self, rng: random.Random, fake: Faker, split: str):
+        self.rng, self.fake, self.split = rng, fake, split
         self.patient = self._person()
         self.staff = [self._person() for _ in range(3)]
+        self.others = [self._person() for _ in range(4)]  # other patients in lists
         today = date(2023, 1, 1) + timedelta(days=rng.randint(0, 1400))
         self.dates = [today - timedelta(days=rng.randint(0, 30)) for _ in range(3)]
         self.dates.sort()
@@ -109,9 +113,12 @@ class Doc:
         self.insurance_id = "80642" + "".join(rng.choice("0123456789") for _ in range(15))
 
     def _person(self) -> dict:
-        sex = self.rng.choice("MF")
-        first = self.fake.first_name_male() if sex == "M" else self.fake.first_name_female()
-        return {"sex": sex, "first": first, "last": self.fake.last_name()}
+        r, sex = self.rng, self.rng.choice("MF")
+        pool = names.pools(self.split)[sex]  # the test split uses held-out names only
+        first = r.choice(pool)
+        if r.random() < 0.12:  # Ana-Maria, Mihai Alexandru
+            first += r.choice(["-", " "]) + r.choice(pool)
+        return {"sex": sex, "first": first, "last": names.surname(r, self.split)}
 
     def _phone(self) -> str:
         r = self.rng
@@ -132,14 +139,11 @@ class Doc:
     # -- name forms ------------------------------------------------------
 
     def _nom(self, p: dict) -> str:
-        r = self.rng.random()
-        if r < 0.6:
-            return f"{p['first']} {p['last']}"
-        if r < 0.75:
-            return f"{p['last'].upper()} {p['first']}"
-        if r < 0.9:
-            return f"{p['last']} {p['first']}"
-        return f"{p['first'][0]}. {p['last']}"
+        f, last = p["first"], p["last"]
+        return self.rng.choices([
+            f"{f} {last}", f"{last.upper()} {f}", f"{last} {f}", f"{f[0]}. {last}",
+            f"{last} {f[0]}.", f"{f} {last}".upper(), f"{f} {last.upper()}",
+        ], weights=[50, 13, 13, 7, 4, 7, 6])[0]
 
     @staticmethod
     def _fem_gd(first: str) -> str | None:
@@ -199,6 +203,8 @@ class Doc:
             "PATIENT_LAST": lambda: [(p["last"], P, [])],
             "PATIENT_GD": lambda: self._gd(p, P),
             "PATIENT_LAST_GD": lambda: self._last_gd(p, P),
+            **{f"OTHER{i + 1}": (lambda o=o: [(self._nom(o), P, [])])
+               for i, o in enumerate(self.others)},
             "DOCTOR": lambda: [(self._nom(st[0]), S, [])],
             "DOCTOR2": lambda: [(self._nom(st[1]), S, [])],
             "NURSE": lambda: [(self._nom(st[2]), S, [])],
@@ -256,7 +262,8 @@ def generate(split: str, n: int, seed: int, p_nodiac=0.2, p_ocr=0.15, p_cedilla=
     docs = []
     for i in range(n):
         tpl = templates[i % len(templates)]
-        doc = fill(unicodedata.normalize("NFC", tpl.read_text(encoding="utf-8")), Doc(rng, fake))
+        doc = fill(unicodedata.normalize("NFC", tpl.read_text(encoding="utf-8")),
+                   Doc(rng, fake, split))
         tags = []
         if rng.random() < p_upper:  # all-caps forms
             doc = noise.transform(doc, str.upper)
@@ -282,7 +289,7 @@ def main() -> None:
     ap.add_argument("--seed", type=int, default=13)
     ap.add_argument("--out", required=True)
     a = ap.parse_args()
-    docs = generate(a.split, a.n, a.seed)
+    docs = generate(a.split, a.n, a.seed, **TRAIN_NOISE if a.split == "train" else {})
     write_jsonl(a.out, docs)
     print(f"wrote {len(docs)} SYNTHETIC-{a.split} docs -> {a.out}")
 

@@ -1,5 +1,5 @@
 # AnonimAI - developer & operator entrypoints
-.PHONY: up down logs ps test lint demo clean env data eval push-data fetch-results model kaggle-train kaggle-status kaggle-fetch dashboard space eval-pipeline
+.PHONY: up down logs ps test lint demo clean env data eval push-data fetch-results model kaggle-train kaggle-status kaggle-fetch dashboard space eval-pipeline tune
 
 # Start the full stack (api + worker + db + redis). Copies .env on first run.
 up:
@@ -36,11 +36,13 @@ GOLD ?= data/synthetic/dev.jsonl
 SYSTEMS ?= rules ro_bert_ner cee_pii gliner_multi_pii
 
 # SYNTHETIC data (fixed seeds = reproducible). Three disjoint template sets:
-# train -> fitting, val -> early stopping, dev -> the benchmark every system is scored on.
+# train -> fitting, val -> early stopping + choices, dev -> the benchmark we look at.
+# test = dev's templates with held-out names (never in train): scored once, at the end.
 data:
 	python -m ml.synth.generate --split dev --n 300 --seed 13 --out data/synthetic/dev.jsonl
+	python -m ml.synth.generate --split test --n 300 --seed 77 --out data/synthetic/test.jsonl
 	python -m ml.synth.generate --split val --n 500 --seed 21 --out data/synthetic/val.jsonl
-	python -m ml.synth.generate --split train --n 8000 --seed 42 --out data/synthetic/train.jsonl
+	python -m ml.synth.generate --split train --n 12000 --seed 42 --out data/synthetic/train.jsonl
 	python -m ml.ronec --out data/synthetic/ronec.jsonl
 
 # Upload data/synthetic/ to a PRIVATE Hugging Face dataset repo (needs HF_TOKEN)
@@ -56,6 +58,11 @@ eval:
 eval-pipeline:
 	docker compose run --rm --no-deps --user "$$(id -u):$$(id -g)" -v "$(CURDIR)":/w -w /w \
 		api python -m ml.baselines --system pipeline --gold $(GOLD) $(if $(NAME),--name $(NAME))
+
+# Pick the hiding threshold for models/ner on val, inside the Linux API image.
+tune:
+	docker compose run --rm --no-deps --user "$$(id -u):$$(id -g)" -v "$(CURDIR)":/w -w /w \
+		api python -m ml.tune --name $(NAME)
 
 # Training runs on Colab/Kaggle (notebooks/train_colab.ipynb). This copies the
 # results/*.json it pushed to a model repo back here (needs HF_TOKEN).

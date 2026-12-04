@@ -1,0 +1,11 @@
+PROGRAMĂRI AMBULATORIU - {FACILITY}
+Data: {DATE2}    Medic: {DOCTOR}
+
+Nr. | Pacient | Telefon | Ora | Observații
+1 | {OTHER1} | {PHONE2} | 08:30 | control
+2 | {PATIENT} | {PHONE} | 09:00 | [[prima consultație|reevaluare|rezultate analize]]
+3 | {OTHER2} | - | 09:30 | [[EKG|ecografie|consult]]
+4 | {OTHER3} | - | 10:00 | anulat
+5 | {OTHER4} | - | 10:30 | [[control|rețetă]]
+
+Asistent<<ă|ă>> de serviciu: {NURSE}

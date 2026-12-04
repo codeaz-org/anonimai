@@ -1,0 +1,5 @@
+NOTĂ DE PLATĂ nr. {RECORD_ID}
+Beneficiar: {PATIENT}
+Servicii: consultație + {NUM} investigații, efectuate la {DATE2}
+Plata prin transfer în contul {IBAN}, titular {FACILITY}.
+Pentru întrebări: {EMAIL} sau {PHONE2}.

@@ -1,0 +1,3 @@
+buna ziua, sunt fiica <<lui|doamnei>> {PATIENT_LAST}, <<internat|internata>> pe cardiologie. puteti sa ma sunati la {PHONE2}? vreau sa vorbesc cu dr {DOCTOR_LAST} despre externare. multumesc!
+--
+Răspuns: Am transmis mesajul. Vizita medicului {DOCTOR} este zilnic la ora 13. {NURSE}, {FACILITY}

@@ -1,0 +1,6 @@
+Stimate coleg {DOCTOR2},
+
+Vă îndrum pe {PATIENT_GD}, {AGE} ani, din {ADDRESS}, cunoscut<<|ă>> cu {DIAG}, pentru evaluare la {FACILITY2}. A fost <<consultat|consultată>> la noi pe {DATE1}; tratament actual {MED}. Pentru detalii mă puteți contacta la {PHONE}.
+
+Cu colegialitate,
+{DOCTOR}, {FACILITY}

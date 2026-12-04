@@ -435,6 +435,11 @@ def run_ner(text: str) -> list[Entity]:
             for s in model(text)]
 
 
+# Patterns that also match ordinary text ("FO 327572" is a record number, not an
+# ID card). Where the model marks the same text, the model's label is kept.
+WEAK_RULES = frozenset({CI_SERIE, CUI, PLATE})
+
+
 def subtract_rules(ner: list[Entity], rules: list[Entity]) -> list[Entity]:
     """Rules win on structured IDs. An NER span overlapping a rule span is
     dropped if its type is one the rules detect (CNP, PHONE, DATE, ...);
@@ -521,7 +526,11 @@ def detect(text: str, engines: dict[str, bool] | None = None) -> list[Entity]:
     if engines.get("deterministic", True):
         results.append(run_deterministic(text))
     if engines.get("ner", False):
-        results.append(subtract_rules(run_ner(text), results[0] if results else []))
+        ner = run_ner(text)
+        if results:  # a loose pattern loses to the model's reading of the same text
+            results[0] = [r for r in results[0] if r.type not in WEAK_RULES
+                          or not any(r.start < e.end and e.start < r.end for e in ner)]
+        results.append(subtract_rules(ner, results[0] if results else []))
     base = merge_entities(results)
     if engines.get("llm_verifier", False):
         verified = run_llm_verifier(text, base)

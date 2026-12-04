@@ -1,0 +1,10 @@
+Situația internărilor - {DATE1}
+Secția Medicină Internă, {FACILITY}
+
+Salon | Pacient | Vârstă | Diagnostic | Medic
+1 | {PATIENT} | {AGE} | {DIAG} | {DOCTOR}
+2 | {OTHER1} | {NUM} | [[pneumonie|ICC decompensată]] | {DOCTOR2}
+4 | {OTHER2} | {NUM} | {DIAG} | {DOCTOR}
+5 | {OTHER3} | - | în observație | {DOCTOR2}
+
+Întocmit: as. {NURSE}

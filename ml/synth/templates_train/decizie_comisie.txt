@@ -1,0 +1,3 @@
+Comisia medicală întrunită la {FACILITY} în data de {DATE3}, în componența: {DOCTOR} (președinte), {DOCTOR2}, {NURSE}, a analizat dosarul nr. {RECORD_ID} privind pe {PATIENT_GD}, în vârstă de {AGE} ani.
+
+Având în vedere diagnosticul de {DIAG}, comisia aprobă tratamentul cu {MED}. Decizia se comunică {PATIENT_GD} la adresa {ADDRESS} și telefonic la {PHONE}.

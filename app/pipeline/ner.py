@@ -35,10 +35,13 @@ LABEL_TO_TYPE = {
 }
 
 
-def merge_windows(win_offsets, win_probs):
+def merge_windows(win_offsets, win_probs, threshold: float | None = None, o_index: int = 0):
     """Average the probabilities of tokens seen by several windows.
 
     Returns sorted token offsets, the winning tag index and its probability.
+    With ``threshold``, a token is personal data as soon as all non-O tags
+    together reach it (e.g. 0.3), not only when one tag beats O: fewer leaks,
+    more false alarms. The value is tuned on val (ml/tune.py).
     """
     acc: dict[tuple[int, int], np.ndarray] = {}
     cnt: dict[tuple[int, int], int] = {}
@@ -50,6 +53,9 @@ def merge_windows(win_offsets, win_probs):
             cnt[(a, b)] = cnt.get((a, b), 0) + 1
     keys = sorted(acc)
     avg = [acc[k] / cnt[k] for k in keys]
+    if threshold is not None:
+        avg = [np.where(np.arange(len(p)) == o_index, -1.0, p) if 1 - p[o_index] >= threshold
+               else p for p in avg]  # entity mass high enough: best non-O tag wins
     return keys, [int(np.argmax(p)) for p in avg], [float(np.max(p)) for p in avg]
 
 
@@ -80,6 +86,8 @@ class NerModel:
         from tokenizers import Tokenizer
 
         self.labels = json.loads((model_dir / "labels.json").read_text())
+        dec = model_dir / "decode.json"  # {"threshold": 0.3}, written by ml/tune.py
+        self.threshold = json.loads(dec.read_text())["threshold"] if dec.exists() else None
         self.tok = Tokenizer.from_file(str(model_dir / "tokenizer.json"))
         self.tok.no_padding()
         self.tok.enable_truncation(MAX_LEN, stride=STRIDE)
@@ -96,7 +104,8 @@ class NerModel:
         mask = np.array([[1] * len(w.ids) + [0] * (width - len(w.ids)) for w in wins], np.int64)
         logits = self.sess.run(None, {"input_ids": ids, "attention_mask": mask})[0]
         e = np.exp(logits - logits.max(-1, keepdims=True))
-        keys, tags, scores = merge_windows([w.offsets for w in wins], e / e.sum(-1, keepdims=True))
+        keys, tags, scores = merge_windows([w.offsets for w in wins], e / e.sum(-1, keepdims=True),
+                                           self.threshold, self.labels.index("O"))
         return decode(text, keys, [self.labels[t] for t in tags], scores)
 
 

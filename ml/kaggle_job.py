@@ -44,24 +44,15 @@ def run(*cmd):
 
 run(sys.executable, "-m", "pip", "install", "-q", "transformers>=4.48", "accelerate>=1.1",
     "onnx", "onnxruntime", "tensorboard", "tokenizers")
-best, best_key = None, (-1.0, -1.0)
-for base in ("robert", "mmbert"):
+for base in ("robert", "mmbert", "xlmr_large"):
     run(sys.executable, "-m", "ml.train", "fit", "--base", base, "--data", str(data),
         "--out", f"/tmp/runs/{base}", "--results", str(out / "results"))
     shutil.copytree(f"/tmp/runs/{base}/best", out / "models" / base)
     for tb in glob.glob(f"/tmp/runs/{base}/runs"):
         shutil.copytree(tb, out / "tensorboard" / base)
-    import json
-    r = json.loads((out / "results" / f"SYNTHETIC-val__ft_{base}.json").read_text())
-    o = r["fine"]["overall"]  # chosen on val, never on dev; ties -> exact-boundary recall
-    key = (o["partial"]["recall"], o["strict"]["recall"])
-    if key > best_key:
-        best, best_key = base, key
-(out / "BEST").write_text(best)
-run(sys.executable, "-m", "ml.train", "export", "--model", str(out / "models" / best),
-    "--name", f"ft_{best}", "--data", str(data), "--out", str(out / "onnx"),
-    "--results", str(out / "results"))
-print("DONE best =", best)
+    shutil.rmtree(f"/tmp/runs/{base}")  # checkpoints: disk space
+# No choice here: export + selection run locally, on val, inside the Linux API image.
+print("DONE")
 '''
 
 
@@ -87,7 +78,8 @@ def push(_a) -> None:
     shutil.rmtree(BUILD, ignore_errors=True)
     ds.mkdir(parents=True)
     kn.mkdir(parents=True)
-    data = sorted(Path("data/synthetic").glob("*.jsonl"))
+    # the final test split never leaves this machine
+    data = sorted(p for p in Path("data/synthetic").glob("*.jsonl") if p.name != "test.jsonl")
     if not data:
         raise SystemExit("run `make data` first")
     for p in data:
@@ -126,33 +118,31 @@ def fetch(a) -> None:
     from huggingface_hub import HfApi
 
     out = BUILD / "output"
-    if not (out / "BEST").exists() or a.redownload:
+    if not (out / "models").exists() or a.redownload:
         shutil.rmtree(out, ignore_errors=True)
-        # the CLI can exit 1 after downloading everything; BEST is the real check
+        # the CLI can exit 1 after downloading everything; the files are the real check
         subprocess.run(["kaggle", "kernels", "output", f"{user()}/{SLUG}", "-p", str(out),
                         "--force"])
-    if not (out / "BEST").exists():
-        raise SystemExit(f"download incomplete: no {out}/BEST")
-    best = (out / "BEST").read_text().strip()
+    bases = sorted(p.name for p in (out / "models").iterdir()) if (out / "models").exists() else []
+    if not bases:
+        raise SystemExit(f"download incomplete: nothing in {out}/models")
     api = HfApi()
-    for base in ("robert", "mmbert"):
-        repo = f"{a.hf_user}/anonimai-ner-{base}"
+    for base in bases:
+        repo = f"{a.hf_user}/anonimai-ner-{base.replace('_', '-')}"
         api.create_repo(repo, private=True, exist_ok=True)
         if not api.repo_info(repo).private:
             raise SystemExit(f"{repo} is PUBLIC; refusing to upload")
         api.upload_folder(folder_path=str(out / "models" / base), repo_id=repo,
                           commit_message="best checkpoint (val recall), trained on Kaggle T4")
         api.upload_folder(folder_path=str(out / "results"), path_in_repo="results",
-                          repo_id=repo, allow_patterns=[f"*ft_{base}*.json"])
-        if base == best:
-            api.upload_folder(folder_path=str(out / "onnx"), path_in_repo="onnx-int8",
-                              repo_id=repo, commit_message="ONNX int8 export")
+                          repo_id=repo, allow_patterns=[f"*ft_{base}.json"])
         print(f"pushed -> https://huggingface.co/{repo} (private)")
     Path("results").mkdir(exist_ok=True)
     for p in (out / "results").glob("*.json"):
         shutil.copy(p, Path("results") / p.name)
         print("results/" + p.name)
-    print(f"best = {best}; install it with: make model HF_MODEL={a.hf_user}/anonimai-ner-{best}")
+    print(f"models in {out}/models: {bases}. Next: export each, then compare on val "
+          "inside Linux (README, 'Round 2').")
 
 
 def main() -> None:

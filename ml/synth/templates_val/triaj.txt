@@ -1,0 +1,6 @@
+TRIAJ UPU  {DATE2}  ora 03:{NUM}
+NUME: {PATIENT_LAST} PRENUME: {PATIENT_FIRST}  VÂRSTA: {AGE}
+CNP: {CNP}
+Cod [[galben|verde|roșu]]. Acuze: [[durere abdominală|cefalee|palpitații]].
+Însoțitor: {OTHER1}, tel {PHONE2}
+Medic triaj: {DOCTOR}

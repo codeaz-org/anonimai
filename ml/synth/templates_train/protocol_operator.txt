@@ -1,0 +1,14 @@
+PROTOCOL OPERATOR
+Secția Chirurgie Generală, {FACILITY}
+FO nr. {RECORD_ID}
+
+<<Pacient|Pacientă>>: {PATIENT}, {AGE} ani, CNP {CNP}
+Data intervenției: {DATE2}
+Operator: {DOCTOR}   Ajutor: {DOCTOR2}   Anestezist: {NURSE}
+
+Diagnostic preoperator: {DIAG}
+Sub anestezie generală se practică intervenția. Hemostază atentă, drenaj, sutură pe straturi.
+Evoluție postoperatorie imediată favorabilă. Se recomandă {MED} și control la {NUM} zile.
+
+Semnătura operatorului,
+Dr. {DOCTOR_LAST}

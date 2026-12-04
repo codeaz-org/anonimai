@@ -150,3 +150,15 @@ def test_ner_engine_is_a_noop_without_a_model(monkeypatch, tmp_path):
     monkeypatch.setenv("ANONIMAI_NER_DIR", str(tmp_path))
     get_settings.cache_clear()
     assert run_ner("Pacient Ion Pop") == []
+
+
+def test_model_label_beats_a_loose_rule(monkeypatch):
+    from app.pipeline import detect as d
+    from app.pipeline.types import Entity
+
+    t = "Externare - Ionescu Anda, FO 327572"
+    assert [e.type for e in d.run_deterministic(t)] == ["CI_SERIE"]  # the loose rule fires
+    monkeypatch.setattr(d, "run_ner", lambda text: [
+        Entity("RECORD_ID", 29, 35, t[29:35], 0.9, "ner", {"ner_label": "RECORD_ID"})])
+    got = [(e.type, e.text) for e in d.detect(t, {"deterministic": True, "ner": True})]
+    assert got == [("RECORD_ID", "327572")]

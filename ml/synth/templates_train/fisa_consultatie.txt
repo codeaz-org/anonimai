@@ -1,0 +1,14 @@
+FIȘĂ DE CONSULTAȚIE
+Nume: {PATIENT_LAST}
+Prenume: {PATIENT_FIRST}
+CNP: {CNP}
+Data nașterii: {DOB}
+Vârsta: {AGE}
+Domiciliu: {ADDRESS}
+Tel.: {PHONE}
+E-mail: {EMAIL}
+Nr. asigurare: {INSURANCE_ID}
+Medic curant: {DOCTOR}
+Data consultației: {DATE1}
+Diagnostic: {DIAG}
+Tratament: {MED}

@@ -1,0 +1,8 @@
+Jurnal tură noapte, {DATE1}
+
+22:00 - {PATIENT_FIRST} acuză dureri, s-a administrat {MED}. TA {NUM}0/80.
+01:30 - <<Pacientul|Pacienta>> {PATIENT_FIRST} doarme. Salonul 3: {OTHER1} febril, anunțat {DOCTOR_LAST}.
+04:00 - {OTHER2} solicită apă, liniștit<<|ă>>.
+06:00 - Recoltat analize pentru {PATIENT_FIRST} {PATIENT_LAST}.
+
+Predat tura: {NURSE}
