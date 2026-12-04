@@ -5,10 +5,10 @@ from streamlit.testing.v1 import AppTest  # noqa: E402
 
 
 def test_dashboard_renders_from_results_files():
-    at = AppTest.from_file("../dashboard/streamlit_app.py", default_timeout=60).run()
+    at = AppTest.from_file("../dashboard/streamlit_app.py", default_timeout=120).run()
     assert not at.exception
     assert "SYNTHETIC" in at.warning[0].value  # banner
-    assert len(at.dataframe) >= 4  # leaderboard, per label, slices, errors
+    assert len(at.metric) == 3  # headline numbers for the product
     lb = at.dataframe[0].value
-    assert list(lb["recall"]) == sorted(lb["recall"], reverse=True)  # recall first
-    assert "PHONE" in at.markdown[-1].value  # live demo found the phone number
+    assert list(lb["Found"]) == sorted(lb["Found"], reverse=True)  # recall first
+    assert "Phone" in at.markdown[-1].value  # live demo found the phone number

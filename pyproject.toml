@@ -58,6 +58,7 @@ ner = [
 dashboard = [
     "streamlit>=1.40",
     "pandas>=2.2",
+    "altair>=5",
 ]
 # Synthetic data generator + benchmark harness (ml/)
 bench = [

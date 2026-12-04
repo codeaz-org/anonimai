@@ -1,0 +1,11 @@
+# Streamlit Community Cloud installs this (the dashboard + the API's detector).
+streamlit>=1.40
+pandas>=2.2
+altair>=5
+pydantic>=2.7,<3
+pydantic-settings>=2.2,<3
+PyYAML>=6.0,<7
+numpy>=1.26
+onnxruntime>=1.18
+tokenizers>=0.19
+huggingface_hub>=0.23
