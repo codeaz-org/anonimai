@@ -175,13 +175,15 @@ def main() -> None:
     ap.add_argument("--system", choices=list(SYSTEMS), required=True)
     ap.add_argument("--gold", required=True)
     ap.add_argument("--out-dir", default="results/preds")
+    ap.add_argument("--name", help="system name in results (default: --system)")
     a = ap.parse_args()
+    name = a.name or a.system
     docs = read_jsonl(a.gold)
     dataset = docs[0]["meta"].get("dataset", "unknown")
-    out = Path(a.out_dir) / f"{dataset}__{a.system}.jsonl"
+    out = Path(a.out_dir) / f"{dataset}__{name}.jsonl"
     write_jsonl(out, run(a.system, docs))
-    print(f"{a.system}: {len(docs)} docs -> {out}")
-    evaluate_main(["--gold", a.gold, "--pred", str(out), "--system", a.system])
+    print(f"{name}: {len(docs)} docs -> {out}")
+    evaluate_main(["--gold", a.gold, "--pred", str(out), "--system", name])
 
 
 if __name__ == "__main__":

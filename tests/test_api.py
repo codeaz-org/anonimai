@@ -164,7 +164,11 @@ def test_pseudonymize_restore_roundtrip(client, operator_headers, monkeypatch):
 
 
 def test_pseudonymize_needs_vault_key_and_restore_needs_known_id(client, operator_headers,
-                                                                 auditor_headers):
+                                                                 auditor_headers, monkeypatch):
+    from app.core.config import get_settings
+
+    monkeypatch.setenv("ANONIMAI_VAULT_KEY", "")  # beats a key in a developer's .env
+    get_settings.cache_clear()
     r = client.post("/api/v1/pseudonymize", json={"text": "x"}, headers=operator_headers)
     assert r.status_code == 503
     r = client.post("/api/v1/restore", json={"mapping_id": "nope", "text": "x"},
@@ -173,6 +177,7 @@ def test_pseudonymize_needs_vault_key_and_restore_needs_known_id(client, operato
     r = client.post("/api/v1/restore", json={"mapping_id": "nope", "text": "x"},
                     headers=auditor_headers)
     assert r.status_code == 403
+    get_settings.cache_clear()
 
 
 def test_malformed_vault_key_is_503_not_500(client, operator_headers, monkeypatch):

@@ -1,5 +1,5 @@
 # AnonimAI - developer & operator entrypoints
-.PHONY: up down logs ps test lint demo clean env data eval push-data fetch-results model kaggle-train kaggle-status kaggle-fetch dashboard space
+.PHONY: up down logs ps test lint demo clean env data eval push-data fetch-results model kaggle-train kaggle-status kaggle-fetch dashboard space eval-pipeline
 
 # Start the full stack (api + worker + db + redis). Copies .env on first run.
 up:
@@ -50,6 +50,12 @@ push-data:
 # Run every baseline on $(GOLD) and write results/<dataset>__<system>.json
 eval:
 	@for s in $(SYSTEMS); do python -m ml.baselines --system $$s --gold $(GOLD) || exit 1; done
+
+# Score the product (rules + models/ner) inside the Linux API image: int8 models
+# can predict differently on macOS, so this is the number that counts.
+eval-pipeline:
+	docker compose run --rm --no-deps --user "$$(id -u):$$(id -g)" -v "$(CURDIR)":/w -w /w \
+		api python -m ml.baselines --system pipeline --gold $(GOLD) $(if $(NAME),--name $(NAME))
 
 # Training runs on Colab/Kaggle (notebooks/train_colab.ipynb). This copies the
 # results/*.json it pushed to a model repo back here (needs HF_TOKEN).
