@@ -77,7 +77,7 @@ def user() -> str:
     return api.get_config_value("username") or api.config_values.get("username")
 
 
-def push(_a) -> None:
+def push(a) -> None:
     owner = user()
     ds, kn = BUILD / "dataset", BUILD / "kernel"
     shutil.rmtree(BUILD, ignore_errors=True)
@@ -106,7 +106,8 @@ def push(_a) -> None:
         if "ready" in r.stdout.lower():
             break
         time.sleep(10)
-    (kn / "run.py").write_text(KERNEL_SCRIPT)
+    (kn / "run.py").write_text(KERNEL_SCRIPT.replace(
+        '("robert", "mmbert", "xlmr_large")', repr(tuple(a.bases))))
     (kn / "kernel-metadata.json").write_text(json.dumps({
         "id": f"{owner}/{SLUG}", "title": SLUG, "code_file": "run.py", "language": "python",
         "kernel_type": "script", "is_private": "true", "enable_gpu": "true",
@@ -153,7 +154,8 @@ def fetch(a) -> None:
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     sub = ap.add_subparsers(dest="cmd", required=True)
-    sub.add_parser("push")
+    sub.add_parser("push").add_argument(
+        "--bases", nargs="+", default=["robert", "mmbert", "xlmr_large"])
     sub.add_parser("status")
     f = sub.add_parser("fetch")
     f.add_argument("--hf-user", required=True)

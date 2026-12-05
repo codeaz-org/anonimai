@@ -77,7 +77,7 @@ model:
 # Phase 4 on a free Kaggle T4, no secrets on Kaggle (see ml/kaggle_job.py).
 # Needs `pip install kaggle` + a Kaggle login, and HF_TOKEN locally for kaggle-fetch.
 kaggle-train:
-	python -m ml.kaggle_job push
+	python -m ml.kaggle_job push $(if $(BASES),--bases $(BASES))
 kaggle-status:
 	python -m ml.kaggle_job status
 kaggle-fetch:

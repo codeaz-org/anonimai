@@ -67,18 +67,24 @@ def decode(text: str, offsets, tags: list[str], scores: list[float] | None = Non
         if tag == "O":
             cur = None
         elif cur and tag == "I-" + cur["label"]:
-            cur["end"] = b
+            cur["end"] = max(cur["end"], b)
             cur["score"] = min(cur["score"], sc)
-        else:  # start after the previous span: pieces can share a character (XLM-R "▁")
-            cur = {"start": max(a, spans[-1]["end"]) if spans else a, "end": b,
-                   "label": tag[2:], "score": sc}
+        else:
+            cur = {"start": a, "end": b, "label": tag[2:], "score": sc}
             spans.append(cur)
-    for s in spans:  # some tokenizers include the leading space in the offsets
-        while s["start"] < s["end"] and text[s["start"]].isspace():
-            s["start"] += 1
+    out, edge = [], 0
+    for s in sorted(spans, key=lambda s: s["start"]):
+        # pieces can share or revisit characters (XLM-R "▁", window seams):
+        # each span starts after the furthest end so far, so none overlap
+        s["start"] = max(s["start"], edge)
+        while s["start"] < s["end"] and text[s["start"]].isspace():  # leading space
+            s["start"] += 1  # in the offsets (some tokenizers)
         while s["end"] > s["start"] and text[s["end"] - 1].isspace():
             s["end"] -= 1
-    return [s for s in spans if s["end"] > s["start"]]
+        if s["end"] > s["start"]:
+            out.append(s)
+            edge = s["end"]
+    return out
 
 
 class NerModel:

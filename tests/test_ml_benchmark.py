@@ -181,3 +181,12 @@ def test_decode_never_overlaps_when_pieces_share_a_character():
                    ["B-PERSON_PATIENT", "B-AGE", "B-DATE", "I-DATE"])
     assert [(s["start"], s["end"], s["label"]) for s in spans] == [
         (0, 3, "PERSON_PATIENT"), (4, 5, "AGE"), (5, 6, "DATE")]
+
+
+def test_decode_never_overlaps_even_when_offsets_go_back():
+    from app.pipeline.ner import decode
+
+    spans = decode("Ion Pop azi", [(0, 7), (4, 7), (2, 3), (8, 11)],
+                   ["B-PERSON_PATIENT", "B-PERSON_STAFF", "B-AGE", "B-DATE"])
+    assert [(s["start"], s["end"], s["label"]) for s in spans] == [
+        (0, 7, "PERSON_PATIENT"), (8, 11, "DATE")]
